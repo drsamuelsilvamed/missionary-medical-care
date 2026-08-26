@@ -1,0 +1,16 @@
+{
+  "projectId": "prj_iATUT5Pj3wbA8h3VpxrKooRaM4qp",
+  "orgId": "team_b8serYcLbiuRvVCnCAIL7xzx",
+  "projectName": "gcn-platform",
+  "settings": {
+    "createdAt": 1785771315615,
+    "framework": "vite",
+    "devCommand": null,
+    "installCommand": null,
+    "buildCommand": null,
+    "outputDirectory": null,
+    "rootDirectory": null,
+    "directoryListing": false,
+    "nodeVersion": "24.x"
+  }
+}

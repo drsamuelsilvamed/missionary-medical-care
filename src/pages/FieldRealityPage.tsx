@@ -51,7 +51,7 @@ export function FieldRealityPage() {
       <section className="pt-40 pb-24 md:pt-48 md:pb-32 bg-charcoal text-white px-6 md:px-12 relative overflow-hidden flex items-center justify-center min-h-[75vh]">
         <div className="absolute inset-0 z-0 opacity-30 mix-blend-overlay">
           <img
-            src="/images/rural_care.jpg"
+            src="/images/site (4).webp"
             alt="The Reality of Missionary Healthcare"
             className="w-full h-full object-cover"
           />
@@ -70,7 +70,7 @@ export function FieldRealityPage() {
             </h1>
             <p className="text-xl md:text-2xl font-light text-mustard max-w-3xl mx-auto leading-relaxed font-heading">
               {getTranslation(
-                "Servir en otra cultura puede significar adaptarse a sistemas de salud desconocidos, aislamiento geográfico, barreras lingüísticas, presiones familiares, estrés crónico y acceso limitado a atención médica de confianza.",
+                "Servir en otra cultura puede significar adaptarse a sistemas de salud desconocidos, acontextos restringidosiento geográfico, barreras lingüísticas, presiones familiares, estrés crónico y acceso limitado a atención médica de confianza.",
                 "Servir em outra cultura pode significar adaptar-se a sistemas de saúde desconhecidos, isolamento geográfico, barreiras linguísticas, pressões familiares, estresse crônico e acesso limitado a cuidados de confiança.",
                 "Serving in another culture can mean adapting to unfamiliar health systems, geographic isolation, language barriers, family pressures, chronic stress and limited access to trusted care."
               )}
@@ -118,15 +118,15 @@ export function FieldRealityPage() {
           <div className="space-y-6 text-charcoal font-light text-lg md:text-xl leading-relaxed text-left md:text-center max-w-3xl mx-auto">
             <p>
               {getTranslation(
-                "Los desafíos que enfrentan los trabajadores transculturales rara vez son causados por un solo factor. La adaptación cultural, el aislamiento, las demandas ocupacionales, las necesidades de salud, las responsabilidades familiares y la incertidumbre interactúan con el tiempo.",
+                "Los desafíos que enfrentan los trabajadores transculturales rara vez son causados por un solo factor. La adaptación cultural, el acontextos restringidosiento, las demandas ocupacionales, las necesidades de salud, las responsabilidades familiares y la incertidumbre interactúan con el tiempo.",
                 "Os desafios enfrentados por trabalhadores transculturais raramente são causados por um único fator. Adaptação cultural, isolamento, demandas ocupacionais, necessidades de saúde, responsabilidades familiares e incerteza interagem ao longo do tempo.",
                 "The challenges faced by cross-cultural workers are rarely caused by a single factor. Cultural adaptation, isolation, occupational demands, health needs, family responsibilities and uncertainty can interact over time."
               )}
             </p>
             <p className="font-heading font-medium text-mustard text-xl pt-4">
               {getTranslation(
-                "La salud del trabajador transcultural debe entenderse como la interacción constante entre factores físicos, psicológicos, sociales, familiares, culturales, espirituales y ambientales.",
-                "A saúde do trabalhador transcultural deve ser entendida como uma interação constante entre fatores físicos, psicológicos, sociais, familiares, culturais, espirituais e ambientais.",
+                "La salud del trabajador transcultural debe entenderse como la interacción constante entre factores físicos, médicos y contextuales, sociales, familiares, culturales, espirituales y ambientales.",
+                "A saúde do trabalhador transcultural deve ser entendida como uma interação constante entre fatores físicos, médicos y contextuales, sociais, familiares, culturais, espirituais e ambientais.",
                 "Cross-cultural worker health must be understood as an ongoing interaction between physical, psychological, social, family, cultural, spiritual, and environmental factors."
               )}
             </p>
@@ -237,7 +237,7 @@ export function FieldRealityPage() {
             <div className="p-8 bg-light-gray rounded-sm border border-light-gray space-y-3">
               <Users className="w-8 h-8 text-inst-blue" />
               <h3 className="text-xl font-heading font-bold text-charcoal">
-                {getTranslation("Aislamiento Social", "Isolamento Social", "Social Isolation")}
+                {getTranslation("Acontextos restringidosiento Social", "Isolamento Social", "Social Isolation")}
               </h3>
               <p className="text-gray-600 text-sm font-light leading-relaxed">
                 {getTranslation(
@@ -289,7 +289,7 @@ export function FieldRealityPage() {
             <div className="bg-white/5 border border-white/10 p-8 rounded-sm space-y-4">
               <Brain className="w-10 h-10 text-mustard" />
               <h3 className="text-2xl font-heading font-bold text-white">
-                {getTranslation("Salud Mental", "Saúde Mental", "Mental Health")}
+                {getTranslation("Orientación Clínica", "Orientação Clínica", "Clinical Guidance")}
               </h3>
               <ul className="space-y-2 text-sm text-gray-300 font-light">
                 <li>• {getTranslation("Ansiedad y depresión", "Ansiedade e depressão", "Anxiety & depression")}</li>
@@ -355,7 +355,7 @@ export function FieldRealityPage() {
       </section>
 
       {/* ============================================================ */}
-      {/* 12 & 13. SEÇÃO — MENTAL HEALTH & STIGMA */}
+      {/* 12 & 13. SEÇÃO — Clinical Guidance & STIGMA */}
       {/* ============================================================ */}
       <section className="py-24 px-6 md:px-12 bg-light-gray">
         <div className="max-w-5xl mx-auto space-y-16">
@@ -368,9 +368,9 @@ export function FieldRealityPage() {
             </h2>
             <p className="text-gray-600 font-light text-lg">
               {getTranslation(
-                "La salud mental puede verse profundamente afectada por el aislamiento, la incertidumbre, el trauma acumulado y el estigma social.",
-                "A saúde mental pode ser profundamente afetada pelo isolamento, incerteza, trauma acumulado e estigma social.",
-                "Mental health can be deeply impacted by isolation, uncertainty, accumulated trauma, and social stigma."
+                "La Orientación Clínica puede verse profundamente afectada por el acontextos restringidosiento, la incertidumbre, el trauma acumulado y el estigma social.",
+                "A Orientação Clínica pode ser profundamente afetada pelo isolamento, incerteza, trauma acumulado e estigma social.",
+                "Clinical Guidance can be deeply impacted by isolation, uncertainty, accumulated trauma, and social stigma."
               )}
             </p>
           </div>
@@ -381,8 +381,8 @@ export function FieldRealityPage() {
             </h3>
             <p className="text-gray-600 font-light text-lg leading-relaxed">
               {getTranslation(
-                "A menudo, pedir ayuda psicológica o reconocer el cansancio es interpretado erróneamente por el trabajador como una falta de fe o debilidad personal.",
-                "Muitas vezes, pedir ajuda psicológica ou reconhecer o cansaço é interpretado erroneamente pelo próprio trabalhador como falta de fé ou fraqueza.",
+                "A menudo, pedir ayuda médicos y contextuales o reconocer el cansancio es interpretado erróneamente por el trabajador como una falta de fe o debilidad personal.",
+                "Muitas vezes, pedir ajuda médicos y contextuales ou reconhecer o cansaço é interpretado erroneamente pelo próprio trabalhador como falta de fé ou fraqueza.",
                 "Often, seeking psychological support or admitting exhaustion is mistakenly interpreted by workers as a lack of faith or weakness."
               )}
             </p>
@@ -445,7 +445,7 @@ export function FieldRealityPage() {
               </h3>
               <p className="text-gray-600 text-sm font-light leading-relaxed">
                 {getTranslation(
-                  "La presión de adaptación, el aislamiento social y la distancia de los padres ancianos generan tensiones familiares significativas.",
+                  "La presión de adaptación, el acontextos restringidosiento social y la distancia de los padres ancianos generan tensiones familiares significativas.",
                   "Estresse de adaptação, isolamento e preocupações com pais idosos à distância geram desafios familiares contínuos.",
                   "Adaptation stress, social isolation, and concern for aging parents far away create ongoing family pressures."
                 )}
@@ -483,7 +483,7 @@ export function FieldRealityPage() {
             </h2>
             <p className="text-gray-300 font-light text-lg max-w-3xl mx-auto">
               {getTranslation(
-                "En algunos ambientes bajo supervisión o restricción, buscar asistencia médica o psicológica puede involucrar riesgos adicionales de privacidad, registros digitales y exposición de identidad.",
+                "En algunos ambientes bajo supervisión o restricción, buscar asistencia médica o médicos y contextuales puede involucrar riesgos adicionales de privacidad, registros digitales y exposición de identidad.",
                 "Em alguns ambientes sob supervisão ou restrição, buscar assistência médica pode envolver riscos adicionais de privacidade e segurança.",
                 "In some monitored or restricted settings, seeking medical care can involve additional privacy, digital record, and identity risks."
               )}
@@ -590,9 +590,9 @@ export function FieldRealityPage() {
             </h2>
             <p className="text-charcoal font-light text-lg max-w-3xl mx-auto">
               {getTranslation(
-                "Entre las emergencias agudas y el apoyo pastoral continuo, existe una necesidad crítica de continuidad clínica médica y de salud mental especializada.",
-                "Entre emergências agudas e o suporte pastoral contínuo, existe uma necessidade crítica de continuidade clínica médica e de saúde mental especializada.",
-                "Between acute emergency response and ongoing pastoral care, there is a critical need for continuous specialized medical and mental health clinical support."
+                "Entre las emergencias agudas y el apoyo pastoral continuo, existe una necesidad crítica de continuidad clínica médica y de Orientación Clínica especializada.",
+                "Entre emergências agudas e o suporte pastoral contínuo, existe uma necessidade crítica de continuidade clínica médica e de Orientação Clínica especializada.",
+                "Between acute emergency response and ongoing pastoral care, there is a critical need for continuous specialized medical and Clinical Guidance clinical support."
               )}
             </p>
           </div>
@@ -682,9 +682,9 @@ export function FieldRealityPage() {
           </h2>
           <p className="text-xl text-gray-300 font-light leading-relaxed max-w-3xl mx-auto">
             {getTranslation(
-              "Missionary Medical Care existe para ayudar a cerrar la brecha entre las necesidades de salud y el acceso confiable a la atención para misioneros y trabajadores transculturales. Reunimos experiencia médica, salud mental, telemedicina, educación y tecnología para fortalecer la salud y la resiliencia de quienes sirven.",
+              "Missionary Medical Care existe para ayudar a cerrar la brecha entre las necesidades de salud y el acceso confiable a la atención para misioneros y trabajadores transculturales. Reunimos experiencia médica, Orientación Clínica, telemedicina, educación y tecnología para fortalecer la salud y la resiliencia de quienes sirven.",
               "A Missionary Medical Care existe para ajudar a fechar a lacuna entre as necessidades de saúde e o acesso confiável aos cuidados para missionários e trabalhadores transculturais.",
-              "Missionary Medical Care exists to help close the gap between healthcare needs and reliable access to care for missionaries and cross-cultural workers. We bring together medical expertise, mental health support, telemedicine, education, technology and professional networks to strengthen the health and resilience of those who serve across cultures."
+              "Missionary Medical Care exists to help close the gap between healthcare needs and reliable access to care for missionaries and cross-cultural workers. We bring together medical expertise, Clinical Guidance support, telemedicine, education, technology and professional networks to strengthen the health and resilience of those who serve across cultures."
             )}
           </p>
         </div>

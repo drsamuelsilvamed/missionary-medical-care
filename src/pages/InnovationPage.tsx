@@ -24,6 +24,16 @@ export function InnovationPage() {
 
  return (
  <main className="min-h-screen bg-light-gray font-sans selection:bg-inst-blue selection:text-white flex flex-col">
+      {/* Innovation Banner */}
+      <div className="max-w-4xl mx-auto px-6 pt-32 -mb-20">
+        <div className="rounded-md overflow-hidden border border-slate-200 shadow-sm aspect-[21/8]">
+          <img
+            src="/images/site (4).png"
+            alt="Inovação e Tecnologia em Saúde"
+            className="w-full h-full object-cover"
+          />
+        </div>
+      </div>
  <GCNNavigation />
 
  {/* Hero Section */}

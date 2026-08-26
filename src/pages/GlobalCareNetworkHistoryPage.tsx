@@ -1,161 +1,149 @@
 import { motion } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
-import { Link } from 'react-router-dom';
+import { GCNNavigation } from '../components/GCNNavigation';
+import { GCNFooter } from '../components/GCNFooter';
 
 export function GlobalCareNetworkHistoryPage() {
- const { t } = useLanguage();
+  const { language } = useLanguage();
 
- const timeline = [
- {
- year: '2011',
- title: t('gcn.history.2011.title'),
- desc: t('gcn.history.2011.desc'),
- },
- {
- year: '2011–2022',
- title: t('gcn.history.2011_2022.title'),
- desc: t('gcn.history.2011_2022.desc'),
- },
- {
- year: '2023',
- title: t('gcn.history.2023.title'),
- desc: t('gcn.history.2023.desc'),
- },
- {
- year: '2024',
- title: t('gcn.history.2024.title'),
- desc: t('gcn.history.2024.desc'),
- },
- {
- year: '2025',
- title: t('gcn.history.2025.title'),
- desc: t('gcn.history.2025.desc'),
- },
- {
- year: '2026',
- title: t('gcn.history.2026.title'),
- desc: t('gcn.history.2026.desc'),
- }
- ];
+  const getTranslation = (es: string, pt: string, en: string) => {
+    if (language === 'PT') return pt;
+    if (language === 'EN') return en;
+    return es;
+  };
 
- return (
- <main className="min-h-screen bg-[#F9F8F6] font-sans selection:bg-inst-blue selection:text-white flex flex-col">
- {/* Mini Nav for GCN */}
- <header className="fixed top-0 left-0 w-full z-50 bg-charcoal/95 border-b border-white/10">
- <div className="w-full max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
- <Link to="/" className="flex flex-col leading-[1.1] font-sans font-bold tracking-tighter">
- <span className="text-white text-lg">GLOBAL <span className="text-inst-blue">CARE</span></span>
- <span className="text-white text-lg">NETWORK</span>
- </Link>
- <nav className="flex items-center gap-8">
- <Link to="/" className="text-gray-300 hover:text-white text-sm font-semibold tracking-widest uppercase transition-colors">
- {t('gcn.nav.home')}
- </Link>
- <Link to="/historia" className="text-white text-sm font-semibold tracking-widest uppercase border-b-2 border-inst-blue pb-1">
- {t('gcn.nav.history')}
- </Link>
- </nav>
- </div>
- </header>
+  const timeline = [
+    {
+      year: '2011',
+      title: getTranslation('Un comienzo sencillo.', 'Um começo simples.', 'A simple beginning.'),
+      desc: getTranslation(
+        'El trabajo misionero y médico comenzó en Bolivia, marcado por el servicio directo y el contacto con comunidades locales.',
+        'O trabalho missionário e médico começou na Bolívia, marcado pelo serviço direto e o contato com comunidades locais.',
+        'Missionary and medical work began in Bolivia, marked by direct service and contact with local communities.'
+      ),
+    },
+    {
+      year: '2011–2022',
+      title: getTranslation('Años de servicio directo.', 'Anos de serviço direto.', 'Years of direct service.'),
+      desc: getTranslation(
+        'Atención médica en comunidades rurales, apoyo a equipos misioneros y acompañamiento en situaciones de salud complejas.',
+        'Atendimento médico em comunidades ruraiss, apoio a equipes missionárias e acompanhamento em situações de saúde complexas.',
+        'Medical care in rural communities, support for missionary teams, and accompaniment in complex health situations.'
+      ),
+    },
+    {
+      year: '2023',
+      title: getTranslation('Una identidad que toma forma.', 'Uma identidade que ganha forma.', 'An identity taking shape.'),
+      desc: getTranslation(
+        'La experiencia acumulada comienza a consolidarse bajo la identidad de Missionary Medical Care.',
+        'A experiência acumulada começa a se consolidar sob a identidade da Missionary Medical Care.',
+        'The accumulated experience begins to consolidate under the identity of Missionary Medical Care.'
+      ),
+    },
+    {
+      year: '2024–2026',
+      title: getTranslation('Una visión que se amplía.', 'Uma visão que se amplia.', 'An expanding vision.'),
+      desc: getTranslation(
+        'La experiencia adquirida durante años de servicio comienza a transformarse en una estructura internacional.',
+        'A experiência adquirida durante anos de serviço começa a se transformar em uma estrutura internacional.',
+        'The experience gained during years of service begins to transform into an international structure.'
+      ),
+    },
+    {
+      year: 'HOY',
+      title: getTranslation('Una red en construcción.', 'Uma rede em construção.', 'A network under construction.'),
+      desc: getTranslation(
+        'MMC continúa desarrollando su identidad, estructura y capacidad institucional para conectar necesidades de campo con profesionales y recursos.',
+        'A MMC continua desenvolvendo sua identidade, estrutura e capacidade institucional para conectar necessidades de campo com profissionais e recursos.',
+        'MMC continues to develop its identity, structure, and institutional capacity to connect field needs with professionals and resources.'
+      ),
+    }
+  ];
 
- {/* Hero Section */}
- <section className="pt-40 pb-24 md:pt-48 md:pb-32 px-6 md:px-12 bg-white">
- <div className="w-full max-w-4xl mx-auto text-center">
- <motion.div
- initial={{ opacity: 0, y: 30 }}
- animate={{ opacity: 1, y: 0 }}
- transition={{ duration: 0.8, ease: "easeOut" }}
- >
- <h1 className="text-5xl md:text-6xl font-heading text-[#1A1A1A] tracking-tight mb-6">
- {t('gcn.history.tag')}
- </h1>
- <h2 className="text-2xl md:text-3xl font-light text-gray-500 mb-12">
- {t('gcn.history.subtitle')}
- </h2>
- 
- <div className="text-lg md:text-xl font-sans font-light leading-relaxed text-gray-700 text-left md:text-center max-w-3xl mx-auto space-y-6">
- <p>{t('gcn.history.intro1')}</p>
- <p>{t('gcn.history.intro2')}</p>
- <p>{t('gcn.history.intro3')}</p>
- </div>
- </motion.div>
- </div>
- </section>
+  return (
+    <main className="min-h-screen bg-light-gray font-sans selection:bg-inst-blue selection:text-white flex flex-col">
+      {/* History Banner */}
+      <div className="max-w-4xl mx-auto px-6 pt-32 -mb-20">
+        <div className="rounded-md overflow-hidden border border-slate-200 shadow-sm aspect-[21/8]">
+          <img
+            src="/images/site (7).jpg"
+            alt="História da Rede e Evolução MMC"
+            className="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+      <GCNNavigation />
 
- {/* Timeline Section */}
- <section className="py-24 px-6 md:px-12 bg-[#F9F8F6]">
- <div className="w-full max-w-3xl mx-auto">
- <div className="relative border-l-2 border-inst-blue/30 ml-4 md:ml-8">
- {timeline.map((item, index) => (
- <motion.div 
- key={index}
- initial={{ opacity: 0, x: -30 }}
- whileInView={{ opacity: 1, x: 0 }}
- viewport={{ once: true, margin: "-100px" }}
- transition={{ duration: 0.6, delay: index * 0.1 }}
- className="mb-16 last:mb-0 pl-10 md:pl-16 relative"
- >
- {/* Timeline dot */}
- <div className="absolute left-[-9px] top-2 w-4 h-4 rounded-full bg-inst-blue shadow-[0_0_0_4px_rgba(72,195,180,0.2)]"></div>
- 
- <span className="text-inst-blue font-bold tracking-widest text-lg mb-2 block">{item.year}</span>
- <div className="bg-white p-8 md:p-10 shadow-sm border border-gray-100 rounded-sm">
- <h3 className="text-2xl font-heading text-[#1A1A1A] mb-4">{item.title}</h3>
- <p className="text-gray-600 font-light leading-relaxed text-lg">{item.desc}</p>
- </div>
- </motion.div>
- ))}
- </div>
- </div>
- </section>
+      {/* Hero Section - Compact Height */}
+      <section className="pt-32 pb-12 md:pt-36 md:pb-16 px-6 md:px-12 bg-charcoal text-white text-center border-b border-white/10">
+        <div className="w-full max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="space-y-4"
+          >
+            <span className="text-inst-blue uppercase tracking-[0.2em] text-xs font-bold block">
+              {getTranslation('NUESTRA HISTORIA', 'NOSSA HISTÓRIA', 'OUR HISTORY')}
+            </span>
+            <h1 className="text-3xl md:text-5xl font-heading text-white tracking-tight">
+              {getTranslation('Una historia que comenzó con servicio', 'Uma história que começou com serviço', 'A history that began with service')}
+            </h1>
+            <p className="text-base md:text-lg font-light text-gray-300 max-w-2xl mx-auto leading-relaxed pt-1">
+              {getTranslation(
+                'De la medicina directa en el campo a una red internacional dedicada a cuidar a quienes fueron enviados.',
+                'Da medicina direta no campo a uma rede internacional dedicada a cuidar de quem foi enviado.',
+                'From direct field medicine to an international network dedicated to caring for those who were sent.'
+              )}
+            </p>
+          </motion.div>
+        </div>
+      </section>
 
+      {/* Timeline Section */}
+      <section className="py-16 px-6 md:px-12 bg-light-gray">
+        <div className="w-full max-w-3xl mx-auto">
+          <div className="relative border-l-2 border-inst-blue/40 ml-4 md:ml-8">
+            {timeline.map((item, index) => (
+              <motion.div 
+                key={index}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: index * 0.08 }}
+                className="mb-12 last:mb-0 pl-8 md:pl-12 relative"
+              >
+                {/* Timeline dot */}
+                <div className="absolute left-[-9px] top-1.5 w-4 h-4 rounded-full bg-inst-blue shadow-[0_0_0_4px_rgba(44,130,201,0.2)]"></div>
+                
+                <span className="text-mustard font-bold tracking-widest text-sm mb-1 block uppercase">{item.year}</span>
+                <div className="bg-white p-6 md:p-8 shadow-sm border border-light-gray rounded-sm">
+                  <h2 className="text-xl font-heading text-charcoal mb-2 font-bold">{item.title}</h2>
+                  <p className="text-gray-600 font-light leading-relaxed text-sm md:text-base">{item.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
 
+      {/* Outro Section */}
+      <section className="py-16 px-6 md:px-12 bg-charcoal text-center text-white border-t border-white/10">
+        <div className="w-full max-w-3xl mx-auto space-y-4">
+          <h3 className="text-xs uppercase tracking-widest font-bold text-mustard">
+            {getTranslation('PERSPECTIVA DE FUTURO', 'PERSPECTIVA DE FUTURO', 'FUTURE PERSPECTIVE')}
+          </h3>
+          <p className="text-lg md:text-xl font-heading leading-relaxed text-gray-300">
+            {getTranslation(
+              'MMC continúa desarrollándose con humildad, excelencia y credibilidad para servir a las iglesias y misioneros en todo el mundo.',
+              'A MMC continua se desenvolvendo com humildade, excelência e credibilidade para servir às igrejas e missionários em todo o mundo.',
+              'MMC continues to develop with humility, excellence, and credibility to serve churches and missionaries worldwide.'
+            )}
+          </p>
+        </div>
+      </section>
 
- {/* Outro */}
- <section className="py-24 md:py-32 px-6 md:px-12 bg-charcoal text-center text-white">
- <div className="w-full max-w-3xl mx-auto">
- <motion.div
- initial={{ opacity: 0, y: 30 }}
- whileInView={{ opacity: 1, y: 0 }}
- viewport={{ once: true, margin: "-100px" }}
- transition={{ duration: 0.8 }}
- >
- <h3 className="text-sm uppercase tracking-widest font-semibold mb-8 text-inst-blue">
- {t('gcn.history.outro.title')}
- </h3>
- <div className="text-xl md:text-2xl font-heading leading-relaxed text-gray-300 space-y-6">
- <p>{t('gcn.history.outro.p1')}</p>
- <p>{t('gcn.history.outro.p2')}</p>
- </div>
- </motion.div>
- </div>
- </section>
-
- {/* Footer minimalista para GCN */}
- <footer className="bg-[#111111] text-white py-16 px-6 md:px-12 relative overflow-hidden">
- {/* Map Background for Footer */}
- <div 
- className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none" 
- style={{ 
- backgroundImage: "url('/world-map.svg')", 
- backgroundSize: 'cover', 
- backgroundPosition: 'center', 
- backgroundRepeat: 'no-repeat',
- filter: 'invert(1) brightness(1.5)'
- }}
- ></div>
- 
- <div className="max-w-6xl mx-auto relative z-10 flex flex-col md:flex-row justify-between items-center gap-8 border-t border-white/10 pt-8">
- <div className="flex flex-col leading-[1.1] font-sans font-bold tracking-tighter opacity-50">
- <span className="text-white text-lg">GLOBAL <span className="text-inst-blue">CARE</span></span>
- <span className="text-white text-lg">NETWORK</span>
- </div>
- <p className="text-sm font-light text-gray-500 text-center md:text-left">&copy; {new Date().getFullYear()} Global Care Network. {t('footer.rights')}</p>
- <Link to="/founder" className="text-gray-400 hover:text-white transition-colors uppercase tracking-widest text-xs font-semibold">
- {t('gcn.nav.founder')} (Dr. Samuel Silva)
- </Link>
- </div>
- </footer>
- </main>
- );
+      <GCNFooter />
+    </main>
+  );
 }

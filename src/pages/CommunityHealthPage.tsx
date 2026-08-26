@@ -51,7 +51,7 @@ export function CommunityHealthPage() {
             <div className="mt-8 relative rounded-sm overflow-hidden shadow-md border border-light-gray max-h-[300px] max-w-3xl mx-auto">
               {" "}
               <img
-                src="/images/site (8).jpg"
+                src="/images/site (3).jpg"
                 alt="Salud Comunitaria"
                 className="w-full h-full object-cover"
               />{" "}
@@ -164,7 +164,7 @@ export function CommunityHealthPage() {
             <div className="relative rounded-sm overflow-hidden border border-[#B8872C]/30">
               {" "}
               <img
-                src="/images/ai-comm.jpg"
+                src="/images/site (3).jpg"
                 alt="CHE Network Strategy"
                 className="w-full h-full object-cover min-h-[400px]"
               />{" "}

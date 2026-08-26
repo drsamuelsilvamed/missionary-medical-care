@@ -1,5 +1,5 @@
-import { GlobalCareNetworkPage } from './GlobalCareNetworkPage';
+import { MMCHomePage } from './MMCHomePage';
 
 export function Home() {
- return <GlobalCareNetworkPage />;
+  return <MMCHomePage />;
 }

@@ -19,7 +19,16 @@ export function TrayectoriaAcademica() {
 
  {/* Header */}
  <header className="pt-40 pb-20 md:pt-48 md:pb-32 bg-brand-black text-white px-6 md:px-12">
- <div className="max-w-4xl mx-auto">
+ <div className="max-w-4xl mx-auto pb-4">
+        <div className="rounded-md overflow-hidden border border-slate-200 shadow-sm aspect-[21/8]">
+          <img
+            src="/images/site (5).png"
+            alt="Trajetória Acadêmica e Bioética"
+            className="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+      <div className="max-w-4xl mx-auto">
  <motion.div
  initial={{ opacity: 0, y: 30 }}
  animate={{ opacity: 1, y: 0 }}

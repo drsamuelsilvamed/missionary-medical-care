@@ -1,7 +1,6 @@
 import { motion } from "motion/react";
-import { GCNNavigation } from "../components/GCNNavigation";
-import { GCNFooter } from "../components/GCNFooter";
-import { GCNFooterCTA } from "../components/GCNFooterCTA";
+import { MMCNavigation } from "../components/MMCNavigation";
+import { MMCFooter } from "../components/MMCFooter";
 import {
   MessageCircle,
   Mail,
@@ -18,7 +17,7 @@ export function VolunteerRecruitmentPage() {
   const whoCanCollaborate = [
     {
       title: "Profesionales de la salud",
-      desc: "Médicos, enfermeros, psicólogos, fisioterapeutas y otros profesionales sanitarios.",
+      desc: "Médicos, enfermeros, fisioterapeutas y otros profesionales sanitarios.",
       icon: Stethoscope,
       color: "#0D9488",
     },
@@ -45,8 +44,7 @@ export function VolunteerRecruitmentPage() {
   ];
   return (
     <div className="bg-light-gray min-h-screen font-sans">
-      {" "}
-      <GCNNavigation /> {/* Hero Section */}{" "}
+      <MMCNavigation /> {/* Hero Section */}{" "}
       <section className="pt-32 pb-20 px-6 md:px-12 bg-charcoal text-white">
         {" "}
         <div className="max-w-4xl mx-auto text-center">
@@ -204,7 +202,7 @@ export function VolunteerRecruitmentPage() {
             <div className="relative rounded-sm overflow-hidden border border-[#B8872C]/30">
               {" "}
               <img
-                src="/images/ai-plan.jpg"
+                src="/images/media_1786044200142.jpg"
                 alt="Equipo colaborando"
                 className="w-full h-[400px] object-cover"
               />{" "}
@@ -283,7 +281,7 @@ export function VolunteerRecruitmentPage() {
           </div>{" "}
         </div>{" "}
       </section>{" "}
-      <GCNFooterCTA /> <GCNFooter />{" "}
+      <MMCFooter />{" "}
     </div>
   );
 }

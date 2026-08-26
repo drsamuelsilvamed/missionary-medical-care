@@ -62,7 +62,7 @@ export function DeclarationOfFaithPage() {
     {
       num: 10,
       title: "La Perseverancia y la Resiliencia de los Santos",
-      text: "Creemos que aquellos que han sido verdaderamente regenerados y justificados por Dios perseverarán hasta el fin custodiados por el poder divino. No obstante, reconocemos que los trabajadores transculturales y equipos de campo están expuestos a aflicciones severas, traumas, persecución, aislamiento e imponderables biológicos. El cuidado integral no sustituye la soberanía divina, sino que actúa como el medio humano de retaguardia para prevenir el colapso y sostener la permanencia saludable del testimonio cristiano.",
+      text: "Creemos que aquellos que han sido verdaderamente regenerados y justificados por Dios perseverarán hasta el fin custodiados por el poder divino. No obstante, reconocemos que los trabajadores transculturales y equipos de campo están expuestos a aflicciones severas, traumas, persecución, acontextos restringidosiento e imponderables biológicos. El cuidado integral no sustituye la soberanía divina, sino que actúa como el medio humano de retaguardia para prevenir el colapso y sostener la permanencia saludable del testimonio cristiano.",
       refs: "Juan 10:27–29; Romanos 8:35–39; 2 Corintios 4:7–12; 2 Timoteo 4:16–17.",
     },
     {
@@ -193,7 +193,7 @@ export function DeclarationOfFaithPage() {
           <div className="mt-16 relative rounded-sm overflow-hidden border border-light-gray">
             {" "}
             <img
-              src="/images/site (4).webp"
+              src="/images/site (2).webp"
               alt="Grupo de trabajadores en comunión"
               className="w-full object-cover min-h-[400px]"
             />{" "}

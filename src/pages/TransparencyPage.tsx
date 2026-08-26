@@ -59,7 +59,7 @@ export function TransparencyPage() {
               <div className="my-8 relative rounded-sm overflow-hidden border border-light-gray shadow-md max-h-[350px]">
                 {" "}
                 <img
-                  src="/images/site (2).webp"
+                  src="/images/site (2).jpg"
                   alt="Gobernanza y Transparencia"
                   className="w-full h-full object-cover"
                 />{" "}
