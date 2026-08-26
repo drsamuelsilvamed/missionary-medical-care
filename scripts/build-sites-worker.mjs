@@ -2,7 +2,7 @@ import { cp, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const buildDir = join(process.cwd(), 'dist');
-const clientDir = join(buildDir, 'client');
+const publicDir = join(buildDir, 'public');
 const serverDir = join(buildDir, 'server');
 const workerPath = join(serverDir, 'index.js');
 
@@ -19,14 +19,14 @@ const worker = `export default {
 };
 `;
 
-await rm(clientDir, { recursive: true, force: true });
-await mkdir(clientDir, { recursive: true });
+await rm(publicDir, { recursive: true, force: true });
+await mkdir(publicDir, { recursive: true });
 
 for (const entry of await readdir(buildDir)) {
-  if (entry === '.openai' || entry === 'client' || entry === 'server') continue;
-  await cp(join(buildDir, entry), join(clientDir, entry), { recursive: true });
+  if (entry === '.openai' || entry === 'public' || entry === 'server') continue;
+  await cp(join(buildDir, entry), join(publicDir, entry), { recursive: true });
 }
 
 await mkdir(serverDir, { recursive: true });
 await writeFile(workerPath, worker, 'utf8');
-console.log('Sites worker and client assets created:', workerPath);
+console.log('Sites worker and public assets created:', workerPath);
