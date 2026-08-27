@@ -212,6 +212,29 @@ button, a { cursor: pointer; }
 .platform-footer-security { padding: 24px; border: 1px solid #426067; background: #16363e; }.platform-footer-security > div { display: flex; align-items: center; gap: 10px; color: #e7a86e; }.platform-footer-security > div p { margin: 0; }.platform-footer-security span { display: block; margin: 17px 0; color: #c2d0ce; font-size: 13px; line-height: 1.6; }.platform-footer-security a { display: inline-flex; align-items: center; gap: 8px; color: #fff; font: 800 11px var(--font-body); letter-spacing: .1em; text-transform: uppercase; }
 .platform-footer-legal { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 21px max(24px, calc((100% - 1180px) / 2)); color: #91aaa8; border-top: 1px solid #34545a; font-size: 11px; }.platform-footer-legal div { display: flex; flex-wrap: wrap; gap: 17px; }.platform-footer-legal a:hover { color: #fff; }
 
+/* Final global visual system — 08-referencia-editorial-crista. */
+:root { --ed-black:#202020; --ed-red:#d8433e; --ed-teal:#00a7ad; --ed-paper:#fbfaf7; }
+body { background:var(--ed-paper); color:var(--ed-black); }
+.mmc-editorial-home, main:has(> header) { background:var(--ed-paper) !important; color:var(--ed-black) !important; }
+.mmc-editorial-home h1, .mmc-editorial-home h2, .mmc-editorial-home h3, main:has(> header) h1, main:has(> header) h2, main:has(> header) h3 { font-family:var(--font-display) !important; font-weight:900 !important; }
+main:has(> header):not(.mmc-editorial-home) > section:first-of-type { position:relative; overflow:hidden; padding:9.5rem max(24px, calc((100% - 1180px)/2)) 6rem !important; color:#fff !important; background:var(--ed-black) !important; border:0 !important; }
+main:has(> header):not(.mmc-editorial-home) > section:first-of-type::before { content:''; position:absolute; width:260px; height:260px; right:-70px; top:55px; border:36px solid var(--ed-red); border-radius:50%; opacity:.95; }
+main:has(> header):not(.mmc-editorial-home) > section:first-of-type::after { content:''; position:absolute; left:0; bottom:0; width:35%; height:8px; background:var(--ed-teal); }
+main:has(> header):not(.mmc-editorial-home) > section:first-of-type .max-w-5xl { position:relative; z-index:1; margin-left:0 !important; text-align:left !important; }
+main:has(> header):not(.mmc-editorial-home) > section:first-of-type h1 { max-width:900px; font-size:clamp(3.3rem,7vw,7rem) !important; line-height:.87 !important; letter-spacing:-.07em !important; }
+main:has(> header):not(.mmc-editorial-home) > section:first-of-type p { margin-left:0 !important; text-align:left !important; }
+main:has(> header):not(.mmc-editorial-home) > section:first-of-type [class*="text-[#0D9488]"], main:has(> header):not(.mmc-editorial-home) > section:first-of-type [class*="text-teal"] { color:#8ce5e7 !important; }
+main:has(> header):not(.mmc-editorial-home) section { border-color:#dedede !important; }
+main:has(> header):not(.mmc-editorial-home) section.bg-white, main:has(> header):not(.mmc-editorial-home) .bg-white { background:var(--ed-paper) !important; }
+main:has(> header):not(.mmc-editorial-home) section.bg-\[\#F8FAFC\], main:has(> header):not(.mmc-editorial-home) .bg-\[\#F8FAFC\] { background:#f1f1ed !important; }
+main:has(> header):not(.mmc-editorial-home) [class*="rounded-md"] { border-radius:0 !important; }
+main:has(> header):not(.mmc-editorial-home) [class*="border-slate-200"] { border-color:#d4d4d0 !important; }
+main:has(> header):not(.mmc-editorial-home) [class*="bg-[#0F172A]"] { background:var(--ed-black) !important; }
+main:has(> header):not(.mmc-editorial-home) [class*="bg-[#0D9488]"] { background:var(--ed-red) !important; }
+main:has(> header):not(.mmc-editorial-home) [class*="text-[#0D9488]"] { color:var(--ed-red) !important; }
+.mmc-platform-footer { background:var(--ed-black); }.platform-footer-contact { background:var(--ed-red); }.platform-footer-grid nav > p, .platform-footer-security > div { color:#8ce5e7; }.platform-footer-security { background:#292929; border-color:#505050; }.platform-footer-contact a { color:#fff; background:var(--ed-black); }
+@media (max-width:760px) { .editorial-hero,.editorial-statement,.editorial-family { grid-template-columns:1fr; }.editorial-hero { padding-top:86px; }.editorial-hero-copy { padding:58px 24px; }.editorial-hero-copy::before { display:none; }.editorial-hero-image { min-height:420px; }.editorial-statement { width:min(100% - 48px,1180px); gap:25px; padding:75px 0; }.editorial-pillars,.editorial-feature-grid { grid-template-columns:1fr; }.editorial-evidence { grid-column:auto; }.editorial-family { width:min(100% - 48px,1180px); padding:75px 0; }.editorial-family img { height:340px; }.platform-footer-contact,.platform-footer-grid,.platform-footer-legal { display:block; }.platform-footer-contact a { margin-top:25px; }.platform-footer-grid { display:grid; grid-template-columns:1fr 1fr; padding:55px 0; }.platform-footer-brand,.platform-footer-security { grid-column:1/-1; }.platform-footer-legal div { margin-top:12px; } }
+
 /* Internal pages: humanitarian editorial framework based on the approved reference. */
 @supports selector(main:has(> header)) {
   main:has(> header):not(.mmc-new-home) { background: #f6f1e7 !important; color: #23353a; }
