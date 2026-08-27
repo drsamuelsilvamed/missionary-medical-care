@@ -136,7 +136,7 @@ export function MMCNetworkPage() {
         <div className="max-w-5xl mx-auto">
           <div className="rounded-md overflow-hidden border border-slate-200 shadow-md aspect-[21/9]">
             <img
-              src="/images/media_1786044168110.jpg"
+              src="/images/logistica%20(3).jpg"
               alt="Rede Internacional de Cuidado e Colaboração"
               className="w-full h-full object-cover"
             />
@@ -191,7 +191,7 @@ export function MMCNetworkPage() {
         <div className="max-w-4xl mx-auto space-y-4 text-center">
           <div className="rounded-md overflow-hidden border border-slate-200 shadow-md aspect-[21/8]">
             <img
-              src="/images/media_1786044168295.jpg"
+              src="/images/logistica%20(4).jpg"
               alt="Cooperação com Agências Missionárias e Igrejas"
               className="w-full h-full object-cover"
             />

@@ -117,14 +117,14 @@ export function MMCAboutPage() {
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="rounded-md overflow-hidden border border-slate-200 shadow-md aspect-[16/10]">
             <img
-              src="/images/media_1786044168316.jpg"
+              src="/images/misioneros%20(7).jpg"
               alt="Fundamentos e História MMC"
               className="w-full h-full object-cover"
             />
           </div>
           <div className="rounded-md overflow-hidden border border-slate-200 shadow-md aspect-[16/10]">
             <img
-              src="/images/media_1786044199759.jpg"
+              src="/images/misioneros%20(6).jpg"
               alt="Governança e Responsabilidade Institucional"
               className="w-full h-full object-cover"
             />

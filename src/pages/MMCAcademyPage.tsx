@@ -177,7 +177,7 @@ export function MMCAcademyPage() {
             <div className="lg:col-span-4 flex justify-center">
               <div className="rounded-md overflow-hidden border border-teal-500/30 shadow-2xl w-full aspect-[4/3] max-w-sm">
                 <img
-                  src="/images/media_1786044168090.jpg"
+                  src="/images/logistica%20(4).jpg"
                   alt="Medicina y Misión Curso Fundacional 01"
                   className="w-full h-full object-cover"
                 />
@@ -192,7 +192,7 @@ export function MMCAcademyPage() {
       <div className="max-w-6xl mx-auto px-6 md:px-12 -mb-10 pt-10">
         <div className="rounded-md overflow-hidden border border-slate-200 shadow-md aspect-[21/7] max-h-[300px]">
           <img
-            src="/images/media_1786044168099.jpg"
+            src="/images/logistica%20(5).jpg"
             alt="Formação Acadêmica e Preparo Transcultural"
             className="w-full h-full object-cover"
           />

@@ -163,14 +163,14 @@ export function MMCCarePage() {
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="rounded-md overflow-hidden border border-slate-200 shadow-md aspect-[16/10]">
             <img
-              src="/images/rural_care.jpg"
+              src="/images/logistica%20(6).jpg"
               alt="Cuidado de Campo e Retaguarda Missionária"
               className="w-full h-full object-cover"
             />
           </div>
           <div className="rounded-md overflow-hidden border border-slate-200 shadow-md aspect-[16/10]">
             <img
-              src="/images/media_1786044200096.jpg"
+              src="/images/logistica%20(3).jpg"
               alt="Escalonamento de Suporte e Cuidado Especializado"
               className="w-full h-full object-cover"
             />

@@ -88,14 +88,14 @@ export function MMCResearchPage() {
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="rounded-md overflow-hidden border border-slate-200 shadow-md aspect-[16/10]">
             <img
-              src="/images/ai-plan.jpg"
+              src="/images/logistica%20(5).jpg"
               alt="Pesquisa Científica e Modelos de Saúde"
               className="w-full h-full object-cover"
             />
           </div>
           <div className="rounded-md overflow-hidden border border-slate-200 shadow-md aspect-[16/10]">
             <img
-              src="/images/ai-comm.jpg"
+              src="/images/logistica%20(4).jpg"
               alt="Saúde Digital Assistiva e Inovação"
               className="w-full h-full object-cover"
             />
