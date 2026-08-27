@@ -10,7 +10,7 @@ export function ResourcesPage() {
   const [activeFilter, setActiveFilter] = useState<'ALL' | 'MISSIONARIES' | 'CHURCHES' | 'AGENCIES' | 'PROFESSIONALS' | 'FAMILIES'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const tr = (es: string, pt: string, en: string) => language === 'PT' ? pt : language === 'EN' ? en : es;
-  const thumbnail = ({ ES: '/images/mmc_playlist_thumb_es.jpg', PT: '/images/mmc_playlist_thumb_pt.jpg', EN: '/images/mmc_playlist_thumb_en.jpg' } as Record<string,string>)[language] || '/images/mmc_playlist_thumb_es.jpg';
+  const thumbnail = ({ ES: '/images/mmc-medicina-y-mision-es.png', PT: '/images/mmc-medicina-y-mision-pt.png', EN: '/images/mmc-medicina-y-mision-en.png' } as Record<string,string>)[language] || '/images/mmc-medicina-y-mision-es.png';
   const resources = [
     { id: 1, icon: ClipboardList, title: t('gcn.resources.item1.title'), desc: t('gcn.resources.item1.desc'), categories: ['MISSIONARIES'], pdfUrl: '/resources/donde-no-hay-doctor.pdf', coverUrl: '/resources/donde-no-hay-doctor-cover.png' },
     { id: 2, icon: BookOpen, title: t('gcn.resources.item2.title'), desc: t('gcn.resources.item2.desc'), categories: ['PROFESSIONALS', 'MISSIONARIES'], externalLink: 'https://idoctus.com/', coverUrl: '/resources/idoctus-logo.png' },
