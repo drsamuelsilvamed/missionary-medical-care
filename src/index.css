@@ -1,14 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=League+Spartan:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=League+Spartan:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap');
 @import "tailwindcss";
 
 :root {
   /* MMC Visual System v3.0 Official Design Tokens */
-  --mmc-navy: #0F172A;
-  --mmc-slate: #1E293B;
-  --mmc-teal: #0D9488;
-  --mmc-white: #FFFFFF;
-  --mmc-light: #F8FAFC;
-  --mmc-gold: #EAB308;
+  --mmc-navy: #17323B;
+  --mmc-slate: #33424A;
+  --mmc-teal: #287B78;
+  --mmc-white: #FFFCF6;
+  --mmc-light: #F6F1E7;
+  --mmc-gold: #B96743;
 
   --font-display: "League Spartan", "Montserrat", sans-serif;
   --font-heading: "League Spartan", "Montserrat", sans-serif;
@@ -93,37 +93,37 @@ button, a { cursor: pointer; }
 }
 
 /* MMC visual direction: documentary humanitarian editorial */
-.mmc-new-home { background: #f4f1ea; color: #172332; font-family: var(--font-body); }
-.mmc-new-home h1, .mmc-new-home h2, .mmc-new-home h3 { font-family: Georgia, 'Times New Roman', serif; }
-.mmc-hero { min-height: 720px; position: relative; display: flex; align-items: center; overflow: hidden; background: #132d3a; color: white; }
+.mmc-new-home { background: #f6f1e7; color: #17323b; font-family: var(--font-body); }
+.mmc-new-home h1, .mmc-new-home h2, .mmc-new-home h3 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; }
+.mmc-hero { min-height: 740px; position: relative; display: flex; align-items: center; overflow: hidden; background: #17323b; color: white; }
 .mmc-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: .9; }
-.mmc-hero-wash { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,29,39,.94) 0%, rgba(8,29,39,.74) 42%, rgba(8,29,39,.12) 100%); }
+.mmc-hero-wash { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,48,58,.96) 0%, rgba(18,48,58,.78) 48%, rgba(18,48,58,.18) 100%); }
 .mmc-hero-content { position: relative; z-index: 1; width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 150px 0 100px; }
-.mmc-kicker { color: #79e3d4; font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+.mmc-kicker { color: #b96743; font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
 .mmc-hero h1 { max-width: 720px; margin: 20px 0 24px; font-size: clamp(3.25rem, 7vw, 6.8rem); line-height: .92; letter-spacing: -.045em; }
 .mmc-hero-lead { max-width: 590px; color: #e6eceb; font-size: 19px; line-height: 1.65; }
 .mmc-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
 .mmc-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 21px; font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; transition: transform .2s, background .2s, color .2s; }
 .mmc-button:hover, .mmc-text-link:hover { transform: translateY(-2px); }
-.mmc-button-teal { background: #1a9b8e; color: white; }
-.mmc-button-teal:hover { background: #f0b35b; color: #172332; }
+.mmc-button-teal { background: #b96743; color: white; }
+.mmc-button-teal:hover { background: #d07c57; color: white; }
 .mmc-button-light { border: 1px solid rgba(255,255,255,.7); color: white; }
 .mmc-button-light:hover { background: white; color: #172332; }
 .mmc-button-dark { background: #172332; color: white; margin-top: 22px; }
 .mmc-hero-note { position: absolute; z-index: 1; right: 38px; bottom: 32px; display: flex; gap: 14px; align-items: center; color: #d8e3e2; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
-.mmc-hero-note span:first-child { color: #f0b35b; font-size: 17px; font-weight: 800; }
+.mmc-hero-note span:first-child { color: #e3af76; font-size: 17px; font-weight: 800; }
 .mmc-intro, .mmc-family, .mmc-impact { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
 .mmc-intro { display: grid; grid-template-columns: 1.15fr .85fr; gap: 90px; padding: 120px 0; }
 .mmc-intro h2, .mmc-section-heading h2, .mmc-family h2, .mmc-editorial h2, .mmc-impact h2, .mmc-final h2 { margin-top: 14px; color: #172332; font-size: clamp(2.3rem, 4vw, 4.3rem); line-height: 1; letter-spacing: -.04em; }
 .mmc-intro-body { align-self: end; max-width: 440px; color: #53616a; font-size: 18px; line-height: 1.7; }
 .mmc-text-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 24px; color: #168d81; font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; transition: transform .2s; }
-.mmc-care-section { padding: 100px max(24px, calc((100% - 1180px) / 2)); background: #e5eeeb; }
+.mmc-care-section { padding: 100px max(24px, calc((100% - 1180px) / 2)); background: #e4ebe4; }
 .mmc-section-heading { max-width: 610px; }
 .mmc-care-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; }
-.mmc-care-card { min-height: 325px; display: flex; flex-direction: column; padding: 28px; background: #fff; color: #172332; border-top: 4px solid #1a9b8e; transition: transform .2s, box-shadow .2s; }
+.mmc-care-card { min-height: 325px; display: flex; flex-direction: column; padding: 30px; background: #fffcf6; color: #17323b; border-top: 4px solid #b96743; transition: transform .2s, box-shadow .2s; }
 .mmc-care-card:hover { transform: translateY(-5px); box-shadow: 0 16px 30px rgba(23,35,50,.12); }
-.mmc-card-number { align-self: flex-end; color: #d08b3e; font-size: 12px; font-weight: 800; }
-.mmc-care-card svg { margin-top: 38px; color: #178f83; }
+.mmc-card-number { align-self: flex-end; color: #b96743; font-size: 12px; font-weight: 800; }
+.mmc-care-card svg { margin-top: 38px; color: #287b78; }
 .mmc-care-card h3 { margin-top: 18px; font-size: 25px; line-height: 1.05; }
 .mmc-care-card p { margin-top: 12px; color: #65727a; line-height: 1.55; }
 .mmc-care-card .mmc-text-link { margin-top: auto; }
@@ -132,12 +132,12 @@ button, a { cursor: pointer; }
 .mmc-family-image img, .mmc-impact-image img, .mmc-editorial img { width: 100%; height: 100%; object-fit: cover; }
 .mmc-family-copy { max-width: 470px; }
 .mmc-family-copy p:not(.mmc-kicker), .mmc-editorial-copy > p:not(.mmc-kicker), .mmc-impact-copy > p:not(.mmc-kicker) { margin-top: 24px; color: #59666d; font-size: 17px; line-height: 1.7; }
-.mmc-editorial { display: grid; grid-template-columns: .9fr 1.1fr; min-height: 540px; background: #d9e5e0; }
+.mmc-editorial { display: grid; grid-template-columns: .9fr 1.1fr; min-height: 540px; background: #dfe7df; }
 .mmc-editorial-copy { padding: 90px max(32px, calc((100vw - 1180px) / 2)) 90px max(32px, calc((100vw - 1180px) / 2)); align-self: center; }
 .mmc-editorial img { min-height: 540px; filter: saturate(.75); }
 .mmc-impact { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: center; padding: 120px 0; }
 .mmc-impact-image { height: 430px; }
-.mmc-final { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 70px max(24px, calc((100% - 1180px) / 2)); background: #172332; color: white; }
+.mmc-final { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 70px max(24px, calc((100% - 1180px) / 2)); background: #17323b; color: white; }
 .mmc-final h2 { max-width: 670px; color: white; font-size: clamp(2.2rem, 4vw, 4rem); }
 .mmc-final svg { color: #79e3d4; }
 @media (max-width: 760px) { .mmc-hero { min-height: 760px; align-items: flex-end; } .mmc-hero-content { padding: 110px 0 80px; } .mmc-hero h1 { font-size: clamp(3rem, 15vw, 5rem); } .mmc-hero-lead { font-size: 16px; } .mmc-hero-note { right: 24px; bottom: 22px; } .mmc-intro, .mmc-family, .mmc-editorial, .mmc-impact { display: block; padding: 76px 0; } .mmc-intro-body { margin-top: 30px; } .mmc-care-section { padding-top: 76px; padding-bottom: 76px; } .mmc-care-grid { grid-template-columns: 1fr; } .mmc-family-image, .mmc-impact-image { height: 330px; margin-bottom: 42px; } .mmc-editorial { padding: 0; } .mmc-editorial-copy { padding: 76px 24px; } .mmc-editorial img { min-height: 330px; } .mmc-final { display: block; padding-top: 58px; padding-bottom: 58px; } .mmc-final .mmc-button { margin-top: 30px; } }

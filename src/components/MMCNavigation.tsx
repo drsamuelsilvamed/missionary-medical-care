@@ -46,11 +46,11 @@ export function MMCNavigation() {
   };
 
   return (
-    <header className="w-full z-50 fixed top-0 left-0 font-sans shadow-md bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-800/80">
+    <header className="w-full z-50 fixed top-0 left-0 font-sans shadow-[0_8px_30px_rgba(23,35,50,.10)] bg-[#f8f4ec]/95 backdrop-blur-md border-b border-[#d9d0c1]">
       
       {/* 1. Top Bar - Descriptor & Language Selector */}
-      <div className="bg-[#080D1A] text-white text-[10px] uppercase tracking-widest py-1.5 px-6 md:px-12 flex justify-between items-center border-b border-slate-800">
-        <div className="flex items-center gap-4 text-slate-400">
+      <div className="bg-[#17323b] text-white text-[10px] uppercase tracking-widest py-1.5 px-6 md:px-12 flex justify-between items-center border-b border-white/10">
+        <div className="flex items-center gap-4 text-[#d9e5e0]">
           <span className="inline-flex items-center gap-2 font-medium">
             <Globe className="w-3.5 h-3.5 text-[#0D9488]" />
             <span className="hidden sm:inline">
@@ -69,7 +69,7 @@ export function MMCNavigation() {
               href="https://www.instagram.com/missionarymedicalcare/" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="inline-flex items-center text-slate-400 hover:text-teal-400 transition-colors"
+              className="inline-flex items-center text-[#d9e5e0] hover:text-[#f0b35b] transition-colors"
               aria-label="Instagram"
             >
               <Instagram className="w-3.5 h-3.5" />
@@ -78,30 +78,30 @@ export function MMCNavigation() {
               href="https://www.youtube.com/@MISSIONARYMEDICALCARE" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="inline-flex items-center text-slate-400 hover:text-teal-400 transition-colors"
+              className="inline-flex items-center text-[#d9e5e0] hover:text-[#f0b35b] transition-colors"
               aria-label="YouTube"
             >
               <Youtube className="w-3.5 h-3.5" />
             </a>
-            <div className="w-px h-3 bg-slate-800"></div>
+            <div className="w-px h-3 bg-white/20"></div>
           </div>
 
           <div className="flex items-center gap-1.5 text-[11px] font-semibold">
             <button 
               onClick={() => setLanguage('ES')} 
-              className={`px-2 py-0.5 rounded-xs transition-colors ${language === 'ES' ? 'text-white bg-[#0D9488] font-bold' : 'text-slate-400 hover:text-white'}`}
+              className={`px-2 py-0.5 transition-colors ${language === 'ES' ? 'text-white bg-[#b96743] font-bold' : 'text-[#d9e5e0] hover:text-white'}`}
             >
               ES
             </button>
             <button 
               onClick={() => setLanguage('PT')} 
-              className={`px-2 py-0.5 rounded-xs transition-colors ${language === 'PT' ? 'text-white bg-[#0D9488] font-bold' : 'text-slate-400 hover:text-white'}`}
+              className={`px-2 py-0.5 transition-colors ${language === 'PT' ? 'text-white bg-[#b96743] font-bold' : 'text-[#d9e5e0] hover:text-white'}`}
             >
               PT
             </button>
             <button 
               onClick={() => setLanguage('EN')} 
-              className={`px-2 py-0.5 rounded-xs transition-colors ${language === 'EN' ? 'text-white bg-[#0D9488] font-bold' : 'text-slate-400 hover:text-white'}`}
+              className={`px-2 py-0.5 transition-colors ${language === 'EN' ? 'text-white bg-[#b96743] font-bold' : 'text-[#d9e5e0] hover:text-white'}`}
             >
               EN
             </button>
@@ -125,13 +125,13 @@ export function MMCNavigation() {
                 to={link.to}
                 className={`text-xs font-bold uppercase tracking-wider transition-colors relative py-1.5 ${
                   active
-                    ? 'text-teal-400 font-extrabold'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'text-[#b96743] font-extrabold'
+                    : 'text-[#33424a] hover:text-[#b96743]'
                 }`}
               >
                 {link.name}
                 {active && (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#0D9488] rounded-full shadow-[0_0_8px_rgba(13,148,136,0.8)]" />
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#b96743]" />
                 )}
               </Link>
             );
@@ -142,25 +142,19 @@ export function MMCNavigation() {
         <div className="hidden lg:flex items-center gap-3">
           <Link
             to="/contact"
-            className="text-slate-300 hover:text-white border border-slate-700 hover:border-teal-500/50 px-4 py-2 rounded-xs text-xs font-bold tracking-wider uppercase transition-all"
+            className="text-[#33424a] hover:text-[#17323b] border border-[#cfc4b4] hover:border-[#b96743] px-4 py-2 text-xs font-bold tracking-wider uppercase transition-all"
           >
             {getTranslation('CONTACTO', 'CONTATO', 'CONTACT')}
-          </Link>
-          <Link
-            to="/donate"
-            className="bg-[#0D9488] hover:bg-teal-600 text-white px-5 py-2 rounded-xs text-xs font-extrabold tracking-wider uppercase transition-all shadow-sm"
-          >
-            {getTranslation('DONAR', 'DOAR', 'DONATE')}
           </Link>
         </div>
 
         {/* Mobile Hamburger */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="lg:hidden text-white p-2 focus:outline-none hover:text-teal-400 transition-colors"
+          className="lg:hidden text-[#17323b] p-2 focus:outline-none hover:text-[#b96743] transition-colors"
           aria-label="Toggle Navigation"
         >
-          {isOpen ? <X className="w-6 h-6 text-teal-400" /> : <Menu className="w-6 h-6" />}
+          {isOpen ? <X className="w-6 h-6 text-[#b96743]" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
 

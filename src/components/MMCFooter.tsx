@@ -35,10 +35,10 @@ export function MMCFooter() {
 
           <div className="flex items-center gap-3">
             <Link
-              to="/donate"
-              className="px-5 py-2.5 bg-[#0D9488] hover:bg-teal-600 text-white rounded-xs text-xs font-bold tracking-wider uppercase transition-all shadow-sm"
+              to="/contact"
+              className="px-5 py-2.5 bg-[#b96743] hover:bg-[#d07c57] text-white text-xs font-bold tracking-wider uppercase transition-all shadow-sm"
             >
-              {getTranslation('DONAR', 'DOAR', 'DONATE')}
+              {getTranslation('CONTACTO INSTITUCIONAL', 'CONTATO INSTITUCIONAL', 'INSTITUTIONAL CONTACT')}
             </Link>
           </div>
         </div>
