@@ -194,11 +194,11 @@ export function MMCNavigation() {
                   {getTranslation('CONTACTO', 'CONTATO', 'CONTACT')}
                 </Link>
                 <Link
-                  to="/donate"
+                  to="/contact"
                   onClick={() => setIsOpen(false)}
-                  className="text-center block bg-[#0D9488] hover:bg-teal-600 text-white py-2.5 rounded-xs text-xs font-extrabold uppercase tracking-wider shadow-sm"
+                  className="text-center block bg-[#d8433e] hover:bg-[#202020] text-white py-2.5 rounded-xs text-xs font-extrabold uppercase tracking-wider shadow-sm"
                 >
-                  {getTranslation('DONAR', 'DOAR', 'DONATE')}
+                  {getTranslation('ESCRÍBENOS', 'FALE CONOSCO', 'WRITE TO US')}
                 </Link>
               </div>
             </div>
