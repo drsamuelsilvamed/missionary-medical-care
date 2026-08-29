@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { ScrollToTop } from './components/ScrollToTop';
 import { MMCDisclaimerModal } from './components/MMCDisclaimerModal';
 import { Home } from './pages/Home';
@@ -22,7 +22,6 @@ import { DonatePage } from './pages/DonatePage';
 import { VolunteerRecruitmentPage } from './pages/VolunteerRecruitmentPage';
 import { ChurchEngagementPage } from './pages/ChurchEngagementPage';
 import { StoriesPage } from './pages/StoriesPage';
-import { ResourcesPage } from './pages/ResourcesPage';
 import { FAQPage } from './pages/FAQPage';
 import { ContactPage } from './pages/ContactPage';
 import { SobreMi } from './pages/SobreMi';
@@ -48,8 +47,9 @@ export default function App() {
         <Route path="/atencion" element={<MMCCarePage />} />
         <Route path="/cuidado" element={<MMCCarePage />} />
         
-        <Route path="/academy" element={<MMCAcademyPage />} />
-        <Route path="/academia" element={<MMCAcademyPage />} />
+        <Route path="/resources" element={<MMCAcademyPage />} />
+        <Route path="/academy" element={<Navigate to="/resources" replace />} />
+        <Route path="/academia" element={<Navigate to="/resources" replace />} />
         <Route path="/academy/medicina-y-mision" element={<MedicinaYMisionCoursePage />} />
         <Route path="/academy/curso-01" element={<MedicinaYMisionCoursePage />} />
         <Route path="/academia/medicina-e-missao" element={<MedicinaYMisionCoursePage />} />
@@ -96,7 +96,6 @@ export default function App() {
         <Route path="/stories" element={<StoriesPage />} />
         {/* Public site keeps stories institutional and anonymized; legacy clinical testimonials are not exposed. */}
         <Route path="/patient-stories" element={<StoriesPage />} />
-        <Route path="/resources" element={<ResourcesPage />} />
         <Route path="/faq" element={<FAQPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/contacto" element={<ContactPage />} />

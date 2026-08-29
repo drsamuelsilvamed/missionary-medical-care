@@ -915,7 +915,7 @@ export function MedicinaYMisionCoursePage() {
               <span>{getTranslation('Ver la Serie', 'Ver a Série', 'Watch the Series')}</span>
             </a>
             <Link
-              to="/academy"
+              to="/resources"
               className="w-full sm:w-auto px-8 py-3.5 bg-transparent hover:bg-white/10 text-slate-300 border border-slate-700 hover:border-slate-500 font-bold text-xs tracking-widest uppercase transition-all rounded-xs shadow-sm inline-flex items-center justify-center gap-2"
             >
               <span>{getTranslation('MMC Academia', 'MMC Academia', 'MMC Academia')}</span>

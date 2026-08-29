@@ -120,7 +120,7 @@ export const MMC_LANGUAGE = {
 export const MMC_ROUTES = {
   home: "/",
   care: "/care",
-  academy: "/academy",
+  academy: "/resources",
   network: "/network",
   research: "/research",
   about: "/about",

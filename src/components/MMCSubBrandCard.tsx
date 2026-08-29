@@ -34,7 +34,7 @@ export function MMCSubBrandCard({ type, className = '' }: MMCSubBrandCardProps) 
       tag: getTranslation('Soporte Clínico', 'Suporte Clínico', 'Clinical Support'),
     },
     ACADEMY: {
-      to: '/academy',
+      to: '/resources',
       branchTitle: getTranslation('MMC ACADEMIA', 'MMC ACADEMIA', 'MMC ACADEMIA'),
       descriptor: getTranslation('Educación, medicina transcultural y formación', 'Educação, medicina transcultural e formação', 'Education, cross-cultural medicine & training'),
       description: getTranslation(
