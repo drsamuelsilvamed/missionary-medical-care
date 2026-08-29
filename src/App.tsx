@@ -5,6 +5,7 @@ import { Home } from './pages/Home';
 import { MMCCarePage } from './pages/MMCCarePage';
 import { MMCAcademyPage } from './pages/MMCAcademyPage';
 import { MedicinaYMisionCoursePage } from './pages/MedicinaYMisionCoursePage';
+import { EmergenciasCampoCoursePage } from './pages/EmergenciasCampoCoursePage';
 import { MMCNetworkPage } from './pages/MMCNetworkPage';
 import { MMCResearchPage } from './pages/MMCResearchPage';
 import { MMCAboutPage } from './pages/MMCAboutPage';
@@ -54,6 +55,10 @@ export default function App() {
         <Route path="/academy/curso-01" element={<MedicinaYMisionCoursePage />} />
         <Route path="/academia/medicina-e-missao" element={<MedicinaYMisionCoursePage />} />
         <Route path="/academy/medicine-and-mission" element={<MedicinaYMisionCoursePage />} />
+        <Route path="/academy/emergencias-campo-misionero" element={<EmergenciasCampoCoursePage />} />
+        <Route path="/academy/curso-emergencias" element={<EmergenciasCampoCoursePage />} />
+        <Route path="/academia/emergencias-campo-missionario" element={<EmergenciasCampoCoursePage />} />
+        <Route path="/academy/mission-field-emergencies" element={<EmergenciasCampoCoursePage />} />
         
         <Route path="/network" element={<MMCNetworkPage />} />
         <Route path="/red" element={<MMCNetworkPage />} />
