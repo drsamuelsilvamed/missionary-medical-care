@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 
 type ResourceKind = 'all' | 'COURSE' | 'SERIES' | 'MISSIONARIES' | 'PROFESSIONALS' | 'CHURCHES' | 'AGENCIES' | 'FAMILIES';
+type EpisodePdfStatus = 'available' | 'pending';
 
 export function MMCAcademyPage() {
   const { language } = useLanguage();
@@ -43,6 +44,42 @@ export function MMCAcademyPage() {
     PT: '/images/mmc-emergencias-campo-pt.png',
     EN: '/images/mmc-emergencias-campo-en.png',
   }[language];
+
+  const emergencyEpisodes: {
+    code: string;
+    episode: string;
+    title: string;
+    summary: string;
+    flow: string[];
+    highlights: string[];
+    pdfStatus: EpisodePdfStatus;
+    pdfUrl?: string;
+  }[] = [
+    {
+      code: 'MMC-ACA-EMG-EP01',
+      episode: tr('Episodio 1', 'Episódio 1', 'Episode 1'),
+      title: tr('Cuando la ayuda está lejos', 'Quando a ajuda está longe', 'When help is far away'),
+      summary: tr(
+        'Guía práctica de repaso para reconocer gravedad, actuar con seguridad, pedir ayuda y decidir referencia o traslado en contextos remotos.',
+        'Guia prática de revisão para reconhecer gravidade, agir com segurança, pedir ajuda e decidir encaminhamento ou traslado em contextos remotos.',
+        'A practical review guide for recognizing severity, acting safely, requesting help, and deciding referral or transfer in remote contexts.'
+      ),
+      flow: [
+        tr('Video', 'Vídeo', 'Video'),
+        tr('Resumen', 'Resumo', 'Summary'),
+        tr('Algoritmo', 'Algoritmo', 'Algorithm'),
+        tr('Tarjeta de campo', 'Cartão de campo', 'Field card'),
+        'PDF',
+      ],
+      highlights: [
+        tr('Reconocer -> Estabilizar -> Decidir', 'Reconhecer -> Estabilizar -> Decidir', 'Recognize -> Stabilize -> Decide'),
+        tr('Cinco preguntas ante una emergencia', 'Cinco perguntas diante de uma emergência', 'Five questions in an emergency'),
+        tr('Tarjeta rápida de campo', 'Cartão rápido de campo', 'Quick field card'),
+      ],
+      pdfStatus: 'available',
+      pdfUrl: '/resources/mmc-academia/emergencias-campo-misionero-ep01.pdf',
+    },
+  ];
 
   const paths = [
     {
@@ -104,6 +141,23 @@ export function MMCAcademyPage() {
       imageFit: 'cover',
       actionLabel: tr('Ver curso', 'Ver curso', 'View course'),
       to: '/academy/curso-01',
+    },
+    {
+      kind: 'COURSE' as const,
+      code: 'MMC-ACA-CUR-001-PDF-01',
+      type: 'PDF',
+      title: tr('Medicina y Misión - Episodio 01', 'Medicina e Missão - Episódio 01', 'Medicine and Mission - Episode 01'),
+      body: tr(
+        'Guía de estudio del Curso Fundacional 01 sobre antropología cristiana, salud, ciencia, dignidad humana e implicaciones para la práctica médica y misionera.',
+        'Guia de estudo do Curso Fundacional 01 sobre antropologia cristã, saúde, ciência, dignidade humana e implicações para a prática médica e missionária.',
+        'Study guide for Foundational Course 01 on Christian anthropology, health, science, human dignity, and implications for medical and missionary practice.'
+      ),
+      icon: FileText,
+      categories: ['MISSIONARIES', 'PROFESSIONALS', 'CHURCHES', 'FAMILIES'],
+      coverUrl: courseThumbnail,
+      imageFit: 'cover',
+      actionLabel: tr('Descargar PDF', 'Baixar PDF', 'Download PDF'),
+      pdfUrl: '/resources/mmc-academia/medicina-y-mision-ep01.pdf',
     },
     {
       kind: 'SERIES' as const,
@@ -396,6 +450,84 @@ export function MMCAcademyPage() {
               {tr('Abrir YouTube', 'Abrir YouTube', 'Open YouTube')}
             </a>
           </article>
+
+          <div className="lg:col-span-2">
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="mb-2 text-[11px] font-black uppercase tracking-[.16em] text-[#287B78]">
+                  {tr('Recursos por video', 'Recursos por vídeo', 'Video resources')}
+                </p>
+                <h3 className="font-heading text-[clamp(2rem,3.5vw,3.6rem)] font-black leading-none tracking-[-.045em] text-[#202020]">
+                  {tr('PDFs asociados a cada episodio', 'PDFs associados a cada episódio', 'PDFs linked to each episode')}
+                </h3>
+              </div>
+              <p className="max-w-md text-sm leading-6 text-[#646464]">
+                {tr(
+                  'Cada video puede recibir un PDF complementario con resumen, algoritmo, tarjeta rápida y limitaciones educativas visibles.',
+                  'Cada vídeo pode receber um PDF complementar com resumo, algoritmo, cartão rápido e limitações educativas visíveis.',
+                  'Each video can receive a companion PDF with summary, algorithm, quick card, and visible educational limitations.'
+                )}
+              </p>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-2">
+              {emergencyEpisodes.map((episode) => {
+                const pdfAvailable = episode.pdfStatus === 'available' && Boolean(episode.pdfUrl);
+                return (
+                  <article key={episode.code} className="grid min-h-[360px] gap-6 border border-[#ded7cb] bg-white p-6 md:grid-cols-[150px_1fr]">
+                    <div className="flex flex-col justify-between bg-[#f1f1ed] p-5">
+                      <div>
+                        <p className="text-[10px] font-black uppercase tracking-[.14em] text-[#d8433e]">{episode.episode}</p>
+                        <p className="mt-3 break-words text-sm font-black text-[#202020]">{episode.code}</p>
+                      </div>
+                      <FileText className="text-[#287B78]" size={34} aria-hidden="true" />
+                    </div>
+
+                    <div className="flex min-w-0 flex-col">
+                      <strong className="block break-words text-2xl font-black leading-none tracking-[-.03em] text-[#202020]">
+                        {episode.title}
+                      </strong>
+                      <p className="mt-4 text-sm leading-6 text-[#646464]">{episode.summary}</p>
+
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {episode.flow.map((step) => (
+                          <span key={step} className="bg-[#17323b] px-3 py-2 text-[10px] font-black uppercase tracking-[.08em] text-white">
+                            {step}
+                          </span>
+                        ))}
+                      </div>
+
+                      <ul className="mt-5 space-y-2">
+                        {episode.highlights.map((highlight) => (
+                          <li key={highlight} className="flex gap-2 text-sm font-bold leading-5 text-[#202020]">
+                            <ShieldCheck className="mt-[1px] shrink-0 text-[#287B78]" size={16} aria-hidden="true" />
+                            <span>{highlight}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {pdfAvailable ? (
+                        <a
+                          href={episode.pdfUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-auto inline-flex w-max items-center gap-2 pt-7 text-[11px] font-black uppercase tracking-[.12em] text-[#287B78] hover:text-[#d8433e]"
+                        >
+                          <Download size={17} />
+                          {tr('Descargar PDF', 'Baixar PDF', 'Download PDF')}
+                        </a>
+                      ) : (
+                        <span className="mt-auto inline-flex w-max items-center gap-2 pt-7 text-[11px] font-black uppercase tracking-[.12em] text-[#8a6d3b]">
+                          <FileText size={17} />
+                          {tr('PDF en preparación', 'PDF em preparação', 'PDF in preparation')}
+                        </span>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
