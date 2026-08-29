@@ -35,7 +35,7 @@ export function MMCNavigation() {
       to: '/about',
     },
     {
-      name: getTranslation('RECURSOS', 'RECURSOS', 'RESOURCES'),
+      name: getTranslation('ACADEMIA', 'ACADEMIA', 'ACADEMY'),
       to: '/resources',
     },
   ];

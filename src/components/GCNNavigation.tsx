@@ -42,7 +42,7 @@ export function GCNNavigation() {
       ]
     },
     {
-      title: getTranslation('RECURSOS', 'RECURSOS', 'RESOURCES'),
+      title: getTranslation('ACADEMIA', 'ACADEMIA', 'ACADEMY'),
       items: [
         { label: getTranslation('Para misioneros', 'Para missionários', 'For Missionaries'), to: '/resources' },
         { label: getTranslation('Para iglesias', 'Para igrejas', 'For Churches'), to: '/resources' },
