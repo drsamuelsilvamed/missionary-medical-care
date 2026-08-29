@@ -32,7 +32,7 @@ export function MMCLogo({
     }
     if (subBrand === 'ACADEMY') {
       if (language === 'PT') return 'ACADEMIA';
-      if (language === 'EN') return 'ACADEMY';
+      if (language === 'EN') return 'ACADEMIA';
       return 'ACADEMIA';
     }
     if (subBrand === 'NETWORK') {

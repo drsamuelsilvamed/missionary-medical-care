@@ -27,6 +27,8 @@ export function MedicinaYMisionCoursePage() {
     return es;
   };
 
+  const medicineMissionPlaylistUrl = 'https://youtube.com/playlist?list=PLW5K2DQoyeEU&si=bdMBrlgeZEhCBEgM';
+
   const modules = [
     {
       num: '01',
@@ -386,7 +388,7 @@ export function MedicinaYMisionCoursePage() {
           <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-800/90 border border-teal-500/30">
             <GraduationCap className="w-4 h-4 text-[#0D9488]" />
             <span className="text-[10px] md:text-[11px] font-bold uppercase tracking-widest text-teal-300 font-sans">
-              MMC ACADEMY · {getTranslation('CURSO FUNDACIONAL 01', 'CURSO FUNDACIONAL 01', 'FOUNDATIONAL COURSE 01')}
+              MMC ACADEMIA · {getTranslation('CURSO FUNDACIONAL 01', 'CURSO FUNDACIONAL 01', 'FOUNDATIONAL COURSE 01')}
             </span>
           </div>
 
@@ -473,7 +475,7 @@ export function MedicinaYMisionCoursePage() {
               <span>{getTranslation('Explorar el Programa', 'Explorar o Programa', 'Explore Syllabus')}</span>
             </a>
             <a
-              href="https://youtube.com/playlist?list=PLW5K2DQoyeEU&si=GVRhmnYR22jWktHc"
+                  href={medicineMissionPlaylistUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-8 py-3.5 bg-transparent hover:bg-white/10 text-white border border-slate-600 hover:border-slate-400 font-bold text-xs tracking-widest uppercase transition-all rounded-xs backdrop-blur-xs shadow-sm inline-flex items-center justify-center gap-2"
@@ -502,9 +504,9 @@ export function MedicinaYMisionCoursePage() {
 
           <p className="text-slate-700 text-base sm:text-lg leading-relaxed font-sans font-normal">
             {getTranslation(
-              'Medicina y Misión es el Curso Fundacional 01 de MMC Academy. Explora cómo nuestra comprensión del ser humano transforma nuestra manera de comprender la salud, la enfermedad, el sufrimiento, la medicina, la ética, la misión y la tecnología.',
-              'Medicina e Missão é o Curso Fundacional 01 da MMC Academy. Explora como a nossa compreensão do ser humano transforma a nossa maneira de compreender a saúde, a doença, o sofrimento, a medicina, a ética, a missão e a tecnologia.',
-              'Medicine & Mission is Foundational Course 01 of MMC Academy. It explores how our understanding of the human person transforms our understanding of health, disease, suffering, healthcare, ethics, missions, and technology.'
+              'Medicina y Misión es el Curso Fundacional 01 de MMC Academia. Explora cómo nuestra comprensión del ser humano transforma nuestra manera de comprender la salud, la enfermedad, el sufrimiento, la medicina, la ética, la misión y la tecnología.',
+              'Medicina e Missão é o Curso Fundacional 01 da MMC Academia. Explora como a nossa compreensão do ser humano transforma a nossa maneira de compreender a saúde, a doença, o sofrimento, a medicina, a ética, a missão e a tecnologia.',
+              'Medicine & Mission is Foundational Course 01 of MMC Academia. It explores how our understanding of the human person transforms our understanding of health, disease, suffering, healthcare, ethics, missions, and technology.'
             )}
           </p>
 
@@ -638,7 +640,7 @@ export function MedicinaYMisionCoursePage() {
                       {mod.lessons.map((les, lIdx) => (
                         <div
                           key={lIdx}
-                          className="flex items-center justify-between p-3.5 rounded-sm bg-slate-50 border border-slate-200/70 text-xs sm:text-sm font-sans gap-3"
+                          className="flex items-center p-3.5 rounded-sm bg-slate-50 border border-slate-200/70 text-xs sm:text-sm font-sans gap-3"
                         >
                           <div className="flex items-center gap-3">
                             <span className="font-mono text-xs font-bold text-slate-400">
@@ -648,15 +650,6 @@ export function MedicinaYMisionCoursePage() {
                               {les.title}
                             </span>
                           </div>
-                          <span
-                            className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-xs shrink-0 ${
-                              les.status === 'Disponible' || les.status === 'Disponível' || les.status === 'Available'
-                                ? 'bg-teal-50 text-[#0D9488] border border-teal-200'
-                                : 'bg-slate-100 text-slate-500 border border-slate-200'
-                            }`}
-                          >
-                            {les.status}
-                          </span>
                         </div>
                       ))}
                     </div>
@@ -913,7 +906,7 @@ export function MedicinaYMisionCoursePage() {
               <span>{getTranslation('Explorar el Curso', 'Explorar o Curso', 'Explore Course')}</span>
             </a>
             <a
-              href="https://youtube.com/playlist?list=PLW5K2DQoyeEU&si=GVRhmnYR22jWktHc"
+              href={medicineMissionPlaylistUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-8 py-3.5 bg-transparent hover:bg-white/10 text-white border border-slate-600 hover:border-slate-400 font-bold text-xs tracking-widest uppercase transition-all rounded-xs shadow-sm inline-flex items-center justify-center gap-2"
@@ -925,7 +918,7 @@ export function MedicinaYMisionCoursePage() {
               to="/academy"
               className="w-full sm:w-auto px-8 py-3.5 bg-transparent hover:bg-white/10 text-slate-300 border border-slate-700 hover:border-slate-500 font-bold text-xs tracking-widest uppercase transition-all rounded-xs shadow-sm inline-flex items-center justify-center gap-2"
             >
-              <span>{getTranslation('MMC Academy', 'MMC Academy', 'MMC Academy')}</span>
+              <span>{getTranslation('MMC Academia', 'MMC Academia', 'MMC Academia')}</span>
             </Link>
           </div>
         </div>

@@ -1,272 +1,568 @@
-/**
- * MMC ARCHITECTURE PRESERVATION RULE
- *
- * This component is part of the consolidated MMC architecture.
- *
- * DO NOT:
- * - delete this page
- * - remove clinical capabilities
- * - remove OPSEC
- * - remove the 6-level care model
- * - change existing routes
- * - rebuild the visual identity
- *
- * This update changes only:
- * - public positioning
- * - terminology
- * - CTAs
- * - semantic hierarchy
- * - public descriptions
- */
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { MMCNavigation } from '../components/MMCNavigation';
 import { MMCFooter } from '../components/MMCFooter';
 import {
-  GraduationCap,
-  BookOpen,
-  ShieldCheck,
-  Cpu,
-  HeartPulse,
-  Award,
-  Users,
   ArrowRight,
+  BookOpen,
+  ClipboardList,
+  Download,
+  ExternalLink,
+  FileText,
+  GraduationCap,
+  Library,
+  ListFilter,
+  Search,
+  PlayCircle,
+  ShieldCheck,
+  Stethoscope,
 } from 'lucide-react';
+
+type ResourceKind = 'all' | 'COURSE' | 'SERIES' | 'MISSIONARIES' | 'PROFESSIONALS' | 'CHURCHES' | 'AGENCIES' | 'FAMILIES';
 
 export function MMCAcademyPage() {
   const { language } = useLanguage();
+  const [filter, setFilter] = useState<ResourceKind>('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
-  const getTranslation = (es: string, pt: string, en: string) => {
+  const tr = (es: string, pt: string, en: string) => {
     if (language === 'PT') return pt;
     if (language === 'EN') return en;
     return es;
   };
 
+  const emergenciesPlaylistUrl = 'https://youtube.com/playlist?list=PLD5DVsNerqA8&si=Qt-zrsByUX1-ubGp';
+  const courseThumbnail = {
+    ES: '/images/mmc-medicina-y-mision-es.png',
+    PT: '/images/mmc-medicina-y-mision-pt.png',
+    EN: '/images/mmc-medicina-y-mision-en.png',
+  }[language];
+  const emergenciesThumbnail = {
+    ES: '/images/mmc-emergencias-campo-es.png',
+    PT: '/images/mmc-emergencias-campo-pt.png',
+    EN: '/images/mmc-emergencias-campo-en.png',
+  }[language];
+
+  const paths = [
+    {
+      num: '01',
+      title: tr('Comenzar desde lo fundamental', 'Começar pelo fundamental', 'Begin with the foundations'),
+      body: tr(
+        'Curso Fundacional 01: medicina, misión, salud, ciencia y ser humano.',
+        'Curso Fundacional 01: medicina, missão, saúde, ciência e ser humano.',
+        'Foundational Course 01: medicine, mission, health, science, and the human person.'
+      ),
+      to: '#curso-destacado',
+    },
+    {
+      num: '02',
+      title: tr('Prepararse para emergencias misioneras', 'Preparar-se para emergências missionárias', 'Prepare for mission-field emergencies'),
+      body: tr(
+        'Serie audiovisual práctica para situaciones donde la ayuda está lejos.',
+        'Série audiovisual prática para situações em que a ajuda está longe.',
+        'A practical audiovisual series for situations where help is far away.'
+      ),
+      to: '#series',
+    },
+    {
+      num: '03',
+      title: tr('Consultar PDFs y guías', 'Consultar PDFs e guias', 'Consult PDFs and guides'),
+      body: tr(
+        'Recursos descargables con estado, público, tema y limitaciones visibles.',
+        'Recursos para download com estado, público, tema e limitações visíveis.',
+        'Downloadable resources with visible status, audience, topic, and limitations.'
+      ),
+      to: '#biblioteca',
+    },
+    {
+      num: '04',
+      title: tr('Explorar áreas de formación', 'Explorar áreas de formação', 'Explore formation areas'),
+      body: tr(
+        'Mapa sobrio de temas actuales sin presentar como disponible lo que aún no existe.',
+        'Mapa sóbrio de temas atuais sem apresentar como disponível o que ainda não existe.',
+        'A sober map of current topics without presenting unavailable content as available.'
+      ),
+      to: '#areas',
+    },
+  ];
+
+  const resources = [
+    {
+      kind: 'COURSE' as const,
+      code: 'MMC-ACA-CUR-001',
+      type: tr('Curso', 'Curso', 'Course'),
+      title: tr('Curso Fundacional 01 - Medicina y Misión', 'Curso Fundacional 01 - Medicina e Missão', 'Foundational Course 01 - Medicine and Mission'),
+      body: tr(
+        'Estado BORRADOR. Español. 7 módulos y 21 lecciones confirmadas.',
+        'Estado BORRADOR. Espanhol. 7 módulos e 21 lições confirmadas.',
+        'BORRADOR status. Spanish. 7 modules and 21 confirmed lessons.'
+      ),
+      icon: BookOpen,
+      categories: ['MISSIONARIES', 'PROFESSIONALS', 'CHURCHES', 'FAMILIES'],
+      coverUrl: courseThumbnail,
+      imageFit: 'cover',
+      actionLabel: tr('Ver curso', 'Ver curso', 'View course'),
+      to: '/academy/curso-01',
+    },
+    {
+      kind: 'SERIES' as const,
+      code: 'MMC-ACA-SER-001',
+      type: tr('Serie', 'Série', 'Series'),
+      title: tr('Emergencias en el Campo Misionero', 'Emergências no Campo Missionário', 'Emergencies in the Mission Field'),
+      body: tr(
+        'Serie audiovisual en preparación progresiva.',
+        'Série audiovisual em preparação progressiva.',
+        'Audiovisual series in progressive preparation.'
+      ),
+      icon: PlayCircle,
+      categories: ['MISSIONARIES', 'PROFESSIONALS', 'FAMILIES'],
+      coverUrl: emergenciesThumbnail,
+      imageFit: 'cover',
+      actionLabel: tr('Abrir YouTube', 'Abrir YouTube', 'Open YouTube'),
+      externalLink: emergenciesPlaylistUrl,
+    },
+    {
+      kind: 'MISSIONARIES' as const,
+      code: 'MMC-RES-PDF-001',
+      type: 'PDF',
+      title: tr('Donde no hay médico', 'Onde não há médico', 'Where There Is No Doctor'),
+      body: tr(
+        'Guía práctica de atención primaria y cuidado de salud para contextos rurales y de acceso limitado.',
+        'Guia prático de atenção primária e cuidado de saúde para contextos rurais e de acesso limitado.',
+        'Practical primary health care guide for rural and limited-access contexts.'
+      ),
+      icon: ClipboardList,
+      categories: ['MISSIONARIES', 'FAMILIES', 'CHURCHES'],
+      coverUrl: '/resources/donde-no-hay-doctor-cover.png',
+      imageFit: 'contain',
+      actionLabel: tr('Descargar PDF', 'Baixar PDF', 'Download PDF'),
+      pdfUrl: '/resources/donde-no-hay-doctor.pdf',
+    },
+    {
+      kind: 'PROFESSIONALS' as const,
+      code: 'MMC-RES-EXT-001',
+      type: tr('Recurso externo', 'Recurso externo', 'External resource'),
+      title: 'iDoctus',
+      body: tr(
+        'Aplicación de referencia para médicos en español, con apoyo para consulta clínica y farmacológica.',
+        'Aplicativo de referência para médicos em espanhol, com apoio para consulta clínica e farmacológica.',
+        'Spanish-language reference app for physicians, supporting clinical and pharmacological consultation.'
+      ),
+      icon: Library,
+      categories: ['PROFESSIONALS', 'MISSIONARIES'],
+      coverUrl: '/resources/idoctus-logo.png',
+      imageFit: 'contain',
+      actionLabel: tr('Visitar recurso', 'Visitar recurso', 'Visit resource'),
+      externalLink: 'https://idoctus.com/',
+    },
+    {
+      kind: 'PROFESSIONALS' as const,
+      code: 'MMC-RES-EXT-002',
+      type: tr('Recurso externo', 'Recurso externo', 'External resource'),
+      title: tr('MSD Manual Consumer Version', 'MSD Manual Consumer Version', 'MSD Manual Consumer Version'),
+      body: tr(
+        'Información médica clara, práctica y gratuita sobre enfermedades y tratamientos en lenguaje accesible.',
+        'Informação médica clara, prática e gratuita sobre doenças e tratamentos em linguagem acessível.',
+        'Clear, practical, free medical information about diseases and treatments in accessible language.'
+      ),
+      icon: FileText,
+      categories: ['PROFESSIONALS', 'MISSIONARIES', 'FAMILIES'],
+      coverUrl: '/resources/msd-logo.jpg',
+      imageFit: 'contain',
+      actionLabel: tr('Visitar recurso', 'Visitar recurso', 'Visit resource'),
+      externalLink: 'https://www.msdmanuals.com/home',
+    },
+  ];
+
+  const categoryLabel = (key: string) => ({
+    MISSIONARIES: tr('Misionero', 'Missionário', 'Missionary'),
+    CHURCHES: tr('Iglesia', 'Igreja', 'Church'),
+    AGENCIES: tr('Agencia', 'Agência', 'Agency'),
+    PROFESSIONALS: tr('Profesional de salud', 'Profissional de saúde', 'Health professional'),
+    FAMILIES: tr('Familia', 'Família', 'Family'),
+    COURSE: tr('Curso', 'Curso', 'Course'),
+    SERIES: tr('Serie', 'Série', 'Series'),
+  } as Record<string, string>)[key] ?? key;
+
+  const visibleResources = resources.filter((resource) => {
+    const matchesFilter =
+      filter === 'all' ||
+      resource.kind === filter ||
+      resource.categories.includes(filter);
+    const searchable = `${resource.code} ${resource.type} ${resource.title} ${resource.body} ${resource.categories.map(categoryLabel).join(' ')}`.toLowerCase();
+    return matchesFilter && searchable.includes(searchQuery.toLowerCase());
+  });
+
+  const areas = [
+    tr('Medicina y salud', 'Medicina e saúde', 'Medicine and health'),
+    tr('Medicina transcultural y de campo', 'Medicina transcultural e de campo', 'Transcultural and field medicine'),
+    tr('Emergencias misioneras', 'Emergências missionárias', 'Mission-field emergencies'),
+    tr('Salud global', 'Saúde global', 'Global health'),
+    tr('Bioética', 'Bioética', 'Bioethics'),
+    tr('Ciencia, fe y cosmovisión', 'Ciência, fé e cosmovisão', 'Science, faith, and worldview'),
+    tr('Telemedicina y salud digital', 'Telemedicina e saúde digital', 'Telemedicine and digital health'),
+    tr('Inteligencia artificial y medicina', 'Inteligência artificial e medicina', 'Artificial intelligence and medicine'),
+    tr('Seguridad, privacidad y OPSEC', 'Segurança, privacidade e OPSEC', 'Security, privacy, and OPSEC'),
+    tr('Formación de profesionales y estudiantes', 'Formação de profissionais e estudantes', 'Formation for professionals and students'),
+  ];
+
   return (
-    <main className="min-h-screen bg-[#F8FAFC] font-sans text-slate-800 flex flex-col selection:bg-[#0D9488] selection:text-white">
+    <main className="mmc-academia-landing min-h-screen bg-[#fbfaf7] font-sans text-[#202020] flex flex-col selection:bg-[#d8433e] selection:text-white">
       <MMCNavigation />
 
-      {/* Hero */}
-      <section className="pt-32 md:pt-40 pb-20 md:pb-28 bg-[#0F172A] text-white border-b border-slate-800 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-teal-900/20 via-transparent to-transparent pointer-events-none" />
-
-        <div className="max-w-5xl mx-auto px-6 md:px-12 text-center space-y-6 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-teal-500/30">
-            <GraduationCap className="w-4 h-4 text-[#0D9488]" />
-            <span className="text-[10px] md:text-[11px] font-bold uppercase tracking-widest text-teal-300 font-sans">
-              MMC ACADEMY · {getTranslation('UNIDAD EDUCACIONAL', 'UNIDADE EDUCACIONAL', 'EDUCATIONAL UNIT')}
-            </span>
-          </div>
-
-          <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white tracking-tight font-extrabold">
-            {getTranslation(
-              'Preparar personas también es cuidar.',
-              'Preparar pessoas também é cuidar.',
-              'Equipping people is also care.'
-            )}
+      <section className="relative min-h-[760px] overflow-hidden bg-[#202020] pt-32 text-white">
+        <img
+          src="/images/mmc-academia-hero.png"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover opacity-70"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(32,32,32,.96),rgba(32,32,32,.72)_45%,rgba(32,32,32,.20))]" />
+        <div className="relative z-10 mx-auto flex min-h-[640px] w-full max-w-[1180px] flex-col justify-center px-6 py-20">
+          <p className="mb-5 text-[11px] font-black uppercase tracking-[.16em] text-[#f0b35b]">
+            {tr('Ecosistema educativo de Missionary Medical Care', 'Ecossistema educativo da Missionary Medical Care', 'Educational ecosystem of Missionary Medical Care')}
+          </p>
+          <h1 className="max-w-4xl font-heading text-[clamp(4rem,8vw,8.5rem)] font-black leading-[.84] tracking-[-.07em] text-white">
+            MMC Academia
           </h1>
-
-          <p className="text-base sm:text-xl text-[#0D9488] font-semibold tracking-wide uppercase">
-            {getTranslation(
-              'Formación para profesionales, misioneros y equipos que sirven en contextos transculturales.',
-              'Formação para profissionais, missionários e equipes que servem em contextos transculturais.',
-              'Training for professionals, missionaries, and teams serving in cross-cultural contexts.'
+          <p className="mt-8 max-w-2xl text-2xl font-bold leading-tight text-[#8ce5e7]">
+            {tr('Formar para cuidar. Cuidar para servir.', 'Formar para cuidar. Cuidar para servir.', 'Train to care. Care to serve.')}
+          </p>
+          <p className="mt-5 max-w-2xl text-base leading-8 text-white/82">
+            {tr(
+              'Una biblioteca educativa sobria y progresiva para cursos, series, videos, podcasts, artículos, PDFs y guías al servicio de misioneros, familias, iglesias, estudiantes y profesionales de salud.',
+              'Uma biblioteca educativa sóbria e progressiva para cursos, séries, vídeos, podcasts, artigos, PDFs e guias a serviço de missionários, famílias, igrejas, estudantes e profissionais de saúde.',
+              'A sober, progressive educational library for courses, series, videos, podcasts, articles, PDFs, and guides serving missionaries, families, churches, students, and health professionals.'
             )}
           </p>
-
-          <p className="text-base sm:text-lg text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed font-sans">
-            {getTranslation(
-              'MMC Academy desarrolla conocimiento, competencia y preparación para situaciones de salud, misión, seguridad y cuidado transcultural.',
-              'A MMC Academy desenvolve conhecimento, competência e preparação para situações de saúde, missão, segurança e cuidado transcultural.',
-              'MMC Academy develops knowledge, competence, and preparation for health, mission, security, and cross-cultural care situations.'
-            )}
-          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#empezar" className="inline-flex items-center justify-center gap-2 bg-[#d8433e] px-6 py-4 text-xs font-black uppercase tracking-[.12em] text-white transition hover:bg-[#b96743]">
+              <GraduationCap size={18} />
+              {tr('Comenzar a explorar', 'Começar a explorar', 'Start exploring')}
+            </a>
+            <a href="#biblioteca" className="inline-flex items-center justify-center gap-2 border border-white/60 px-6 py-4 text-xs font-black uppercase tracking-[.12em] text-white transition hover:bg-white hover:text-[#202020]">
+              <Library size={18} />
+              {tr('Ver materiales', 'Ver materiais', 'View materials')}
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* FEATURED COURSE — CURSO FUNDACIONAL 01: MEDICINA Y MISIÓN */}
-      <section className="py-20 md:py-24 px-6 md:px-12 bg-white border-b border-slate-200/80">
-        <div className="max-w-6xl mx-auto space-y-10">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-[10.5px] font-bold uppercase tracking-widest text-[#0D9488] bg-teal-50 px-3.5 py-1 rounded-xs border border-teal-100 font-sans inline-block">
-              {getTranslation('CURSO DESTACADO', 'CURSO EM DESTAQUE', 'FEATURED COURSE')}
-            </span>
-            <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-[#0F172A] font-extrabold tracking-tight">
-              {getTranslation('Curso Fundacional 01', 'Curso Fundacional 01', 'Foundational Course 01')}
+      <section className="bg-[#17323b] px-6 py-5 text-white">
+        <div className="mx-auto flex w-[min(1180px,100%)] flex-wrap items-center gap-3 text-[11px] font-black uppercase tracking-[.12em] text-white/70">
+          <span>{tr('Verdad', 'Verdade', 'Truth')}</span>
+          <span>{'->'}</span>
+          <span>{tr('Comprensión', 'Compreensão', 'Understanding')}</span>
+          <span>{'->'}</span>
+          <span>{tr('Competencia', 'Competência', 'Competence')}</span>
+          <span>{'->'}</span>
+          <span>{tr('Discernimiento', 'Discernimento', 'Discernment')}</span>
+          <span>{'->'}</span>
+          <span>{tr('Servicio', 'Serviço', 'Service')}</span>
+        </div>
+      </section>
+
+      <section id="empezar" className="px-6 py-24">
+        <div className="mx-auto w-[min(1180px,100%)]">
+          <div className="max-w-3xl">
+            <p className="mb-3 text-[11px] font-black uppercase tracking-[.16em] text-[#d8433e]">
+              {tr('Ruta de entrada', 'Rota de entrada', 'Entry path')}
+            </p>
+            <h2 className="font-heading text-[clamp(2.8rem,5vw,5.8rem)] font-black leading-[.88] tracking-[-.055em] text-[#202020]">
+              {tr('Por dónde empezar', 'Por onde começar', 'Start here')}
             </h2>
-            <p className="text-slate-600 text-sm md:text-base font-sans">
-              {getTranslation(
-                'Formación interdisciplinaria para comprender al ser humano, cuidar con excelencia y servir en misión.',
-                'Formação interdisciplinar para compreender o ser humano, cuidar com excelência e servir em missão.',
-                'Interdisciplinary training to understand the human person, care with excellence, and serve in mission.'
+            <p className="mt-6 max-w-2xl text-base leading-8 text-[#565656]">
+              {tr(
+                'La biblioteca orienta sin abrumar: fundamentos, competencias prácticas, recursos descargables y áreas de formación diferenciadas.',
+                'A biblioteca orienta sem sobrecarregar: fundamentos, competências práticas, recursos para download e áreas de formação diferenciadas.',
+                'The library guides without overwhelming: foundations, practical competencies, downloadable resources, and distinct formation areas.'
               )}
             </p>
           </div>
 
-          <div className="bg-[#0F172A] text-white rounded-md border border-slate-700/80 p-8 sm:p-12 relative overflow-hidden shadow-xl">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {paths.map((path) => (
+              <a key={path.num} href={path.to} className="group flex min-h-[250px] flex-col border border-[#ded7cb] bg-white p-7 transition hover:-translate-y-1 hover:shadow-lg">
+                <span className="text-sm font-black text-[#d8433e]">{path.num}</span>
+                <strong className="mt-12 block text-xl font-black leading-tight text-[#202020]">{path.title}</strong>
+                <p className="mt-4 text-sm leading-6 text-[#646464]">{path.body}</p>
+                <ArrowRight className="mt-auto text-[#287B78] transition group-hover:translate-x-1" size={18} />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-            <div className="lg:col-span-8 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-teal-500/30 text-xs font-bold uppercase tracking-wider text-teal-300">
-                <GraduationCap className="w-3.5 h-3.5" />
-                MMC ACADEMY · CURSO FUNDACIONAL 01
-              </div>
+      <section id="cursos" className="bg-[#f1f1ed] px-6 py-24">
+        <div className="mx-auto w-[min(1180px,100%)]">
+          <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-end">
+            <div>
+              <p className="mb-3 text-[11px] font-black uppercase tracking-[.16em] text-[#d8433e]">
+                {tr('Cursos', 'Cursos', 'Courses')}
+              </p>
+              <h2 className="font-heading text-[clamp(2.6rem,5vw,5rem)] font-black leading-[.9] tracking-[-.055em] text-[#202020]">
+                {tr('Formación organizada por competencias', 'Formação organizada por competências', 'Formation organized by competencies')}
+              </h2>
+            </div>
+            <p className="max-w-xl text-base leading-8 text-[#565656]">
+              {tr(
+                'Los cursos aparecen con estado documental, nivel, idioma y estructura confirmada. No se prometen certificados, fechas ni resultados no aprobados.',
+                'Os cursos aparecem com estado documental, nível, idioma e estrutura confirmada. Não se prometem certificados, datas ou resultados não aprovados.',
+                'Courses show documentary status, level, language, and confirmed structure. No certificates, dates, or unapproved outcomes are promised.'
+              )}
+            </p>
+          </div>
 
-              <div className="space-y-2">
-                <h3 className="font-heading font-extrabold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight">
-                  {getTranslation('Medicina y Misión', 'Medicina e Missão', 'Medicine & Mission')}
-                </h3>
-                <p className="text-base sm:text-xl text-teal-400 font-sans font-semibold">
-                  {getTranslation(
-                    '“Una visión cristiana de la salud, la ciencia y el ser humano”',
-                    '“Uma visão cristã da saúde, da ciência e do ser humano”',
-                    '“A Christian perspective on health, science, and the human being”'
-                  )}
-                </p>
-              </div>
-
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans max-w-2xl font-normal">
-                {getTranslation(
-                  'Explora cómo nuestra comprensión del ser humano transforma nuestra manera de comprender la salud, la enfermedad, el sufrimiento, la medicina, la bioética, la misión y la inteligencia artificial.',
-                  'Explora como a nossa compreensão do ser humano transforma a nossa maneira de compreender a saúde, a doença, o sofrimento, a medicina, a bioética, a missão e a inteligência artificial.',
-                  'Explores how our understanding of the human person transforms our understanding of health, disease, suffering, medicine, bioethics, missions, and artificial intelligence.'
+          <article id="curso-destacado" className="mt-12 grid gap-8 bg-[#202020] p-8 text-white shadow-xl md:p-12 lg:grid-cols-[1fr_340px] lg:items-center">
+            <div>
+              <p className="text-[11px] font-black uppercase tracking-[.14em] text-[#8ce5e7]">
+                BORRADOR · ES · 7 {tr('módulos', 'módulos', 'modules')} · 21 {tr('lecciones', 'lições', 'lessons')}
+              </p>
+              <h3 className="mt-5 font-heading text-[clamp(2.4rem,4vw,4.7rem)] font-black leading-[.88] tracking-[-.055em] text-white">
+                {tr('Curso Fundacional 01 - Medicina y Misión', 'Curso Fundacional 01 - Medicina e Missão', 'Foundational Course 01 - Medicine and Mission')}
+              </h3>
+              <p className="mt-5 text-xl font-bold text-[#8ce5e7]">
+                {tr('Una visión cristiana de la salud, la ciencia y el ser humano', 'Uma visão cristã da saúde, da ciência e do ser humano', 'A Christian vision of health, science, and the human person')}
+              </p>
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-white/76">
+                {tr(
+                  'Base conceptual, teológica, ética, clínica y misionera para comprender la relación entre medicina, misión cristiana y cuidado responsable de misioneros.',
+                  'Base conceitual, teológica, ética, clínica e missionária para compreender a relação entre medicina, missão cristã e cuidado responsável de missionários.',
+                  'A conceptual, theological, ethical, clinical, and missional foundation for understanding the relationship between medicine, Christian mission, and responsible care for missionaries.'
                 )}
               </p>
-
-              {/* Metadata Badges */}
-              <div className="flex flex-wrap items-center gap-2.5 pt-2 text-xs font-semibold text-slate-300 font-sans">
-                <span className="px-3 py-1.5 rounded-xs bg-[#1E293B] border border-slate-700">
-                  {getTranslation('21 Lecciones', '21 Lições', '21 Lessons')}
-                </span>
-                <span className="px-3 py-1.5 rounded-xs bg-[#1E293B] border border-slate-700">
-                  {getTranslation('7 Módulos', '7 Módulos', '7 Modules')}
-                </span>
-                <span className="px-3 py-1.5 rounded-xs bg-[#1E293B] border border-slate-700">
-                  Español
-                </span>
-                <span className="px-3 py-1.5 rounded-xs bg-[#1E293B] border border-slate-700">
-                  {getTranslation('Nivel Fundacional', 'Nível Fundacional', 'Foundational Level')}
-                </span>
-                <span className="px-3 py-1.5 rounded-xs bg-teal-950/60 border border-teal-500/40 text-teal-300">
-                  Medicina · Fe · Ciencia · Ética · Misión
-                </span>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="pt-4 flex flex-col sm:flex-row items-center gap-4">
-                <Link
-                  to="/academy/medicina-y-mision"
-                  className="w-full sm:w-auto px-8 py-3.5 bg-[#0D9488] hover:bg-teal-600 text-white font-bold text-xs tracking-widest uppercase transition-all rounded-xs shadow-md inline-flex items-center justify-center gap-2"
-                >
-                  <BookOpen className="w-4 h-4" />
-                  <span>{getTranslation('Explorar el Curso', 'Explorar o Curso', 'Explore Course')}</span>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link to="/academy/curso-01" className="inline-flex items-center justify-center gap-2 bg-[#d8433e] px-6 py-4 text-xs font-black uppercase tracking-[.12em] text-white transition hover:bg-[#b96743]">
+                  <BookOpen size={17} />
+                  {tr('Ver curso', 'Ver curso', 'View course')}
                 </Link>
-                <a
-                  href="https://youtube.com/playlist?list=PLW5K2DQoyeEU&si=GVRhmnYR22jWktHc"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-8 py-3.5 bg-transparent hover:bg-white/10 text-white border border-slate-600 hover:border-slate-400 font-bold text-xs tracking-widest uppercase transition-all rounded-xs shadow-sm inline-flex items-center justify-center gap-2"
-                >
-                  <span>{getTranslation('Ver la Serie', 'Ver a Série', 'Watch Series')}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
+                <Link to="/academy/medicina-y-mision" className="inline-flex items-center justify-center gap-2 border border-white/40 px-6 py-4 text-xs font-black uppercase tracking-[.12em] text-white transition hover:bg-white hover:text-[#202020]">
+                  {tr('Ver área', 'Ver área', 'View area')}
+                  <ArrowRight size={16} />
+                </Link>
               </div>
             </div>
-            <div className="lg:col-span-4 flex justify-center">
-              <div className="rounded-md overflow-hidden border border-teal-500/30 shadow-2xl w-full aspect-[4/3] max-w-sm">
-                <img
-                  src="/images/logistica%20(4).jpg"
-                  alt="Medicina y Misión Curso Fundacional 01"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+            <div className="border border-white/15 bg-white/5 p-5">
+              <Stethoscope className="text-[#8ce5e7]" size={42} />
+              <p className="mt-12 text-[11px] font-black uppercase tracking-[.14em] text-[#f0b35b]">
+                {tr('Curso destacado actual', 'Curso em destaque atual', 'Current featured course')}
+              </p>
+              <p className="mt-3 text-sm leading-7 text-white/76">
+                {tr(
+                  'Contenido fundacional confirmado. Los demás recursos se incorporan de forma progresiva y revisada.',
+                  'Conteúdo fundacional confirmado. Os demais recursos serão incorporados de forma progressiva e revisada.',
+                  'Confirmed foundational content. Additional resources will be added progressively after review.'
+                )}
+              </p>
             </div>
-          </div>
+          </article>
         </div>
-      </div>
-    </section>
+      </section>
 
-      {/* Training Programs Banner */}
-      <div className="max-w-6xl mx-auto px-6 md:px-12 -mb-10 pt-10">
-        <div className="rounded-md overflow-hidden border border-slate-200 shadow-md aspect-[21/7] max-h-[300px]">
-          <img
-            src="/images/logistica%20(5).jpg"
-            alt="Formação Acadêmica e Preparo Transcultural"
-            className="w-full h-full object-cover"
-          />
-        </div>
-      </div>
-
-      {/* Training Programs */}
-      <section className="py-20 md:py-28 px-6 md:px-12 bg-[#F8FAFC] border-b border-slate-200/80">
-        <div className="max-w-6xl mx-auto space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-[10.5px] font-bold uppercase tracking-widest text-[#0D9488] bg-teal-50 px-3.5 py-1 rounded-xs border border-teal-100 font-sans inline-block">
-              {getTranslation('PROGRAMAS FORMATIVOS', 'PROGRAMAS FORMATIVOS', 'TRAINING PROGRAMS')}
-            </span>
-            <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl text-[#0F172A] font-extrabold tracking-tight">
-              {getTranslation('Formación para el Cuidado y Soporte Transcultural', 'Formação para Cuidado e Suporte em Contextos Transculturais', 'Training for Cross-Cultural Care & Support')}
+      <section id="series" className="px-6 py-24">
+        <div className="mx-auto grid w-[min(1180px,100%)] gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
+          <div>
+            <p className="mb-3 text-[11px] font-black uppercase tracking-[.16em] text-[#d8433e]">
+              {tr('Series audiovisuales', 'Séries audiovisuais', 'Audiovisual series')}
+            </p>
+            <h2 className="font-heading text-[clamp(2.6rem,5vw,5.4rem)] font-black leading-[.88] tracking-[-.055em] text-[#202020]">
+              {tr('Videos, playlists y podcasts', 'Vídeos, playlists e podcasts', 'Videos, playlists, and podcasts')}
             </h2>
-            <p className="text-slate-600 text-sm md:text-base font-sans">
-              {getTranslation(
-                'Espacio de formación para profesionales de salud, estudiantes en discernimiento vocacional y obreros pre-campo.',
-                'Espaço de formação para profissionais de saúde, estudantes em discernimento vocacional e obreiros pré-campo.',
-                'Training platform for healthcare professionals, students discerning vocation, and pre-field workers.'
+          </div>
+          <article className="bg-[#17323b] p-8 text-white md:p-10">
+            <p className="text-[11px] font-black uppercase tracking-[.14em] text-[#f0b35b]">
+              {tr('Serie actual', 'Série atual', 'Current series')}
+            </p>
+            <h3 className="mt-4 font-heading text-4xl font-black leading-none tracking-[-.04em] text-white">
+              {tr('Emergencias en el Campo Misionero', 'Emergências no Campo Missionário', 'Emergencies in the Mission Field')}
+            </h3>
+            <p className="mt-4 text-lg font-bold text-[#8ce5e7]">
+              {tr('Medicina práctica cuando la ayuda está lejos.', 'Medicina prática quando a ajuda está longe.', 'Practical medicine when help is far away.')}
+            </p>
+            <p className="mt-5 text-sm leading-7 text-white/76">
+              {tr(
+                'Espacio audiovisual para preparación, discernimiento, primeros pasos y criterios de derivación en contextos misioneros, sin reemplazar evaluación clínica ni responsabilidades locales.',
+                'Espaço audiovisual para preparação, discernimento, primeiros passos e critérios de encaminhamento em contextos missionários, sem substituir avaliação clínica nem responsabilidades locais.',
+                'An audiovisual space for preparation, discernment, first steps, and referral criteria in mission contexts, without replacing clinical evaluation or local responsibilities.'
+              )}
+            </p>
+            <a
+              href={emergenciesPlaylistUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center justify-center gap-2 bg-white px-6 py-4 text-xs font-black uppercase tracking-[.12em] text-[#202020] transition hover:bg-[#f0b35b]"
+            >
+              <PlayCircle size={17} />
+              {tr('Abrir YouTube', 'Abrir YouTube', 'Open YouTube')}
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section id="biblioteca" className="bg-[#f1f1ed] px-6 py-24">
+        <div className="mx-auto w-[min(1180px,100%)]">
+          <div className="max-w-3xl">
+            <p className="mb-3 text-[11px] font-black uppercase tracking-[.16em] text-[#d8433e]">
+              {tr('Biblioteca', 'Biblioteca', 'Library')}
+            </p>
+            <h2 className="font-heading text-[clamp(2.6rem,5vw,5.4rem)] font-black leading-[.88] tracking-[-.055em] text-[#202020]">
+              {tr('Materiales con trazabilidad', 'Materiais com rastreabilidade', 'Traceable materials')}
+            </h2>
+            <p className="mt-6 text-base leading-8 text-[#565656]">
+              {tr(
+                'Cada recurso debe registrar identificación, tipo, público, idioma, autor u organización, estado, uso permitido y limitaciones.',
+                'Cada recurso deve registrar identificação, tipo, público, idioma, autor ou organização, estado, uso permitido e limitações.',
+                'Each resource should record identification, type, audience, language, author or organization, status, permitted use, and limitations.'
               )}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-8 rounded-md bg-white border border-slate-200/80 hover:border-[#0D9488] transition-all space-y-4 shadow-xs">
-              <div className="w-12 h-12 rounded-sm bg-[#0F172A] text-[#0D9488] flex items-center justify-center">
-                <HeartPulse className="w-6 h-6" />
-              </div>
-              <h3 className="font-heading font-bold text-xl text-[#0F172A]">
-                {getTranslation('Medicina Transcultural y de Campo', 'Medicina Transcultural e de Campo', 'Transcultural & Field Medicine')}
-              </h3>
-              <p className="text-slate-600 text-sm leading-relaxed font-sans">
-                {getTranslation(
-                  'Adaptación clínica, epidemiología contextual, enfermedades tropicales y comunicación médica intercultural.',
-                  'Adaptação clínica, epidemiologia contextual, doenças tropicais e comunicação médica intercultural.',
-                  'Clinical adaptation, contextual epidemiology, tropical diseases, and intercultural healthcare communication.'
-                )}
-              </p>
+          <div className="mt-10 grid gap-4 lg:grid-cols-[1fr_320px] lg:items-center">
+            <div className="flex flex-wrap items-center gap-2">
+              <ListFilter size={18} className="mr-2 text-[#287B78]" />
+            {[
+              ['all', tr('Todo', 'Tudo', 'All')],
+              ['COURSE', tr('Cursos', 'Cursos', 'Courses')],
+              ['SERIES', tr('Series', 'Séries', 'Series')],
+              ['MISSIONARIES', tr('Misioneros', 'Missionários', 'Missionaries')],
+              ['PROFESSIONALS', tr('Profesionales', 'Profissionais', 'Professionals')],
+              ['CHURCHES', tr('Iglesias', 'Igrejas', 'Churches')],
+              ['FAMILIES', tr('Familias', 'Famílias', 'Families')],
+            ].map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setFilter(value as ResourceKind)}
+                className={`px-4 py-2 text-[11px] font-black uppercase tracking-[.1em] transition ${
+                  filter === value ? 'bg-[#287B78] text-white' : 'bg-white text-[#565656] hover:bg-[#202020] hover:text-white'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
             </div>
-
-            <div className="p-8 rounded-md bg-white border border-slate-200/80 hover:border-[#0D9488] transition-all space-y-4 shadow-xs">
-              <div className="w-12 h-12 rounded-sm bg-[#0F172A] text-[#0D9488] flex items-center justify-center">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <h3 className="font-heading font-bold text-xl text-[#0F172A]">
-                {getTranslation('Healthcare OPSEC y Privacidad', 'Healthcare OPSEC e Privacidade', 'Healthcare OPSEC & Privacy')}
-              </h3>
-              <p className="text-slate-600 text-sm leading-relaxed font-sans">
-                {getTranslation(
-                  'Protección de datos médicos, canales encriptados de comunicación clínica y protocolos de seguridad en salud.',
-                  'Proteção de dados médicos, canais criptografados de comunicação clínica e protocolos de segurança em saúde.',
-                  'Medical data protection, encrypted clinical communication channels, and health security protocols.'
-                )}
-              </p>
-            </div>
-
-            <div className="p-8 rounded-md bg-white border border-slate-200/80 hover:border-[#0D9488] transition-all space-y-4 shadow-xs">
-              <div className="w-12 h-12 rounded-sm bg-[#0F172A] text-[#0D9488] flex items-center justify-center">
-                <Users className="w-6 h-6" />
-              </div>
-              <h3 className="font-heading font-bold text-xl text-[#0F172A]">
-                {getTranslation('Formación para Estudiantes de Salud', 'Formação para Estudantes de Saúde', 'Medical Student Pathways')}
-              </h3>
-              <p className="text-slate-600 text-sm leading-relaxed font-sans">
-                {getTranslation(
-                  'Orientación vocacional y mentoría clínica para estudiantes cristianos de medicina y enfermería con vocación global.',
-                  'Orientação vocacional e mentoria clínica para estudantes cristãos de medicina e enfermagem com vocação global.',
-                  'Vocational guidance and clinical mentoring for Christian medical and nursing students with global vision.'
-                )}
-              </p>
-            </div>
+            <label className="flex items-center gap-3 border border-[#ded7cb] bg-white px-4 py-3">
+              <Search size={18} className="text-[#287B78]" aria-hidden="true" />
+              <input
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                placeholder={tr('Buscar recurso...', 'Buscar recurso...', 'Search resource...')}
+                className="w-full bg-transparent text-sm outline-none"
+              />
+            </label>
           </div>
+
+          <div className="mt-8 flex items-baseline gap-4">
+            <span className="text-sm font-black text-[#d8433e]">0{visibleResources.length}</span>
+            <h3 className="font-heading text-[clamp(2rem,3.5vw,3.6rem)] font-black leading-none tracking-[-.045em] text-[#202020]">
+              {tr('Recursos seleccionados', 'Recursos selecionados', 'Selected resources')}
+            </h3>
+          </div>
+
+          {visibleResources.length ? (
+            <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {visibleResources.map((resource, index) => {
+              const Icon = resource.icon;
+              return (
+                <article key={resource.code} className="flex min-h-[460px] min-w-0 flex-col overflow-hidden border border-[#ded7cb] bg-white">
+                  <div className="grid aspect-video place-items-center border-b border-[#ded7cb] bg-white p-0">
+                    {'coverUrl' in resource && resource.coverUrl ? (
+                      <img
+                        src={resource.coverUrl}
+                        alt={resource.title}
+                        className={`h-full w-full ${resource.imageFit === 'contain' ? 'object-contain p-8' : 'object-cover'}`}
+                      />
+                    ) : (
+                      <Icon className="text-[#287B78]" size={42} />
+                    )}
+                  </div>
+                  <div className="flex min-w-0 flex-1 flex-col p-7">
+                    <p className="text-[10px] font-black uppercase tracking-[.14em] text-[#d8433e]">
+                      0{index + 1} · {resource.type}
+                    </p>
+                    <h3 className="mt-2 text-sm font-black text-[#202020]">{resource.code}</h3>
+                    <strong className="mt-5 block break-words text-[1.65rem] font-black leading-[.95] tracking-[-.03em] text-[#202020]">{resource.title}</strong>
+                    <p className="mt-4 text-sm leading-6 text-[#646464]">{resource.body}</p>
+                    <p className="mt-5 break-words text-[10px] font-black uppercase tracking-[.08em] text-[#287B78]">
+                      {resource.categories.map(categoryLabel).join(' / ')}
+                    </p>
+                    {'pdfUrl' in resource && resource.pdfUrl ? (
+                      <a href={resource.pdfUrl} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-2 pt-7 text-[11px] font-black uppercase tracking-[.12em] text-[#287B78] hover:text-[#d8433e]">
+                        <Download size={17} />
+                        {resource.actionLabel}
+                      </a>
+                    ) : 'externalLink' in resource && resource.externalLink ? (
+                      <a href={resource.externalLink} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-2 pt-7 text-[11px] font-black uppercase tracking-[.12em] text-[#287B78] hover:text-[#d8433e]">
+                        <ExternalLink size={17} />
+                        {resource.actionLabel}
+                      </a>
+                    ) : 'to' in resource && resource.to ? (
+                      <Link to={resource.to} className="mt-auto inline-flex items-center gap-2 pt-7 text-[11px] font-black uppercase tracking-[.12em] text-[#287B78] hover:text-[#d8433e]">
+                        <ArrowRight size={17} />
+                        {resource.actionLabel}
+                      </Link>
+                    ) : null}
+                  </div>
+                </article>
+              );
+            })}
+            </div>
+          ) : (
+            <div className="mt-8 border border-[#ded7cb] bg-white p-12 text-center">
+              <BookOpen className="mx-auto text-[#d8433e]" size={34} />
+              <p className="mt-4 text-sm font-bold text-[#565656]">
+                {tr('No encontramos recursos con estos criterios.', 'Não encontramos recursos com estes critérios.', 'No resources match these criteria.')}
+              </p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section id="areas" className="px-6 py-24">
+        <div className="mx-auto w-[min(1180px,100%)]">
+          <div className="max-w-3xl">
+            <p className="mb-3 text-[11px] font-black uppercase tracking-[.16em] text-[#d8433e]">
+              {tr('Áreas de formación', 'Áreas de formação', 'Formation areas')}
+            </p>
+            <h2 className="font-heading text-[clamp(2.6rem,5vw,5.4rem)] font-black leading-[.88] tracking-[-.055em] text-[#202020]">
+              {tr('Mapa académico inicial', 'Mapa acadêmico inicial', 'Initial academic map')}
+            </h2>
+            <p className="mt-6 text-base leading-8 text-[#565656]">
+              {tr(
+                'Las áreas muestran dirección curricular. La disponibilidad real dependerá de materiales revisados y aprobados.',
+                'As áreas mostram direção curricular. A disponibilidade real dependerá de materiais revisados e aprovados.',
+                'The areas show curricular direction. Real availability will depend on reviewed and approved materials.'
+              )}
+            </p>
+          </div>
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {areas.map((area) => (
+              <div key={area} className="min-h-[112px] border-l-4 border-[#287B78] bg-white p-5 text-sm font-black leading-tight text-[#202020] shadow-sm">
+                {area}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#d8433e] px-6 py-20 text-white">
+        <div className="mx-auto grid w-[min(1180px,100%)] gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
+          <div>
+            <ShieldCheck size={38} />
+            <p className="mt-4 text-[11px] font-black uppercase tracking-[.16em] text-white/82">
+              {tr('Actualizaciones', 'Atualizações', 'Updates')}
+            </p>
+            <h2 className="mt-3 font-heading text-[clamp(2.4rem,5vw,5rem)] font-black leading-[.88] tracking-[-.055em] text-white">
+              {tr('Crecimiento progresivo y responsable', 'Crescimento progressivo e responsável', 'Progressive and responsible growth')}
+            </h2>
+          </div>
+          <p className="max-w-2xl text-base leading-8 text-white/88">
+            {tr(
+              'Nuevos cursos, series y materiales serán incorporados gradualmente. La página evita prometer cantidades, profesores, certificados o fechas que aún no estén confirmados.',
+              'Novos cursos, séries e materiais serão incorporados gradualmente. A página evita prometer quantidades, professores, certificados ou datas que ainda não estejam confirmados.',
+              'New courses, series, and materials will be incorporated gradually. The page avoids promising quantities, teachers, certificates, or dates that are not yet confirmed.'
+            )}
+          </p>
         </div>
       </section>
 

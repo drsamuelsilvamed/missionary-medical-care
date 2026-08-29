@@ -242,6 +242,15 @@ main:has(> header):not(.mmc-editorial-home) [class*="text-[#0D9488]"] { color:va
 /* Reference 08 is the default system on all routes; the old humanitarian override is retired. */
 @supports selector(main:has(> header)){main:has(> header):not(.mmc-editorial-home):not(.mmc-about-humanitarian){background:var(--ed-paper)!important;color:var(--ed-black)!important}main:has(> header):not(.mmc-editorial-home):not(.mmc-about-humanitarian)>section:first-of-type{background:var(--ed-black)!important}}@media(max-width:760px){.mmc-about-humanitarian{padding-top:82px}.about-impact-hero,.about-story{grid-template-columns:1fr}.about-impact-hero>div:first-child,.about-story-copy{padding:68px 24px}.about-hero-image{min-height:410px}.about-stats,.about-principle-grid{grid-template-columns:1fr}.about-stats div{padding:27px 24px;border-right:0;border-bottom:1px solid #eee6d9}.about-principle{min-height:270px}.about-principle>p{margin-top:30px}.about-principles,.about-timeline{padding:75px 24px}.about-timeline article{grid-template-columns:1fr;gap:10px}.about-opsec{padding:75px 24px}}
 
+.mmc-academia-landing > section:first-of-type {
+  padding: 8rem 0 0 !important;
+}
+
+.mmc-academia-landing > section:first-of-type::before,
+.mmc-academia-landing > section:first-of-type::after {
+  display: none !important;
+}
+
 /* Remove the superseded 03-style rules with explicit final selectors. */
 .mmc-about-humanitarian>section:first-of-type{padding:0!important;background:#f6f0e7!important;color:#242424!important}.mmc-about-humanitarian>section:first-of-type::before,.mmc-about-humanitarian>section:first-of-type::after{display:none!important}.mmc-about-humanitarian>section:first-of-type p{margin-left:0!important;text-align:left!important}.mmc-about-humanitarian>section:first-of-type h1{font-family:var(--font-display)!important;font-weight:900!important}.mmc-about-humanitarian h2,.mmc-about-humanitarian h3{font-family:var(--font-display)!important;font-weight:900!important}@supports selector(main:has(> header)){main:has(> header):not(.mmc-editorial-home):not(.mmc-about-humanitarian) h1,main:has(> header):not(.mmc-editorial-home):not(.mmc-about-humanitarian) h2,main:has(> header):not(.mmc-editorial-home):not(.mmc-about-humanitarian) h3{font-family:var(--font-display)!important;font-weight:900!important}main:has(> header):not(.mmc-editorial-home):not(.mmc-about-humanitarian)>section:first-of-type p{margin-left:0!important;margin-right:0!important;text-align:left!important}main:has(> header):not(.mmc-editorial-home):not(.mmc-about-humanitarian)>section:first-of-type [class*="text-[#0D9488]"]{color:#8ce5e7!important}}
 

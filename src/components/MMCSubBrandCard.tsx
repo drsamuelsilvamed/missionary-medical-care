@@ -35,7 +35,7 @@ export function MMCSubBrandCard({ type, className = '' }: MMCSubBrandCardProps) 
     },
     ACADEMY: {
       to: '/academy',
-      branchTitle: getTranslation('MMC ACADEMIA', 'MMC ACADEMIA', 'MMC ACADEMY'),
+      branchTitle: getTranslation('MMC ACADEMIA', 'MMC ACADEMIA', 'MMC ACADEMIA'),
       descriptor: getTranslation('Educación, medicina transcultural y formación', 'Educação, medicina transcultural e formação', 'Education, cross-cultural medicine & training'),
       description: getTranslation(
         'Capacitamos a misioneros, iglesias y profesionales de la salud con rigor científico, bioética, ciberseguridad en salud y medicina transcultural aplicada.',
@@ -43,7 +43,7 @@ export function MMCSubBrandCard({ type, className = '' }: MMCSubBrandCardProps) 
         'We equip missionaries, churches, and healthcare professionals with scientific rigor, bioethics, healthcare OPSEC, and cross-cultural medicine.'
       ),
       icon: GraduationCap,
-      cta: getTranslation('Conocer MMC Academia', 'Conhecer MMC Academia', 'Explore MMC Academy'),
+      cta: getTranslation('Conocer MMC Academia', 'Conhecer MMC Academia', 'Explore MMC Academia'),
       tag: getTranslation('Formación', 'Formação', 'Training & Education'),
     },
     NETWORK: {
