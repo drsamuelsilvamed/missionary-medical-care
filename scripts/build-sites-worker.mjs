@@ -10,7 +10,9 @@ const workerPath = join(serverDir, 'index.js');
 const worker = `export default {
   async fetch(request, env) {
     const asset = await env.ASSETS.fetch(request);
-    if (asset.status !== 404 || request.method !== 'GET') return asset;
+    // The asset service redirects an unknown extensionless path to the home path with 307.
+    // Treat that response like a miss so React Router can render deep links.
+    if ((asset.status >= 200 && asset.status < 300) || request.method !== 'GET') return asset;
 
     const url = new URL(request.url);
     if (url.pathname.includes('.')) return asset;
