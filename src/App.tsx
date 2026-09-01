@@ -36,6 +36,16 @@ import { TrayectoriaAcademica } from './pages/TrayectoriaAcademica';
 import { Articulos } from './pages/Articulos';
 import { Podcast } from './pages/Podcast';
 
+function HomeOrSharedCourse() {
+  const course = new URLSearchParams(window.location.search).get('curso');
+
+  if (course === '01') {
+    return <MedicinaYMisionCoursePage />;
+  }
+
+  return <Home />;
+}
+
 export default function App() {
   return (
     <>
@@ -43,7 +53,7 @@ export default function App() {
       <MMCDisclaimerModal />
       <Routes>
         {/* Core MMC Master Brand & 4 Expressions */}
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<HomeOrSharedCourse />} />
         <Route path="/care" element={<MMCCarePage />} />
         <Route path="/atencion" element={<MMCCarePage />} />
         <Route path="/cuidado" element={<MMCCarePage />} />
