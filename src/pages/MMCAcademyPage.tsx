@@ -5,6 +5,8 @@ import { useLanguage } from '../context/LanguageContext';
 import { MMCNavigation } from '../components/MMCNavigation';
 import { MMCFooter } from '../components/MMCFooter';
 
+// MMC Academia resource index.
+
 export function MMCAcademyPage() {
   const { language } = useLanguage();
   const [audience, setAudience] = useState('all');
