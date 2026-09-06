@@ -19,6 +19,7 @@ export function EmergenciasCampoCoursePage() {
   };
 
   const coursePlaylistUrl = 'https://www.youtube.com/playlist?list=PLYqIlcOFMcWs';
+  const episodeOneUrl = 'https://youtu.be/ggCLJIEN5qc';
   const episodeTwoUrl = 'https://youtu.be/HfoUcg-tpRo';
 
   const videos = [
@@ -31,7 +32,7 @@ export function EmergenciasCampoCoursePage() {
         'Primeiros passos para reconhecer perigo, agir com segurança e pedir ajuda a tempo.',
         'First steps to recognize danger, act safely, and ask for help in time.'
       ),
-      youtubeUrl: coursePlaylistUrl,
+      youtubeUrl: episodeOneUrl,
       pdfUrl: '/resources/mmc-academia/emergencias-campo-misionero-ep01.pdf',
     },
     {
