@@ -20,6 +20,7 @@ export function EmergenciasCampoCoursePage() {
   };
 
   const coursePlaylistUrl = 'https://www.youtube.com/playlist?list=PLYqIlcOFMcWs';
+  const episodeTwoUrl = 'https://youtu.be/HfoUcg-tpRo';
 
   const videos = [
     {
@@ -33,6 +34,18 @@ export function EmergenciasCampoCoursePage() {
       ),
       youtubeUrl: coursePlaylistUrl,
       pdfUrl: '/resources/mmc-academia/emergencias-campo-misionero-ep01.pdf',
+    },
+    {
+      number: '02',
+      code: 'MMC-ACA-EMG-EP02',
+      title: getTranslation('¿Es realmente una emergencia?', 'É realmente uma emergência?', 'Is it really an emergency?'),
+      body: getTranslation(
+        'Reconoce señales de alarma, describe lo que observas y busca ayuda sin esperar un diagnóstico.',
+        'Reconheça sinais de alarme, descreva o que observa e procure ajuda sem esperar um diagnóstico.',
+        'Recognize warning signs, describe what you observe, and seek help without waiting for a diagnosis.'
+      ),
+      youtubeUrl: episodeTwoUrl,
+      pdfUrl: '/resources/mmc-academia/emergencias-campo-misionero-ep02-es-realmente-una-emergencia.pdf',
     },
   ];
 
