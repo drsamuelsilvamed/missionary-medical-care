@@ -5,7 +5,6 @@ import { MMCNavigation } from '../components/MMCNavigation';
 import { MMCFooter } from '../components/MMCFooter';
 import {
   ArrowLeft,
-  BookOpen,
   Download,
   PlayCircle,
 } from 'lucide-react';
@@ -85,24 +84,6 @@ export function EmergenciasCampoCoursePage() {
                 'Short videos and PDFs for preparing safe first steps in mission contexts.'
               )}
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#programa"
-                className="inline-flex items-center justify-center gap-2 bg-[#d8433e] px-6 py-4 text-xs font-black uppercase tracking-[.12em] text-white transition hover:bg-[#b96743]"
-              >
-                <BookOpen size={17} />
-                {getTranslation('Ver videos', 'Ver vídeos', 'View videos')}
-              </a>
-              <a
-                href={coursePlaylistUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 border border-white/50 px-6 py-4 text-xs font-black uppercase tracking-[.12em] text-white transition hover:bg-white hover:text-[#202020]"
-              >
-                <PlayCircle size={17} />
-                {getTranslation('Abrir YouTube', 'Abrir YouTube', 'Open YouTube')}
-              </a>
-            </div>
           </div>
         </div>
       </section>
