@@ -1,0 +1,14 @@
+/* Final Open Heart route overrides. Loaded after the legacy stylesheet. */
+.oh-home>.oh-hero{background:#fff!important;color:#202020!important}
+main.oh-home>section.oh-hero{background:#fff!important;color:#202020!important}
+.oh-home.oh-home section.oh-hero{background:#fff!important;color:#202020!important}
+.oh-home.oh-home section.oh-hero h1{color:#202020!important}
+main.oh-home.oh-home:has(>header)>section.oh-hero{background:#fff!important;color:#202020!important}
+main.oh-home.oh-home:has(>header)>section.oh-hero h1{color:#202020!important}
+main.oh-home.oh-home:has(>header)>section.oh-hero:before,main.oh-home.oh-home:has(>header)>section.oh-hero:after{display:none!important}
+main.oh-home>section.oh-hero:before,main.oh-home>section.oh-hero:after{display:none!important}
+.oh-home>.oh-hero h1{color:#202020!important}
+.oh-home>.oh-hero-copy>p:not(.oh-kicker){color:#555!important}
+.oh-home>.oh-hero-visual{background:#eee!important}
+.oh-home>.oh-hero-visual img{filter:grayscale(1) contrast(1.08)!important}
+.oh-home>.oh-hero-visual span{background:#d8433e!important}
