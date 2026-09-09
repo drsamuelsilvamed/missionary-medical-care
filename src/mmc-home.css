@@ -19,3 +19,73 @@ main img:not([src*="logo"]):not([src*="favicon"]),.mmc-reference-page img:not([s
 main img[src*="mmc-medicina-y-mision"],main img[src*="mmc-emergencias-campo"],main img[src*="emergencias-ep02-cover"],main img[src*="mmc_playlist"],main img[src*="mmc-academia-hero"],.mmc-reference-mosaic img{filter:none!important}.mmc-reference-page img:not([src*="mmc-medicina-y-mision"]):not([src*="mmc-emergencias-campo"]):not([src*="emergencias-ep02-cover"]):not([src*="mmc_playlist"]):not([src*="mmc-academia-hero"]),main img:not([src*="logo"]):not([src*="favicon"]):not([src*="mmc-medicina-y-mision"]):not([src*="mmc-emergencias-campo"]):not([src*="emergencias-ep02-cover"]):not([src*="mmc_playlist"]):not([src*="mmc-academia-hero"]){filter:grayscale(.66) saturate(.38) brightness(1.12) contrast(.96)!important}
 html body main img[src*="mmc-medicina-y-mision"][src],html body main img[src*="mmc-emergencias-campo"][src],html body main img[src*="emergencias-ep02-cover"][src],html body main img[src*="mmc_playlist"][src],html body main img[src*="mmc-academia-hero"][src]{filter:none!important}
 html body main img[src*="mmc-medicina-y-mision"][src][src][src],html body main img[src*="mmc-emergencias-campo"][src][src][src],html body main img[src*="emergencias-ep02-cover"][src][src][src],html body main img[src*="mmc_playlist"][src][src][src],html body main img[src*="mmc-academia-hero"][src][src][src]{filter:none!important}
+/* Black institutional header: white navigation and the official logo remain legible at every size. */
+.mmc-reference-header,.mmc-site-header{background:#050505!important;border-color:#303030!important}
+.mmc-reference-header__brand{min-height:64px}
+.mmc-reference-header__brand img{display:block;width:156px!important;height:auto;filter:none!important}
+.mmc-reference-header__tools button,.mmc-site-header__tools button{color:#fff!important;font-size:12px!important}
+.mmc-reference-header__tools div button[aria-pressed=true],.mmc-site-header__tools>div button[aria-pressed=true]{color:#fff!important;border-bottom:2px solid #0d9488}
+.mmc-reference-header__tools>button,.mmc-site-header__tools>button{border-left:1px solid #303030!important}
+.mmc-reference-header__menu,.mmc-site-header__menu{background:#050505!important;border-color:#303030!important}
+.mmc-reference-header__menu a,.mmc-site-header__menu a{color:#fff!important;border-color:#303030!important;font-size:11px!important}
+.mmc-reference-header__menu a:hover,.mmc-site-header__menu a:hover{background:#0d9488!important;color:#fff!important}
+@media(max-width:700px){.mmc-reference-header__brand img{width:128px!important}.mmc-reference-header__bar{min-height:60px}}
+/* Academia: photography and all headings occupy distinct panels, never the same layer. */
+.mmc-academia-landing .resources-05-hero{display:grid!important;grid-template-rows:minmax(360px,52vw) auto;min-height:0!important;overflow:visible!important;background:#fff!important}
+.mmc-academia-landing .resources-05-hero>img{position:relative!important;inset:auto!important;grid-row:1;width:100%;height:100%;object-fit:cover;filter:grayscale(.64) saturate(.42) brightness(1.06) contrast(.96)!important;opacity:1!important}
+.mmc-academia-landing .resources-05-hero:after{display:none!important}
+.mmc-academia-landing .resources-05-hero>div{position:relative!important;z-index:1;grid-row:2;width:100%!important;max-width:720px;padding:46px 48px 56px!important;background:#fff!important;color:#272221!important}
+.mmc-academia-landing .resources-05-hero>div p{color:#c62536!important}
+.mmc-academia-landing .resources-05-hero>div h1{margin:13px 0 16px!important;color:#272221!important;font-family:'DM Serif Display',Georgia,serif!important;font-size:clamp(3rem,5.6vw,5.35rem)!important;font-weight:400!important;line-height:.9!important}
+.mmc-academia-landing .resources-05-hero>div span{max-width:540px!important;color:#5a5552!important;font-size:1rem!important;line-height:1.65!important}
+.mmc-academia-landing .resources-05-library{position:relative;isolation:isolate}
+.mmc-academia-landing .resources-library-heading{position:relative;z-index:2}
+.mmc-academia-landing .resources-05-grid article{display:grid!important;grid-template-rows:auto minmax(0,1fr);overflow:hidden!important}
+.mmc-academia-landing .resource-cover{position:relative!important;z-index:0;overflow:hidden!important;isolation:isolate}
+.mmc-academia-landing .resource-cover img{position:relative!important;display:block!important}
+.mmc-academia-landing .resource-content{position:relative!important;z-index:1;background:#fffdf8!important}
+@media(max-width:700px){.mmc-academia-landing .resources-05-hero{grid-template-rows:300px auto}.mmc-academia-landing .resources-05-hero>div{padding:36px 24px 44px!important}}
+/* Course covers are full artwork, never cropped. */
+.mmc-academia-landing .resource-cover{display:grid!important;place-items:center!important;padding:14px!important;background:#ebe6df!important}
+.mmc-academia-landing .resource-cover img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;filter:none!important}
+/* Preserve each cover's natural aspect ratio; no fixed-height crop is allowed. */
+.mmc-academia-landing .resource-cover{height:auto!important;padding:0!important}
+.mmc-academia-landing .resource-cover img{height:auto!important;max-height:none!important;object-fit:initial!important}
+/* The Academia presentation image follows the same no-crop rule. */
+.mmc-academia-landing .resources-05-hero>img{object-fit:contain!important;background:#ebe6df}
+/* Official transparent horizontal logo for the principal hero. */
+.mmc-reference-hero__mark{width:390px!important;max-width:calc(100% - 68px)!important}
+.mmc-reference-hero__mark img[src*="mmc-hero-logo"]{filter:none!important}
+@media(max-width:700px){.mmc-reference-hero__mark{width:280px!important;max-width:calc(100% - 34px)!important}}
+
+/* The supplied transparent logo is the full-width hero artwork. */
+.mmc-reference-hero{background:#000!important}
+.mmc-reference-hero>img{object-fit:contain!important;object-position:center!important;filter:none!important;background:#000!important}
+.mmc-reference-hero:after{display:none!important}
+.mmc-reference-hero__mark{display:none!important}
+
+/* Full-width hero copy band beneath the supplied logo artwork. */
+.mmc-reference-hero__copy{width:100%!important;max-width:none!important}
+.mmc-reference-hero__copy>p:not(.mmc-reference-label){max-width:760px!important}
+/* Official MMC logo: preserve the supplied teal and white colors over the documentary hero. */
+.mmc-reference-hero__mark{width:220px;max-width:calc(100% - 68px);padding:0!important;background:transparent!important}
+.mmc-reference-hero__mark img{display:block;width:100%;height:auto;filter:none!important}
+@media(max-width:700px){.mmc-reference-hero__mark{width:164px;max-width:calc(100% - 34px)}}
+
+/* New transparent official mark: keep the existing hero photograph unchanged. */
+.mmc-reference-hero__mark{width:390px!important;max-width:calc(100% - 68px)!important;padding:0!important;background:transparent!important}
+.mmc-reference-hero__mark img[src*="mmc-hero-logo"]{display:block;width:100%;height:auto;filter:none!important}
+
+/* Internal title bands stay black with white, readable headings. */
+html body main:has(> .mmc-site-header)>section:first-of-type[class]:not(:has(>img)):not(:has(.about-hero-image)){
+  background:#050505!important;background-image:none!important;color:#fff!important
+}
+html body main:has(> .mmc-site-header)>section:first-of-type[class]:not(:has(>img)):not(:has(.about-hero-image)) h1,
+html body main:has(> .mmc-site-header)>section:first-of-type[class]:not(:has(>img)):not(:has(.about-hero-image)) h2{
+  color:#fff!important
+}
+html body main:has(> .mmc-site-header)>section:first-of-type[class]:not(:has(>img)):not(:has(.about-hero-image)) p,
+html body main:has(> .mmc-site-header)>section:first-of-type[class]:not(:has(>img)):not(:has(.about-hero-image)) span{
+  color:#f4f4f4!important
+}
+@media(max-width:700px){.mmc-reference-hero__mark{width:280px!important;max-width:calc(100% - 34px)!important}}
