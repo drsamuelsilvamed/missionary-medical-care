@@ -50,11 +50,11 @@ export function EmergenciasCampoCoursePage() {
     {
       number: '03',
       code: 'MMC-ACA-EMG-EP03',
-      title: getTranslation('Los primeros minutos', 'Os primeiros minutos', 'The first minutes'),
+      title: getTranslation('ABCDE: mirar antes de actuar', 'ABCDE: olhar antes de agir', 'ABCDE: look before acting'),
       body: getTranslation(
-        'Ordena los primeros minutos con ABCDE como forma sencilla de observar prioridades, comunicar mejor y pedir ayuda a tiempo.',
-        'Organize os primeiros minutos com ABCDE como forma simples de observar prioridades, comunicar melhor e pedir ajuda a tempo.',
-        'Organize the first minutes with ABCDE as a simple way to observe priorities, communicate better, and seek help in time.'
+        'Cómo establecer prioridades en una emergencia.',
+        'Como estabelecer prioridades em uma emergência.',
+        'How to set priorities in an emergency.'
       ),
       pdfUrl: '/resources/mmc-academia/emergencias-campo-misionero-ep03-los-primeros-minutos.pdf',
     },

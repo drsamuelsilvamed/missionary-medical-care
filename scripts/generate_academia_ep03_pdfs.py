@@ -317,9 +317,9 @@ def cover(series, episode, subtitle, summary, disclaimer):
 def emergencia_ep03_story():
     story = cover(
         "Emergencias en el Campo<br/>Misionero",
-        "Episodio 3 - Los primeros minutos",
-        "Organizar los primeros minutos ayuda a observar prioridades, comunicar mejor y evitar la improvisación.",
-        "Guía práctica para usar ABCDE como forma simple de observar, ordenar y pedir ayuda a tiempo.",
+        "ABCDE: mirar antes de actuar",
+        "Cómo establecer prioridades en una emergencia",
+        "Guía práctica para usar ABCDE como forma simple de observar, ordenar prioridades y pedir ayuda a tiempo.",
         "Este material es educativo. No evalúa síntomas individuales, no ofrece diagnósticos ni tratamientos y no sustituye la atención profesional. Ante una emergencia, utiliza los servicios locales disponibles.",
     )
     story.extend(
@@ -431,8 +431,8 @@ def emergencia_ep03_story():
 def medicina_ep03_story():
     story = cover(
         "Medicina y Misión",
-        "Episodio 3 - La dignidad humana",
-        "La medicina puede medir capacidades. La dignidad no depende de ellas.",
+        "LA DIGNIDAD HUMANA",
+        "¿DE DÓNDE VIENE NUESTRO VALOR?",
         "Guía de estudio sobre el fundamento cristiano de la dignidad humana y sus consecuencias para la medicina, la ética y la misión.",
         "Este material es educativo y formativo. No sustituye formación bíblica, ética o clínica formal; ayuda a estudiar el episodio y preparar reflexión responsable.",
     )

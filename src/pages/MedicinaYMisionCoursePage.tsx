@@ -43,7 +43,7 @@ export function MedicinaYMisionCoursePage() {
           pdfUrl: '/resources/mmc-academia/medicina-y-mision-ep02-somos-solamente-cuerpo-y-cerebro.pdf',
         },
         {
-          title: getTranslation('La dignidad humana: ¿de dónde viene nuestro valor?', 'A dignidade humana: de onde vem o nosso valor?', 'Human dignity: where does our value originate?'),
+          title: getTranslation('LA DIGNIDAD HUMANA - ¿DE DÓNDE VIENE NUESTRO VALOR?', 'A DIGNIDADE HUMANA - DE ONDE VEM O NOSSO VALOR?', 'HUMAN DIGNITY - WHERE DOES OUR VALUE COME FROM?'),
           pdfUrl: '/resources/mmc-academia/medicina-y-mision-ep03-la-dignidad-humana.pdf',
         },
       ] satisfies CourseLesson[],
