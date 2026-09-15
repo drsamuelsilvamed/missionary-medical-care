@@ -47,6 +47,17 @@ export function EmergenciasCampoCoursePage() {
       youtubeUrl: episodeTwoUrl,
       pdfUrl: '/resources/mmc-academia/emergencias-campo-misionero-ep02-es-realmente-una-emergencia.pdf',
     },
+    {
+      number: '03',
+      code: 'MMC-ACA-EMG-EP03',
+      title: getTranslation('Los primeros minutos', 'Os primeiros minutos', 'The first minutes'),
+      body: getTranslation(
+        'Ordena los primeros minutos con ABCDE como forma sencilla de observar prioridades, comunicar mejor y pedir ayuda a tiempo.',
+        'Organize os primeiros minutos com ABCDE como forma simples de observar prioridades, comunicar melhor e pedir ajuda a tempo.',
+        'Organize the first minutes with ABCDE as a simple way to observe priorities, communicate better, and seek help in time.'
+      ),
+      pdfUrl: '/resources/mmc-academia/emergencias-campo-misionero-ep03-los-primeros-minutos.pdf',
+    },
   ];
 
   return (
@@ -101,7 +112,7 @@ export function EmergenciasCampoCoursePage() {
               </h2>
             </div>
             <p className="text-sm font-bold uppercase tracking-[.1em] text-[#287B78]">
-              {videos.length} {getTranslation('video disponible', 'vídeo disponível', 'video available')}
+              {videos.length} {getTranslation('lecciones disponibles', 'lições disponíveis', 'lessons available')}
             </p>
           </div>
 
@@ -122,15 +133,17 @@ export function EmergenciasCampoCoursePage() {
                     {video.body}
                   </p>
                   <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-                    <a
-                      href={video.youtubeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 bg-[#17323b] px-5 py-4 text-xs font-black uppercase tracking-[.12em] text-white transition hover:bg-[#287B78]"
-                    >
-                      <PlayCircle size={17} />
-                      {getTranslation('Ver en YouTube', 'Ver no YouTube', 'Watch on YouTube')}
-                    </a>
+                    {'youtubeUrl' in video ? (
+                      <a
+                        href={video.youtubeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 bg-[#17323b] px-5 py-4 text-xs font-black uppercase tracking-[.12em] text-white transition hover:bg-[#287B78]"
+                      >
+                        <PlayCircle size={17} />
+                        {getTranslation('Ver en YouTube', 'Ver no YouTube', 'Watch on YouTube')}
+                      </a>
+                    ) : null}
                     <a
                       href={video.pdfUrl}
                       target="_blank"

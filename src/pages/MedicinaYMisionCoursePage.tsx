@@ -42,7 +42,10 @@ export function MedicinaYMisionCoursePage() {
           title: getTranslation('¿Somos solamente cuerpo y cerebro?', 'Somos apenas corpo e cérebro?', 'Are we solely body and brain?'),
           pdfUrl: '/resources/mmc-academia/medicina-y-mision-ep02-somos-solamente-cuerpo-y-cerebro.pdf',
         },
-        getTranslation('La dignidad humana: ¿de dónde viene nuestro valor?', 'A dignidade humana: de onde vem o nosso valor?', 'Human dignity: where does our value originate?'),
+        {
+          title: getTranslation('La dignidad humana: ¿de dónde viene nuestro valor?', 'A dignidade humana: de onde vem o nosso valor?', 'Human dignity: where does our value originate?'),
+          pdfUrl: '/resources/mmc-academia/medicina-y-mision-ep03-la-dignidad-humana.pdf',
+        },
       ] satisfies CourseLesson[],
     },
     {
