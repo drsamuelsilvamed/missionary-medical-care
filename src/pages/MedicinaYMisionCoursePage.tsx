@@ -37,10 +37,12 @@ export function MedicinaYMisionCoursePage() {
       lessons: [
         {
           title: getTranslation('¿Qué significa ser humano?', 'O que significa ser humano?', 'What does it mean to be human?'),
+          youtubeUrl: 'https://www.youtube.com/watch?v=Eu-Rs9qm02s',
           pdfUrl: '/resources/mmc-academia/medicina-y-mision-ep01-que-significa-ser-humano.pdf',
         },
         {
           title: getTranslation('¿Somos solamente cuerpo y cerebro?', 'Somos apenas corpo e cérebro?', 'Are we solely body and brain?'),
+          youtubeUrl: 'https://www.youtube.com/watch?v=Td7ONoMdRfE',
           pdfUrl: '/resources/mmc-academia/medicina-y-mision-ep02-somos-solamente-cuerpo-y-cerebro.pdf',
         },
         {
