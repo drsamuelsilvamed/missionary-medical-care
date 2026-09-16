@@ -21,6 +21,7 @@ export function EmergenciasCampoCoursePage() {
   const coursePlaylistUrl = 'https://www.youtube.com/playlist?list=PLYqIlcOFMcWs';
   const episodeOneUrl = 'https://youtu.be/ggCLJIEN5qc';
   const episodeTwoUrl = 'https://youtu.be/HfoUcg-tpRo';
+  const episodeThreeUrl = 'https://www.youtube.com/watch?v=zpxyVF0XNj4';
 
   const videos = [
     {
@@ -56,6 +57,7 @@ export function EmergenciasCampoCoursePage() {
         'Como estabelecer prioridades em uma emergência.',
         'How to set priorities in an emergency.'
       ),
+      youtubeUrl: episodeThreeUrl,
       pdfUrl: '/resources/mmc-academia/emergencias-campo-misionero-ep03-los-primeros-minutos.pdf',
     },
   ];

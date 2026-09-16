@@ -15,6 +15,7 @@ import {
 type CourseLesson = string | {
   title: string;
   pdfUrl: string;
+  youtubeUrl?: string;
 };
 
 export function MedicinaYMisionCoursePage() {
@@ -44,6 +45,7 @@ export function MedicinaYMisionCoursePage() {
         },
         {
           title: getTranslation('LA DIGNIDAD HUMANA - ¿DE DÓNDE VIENE NUESTRO VALOR?', 'A DIGNIDADE HUMANA - DE ONDE VEM O NOSSO VALOR?', 'HUMAN DIGNITY - WHERE DOES OUR VALUE COME FROM?'),
+          youtubeUrl: 'https://www.youtube.com/watch?v=VO_oNZPkyeQ',
           pdfUrl: '/resources/mmc-academia/medicina-y-mision-ep03-la-dignidad-humana.pdf',
         },
       ] satisfies CourseLesson[],
@@ -206,22 +208,38 @@ export function MedicinaYMisionCoursePage() {
                         {module.lessons.map((lesson, lessonIndex) => {
                           const lessonTitle = typeof lesson === 'string' ? lesson : lesson.title;
                           const pdfUrl = typeof lesson === 'string' ? undefined : lesson.pdfUrl;
+                          const youtubeUrl = typeof lesson === 'string' ? undefined : lesson.youtubeUrl;
                           return (
                           <li key={lessonTitle} className="flex flex-col gap-3 border border-[#e4ded3] bg-white p-3 text-sm font-bold leading-5 text-[#202020] sm:flex-row sm:items-center sm:justify-between">
                             <div className="flex gap-3">
                               <span className="shrink-0 text-[#287B78]">{String(index * 3 + lessonIndex + 1).padStart(2, '0')}</span>
                               <span>{lessonTitle}</span>
                             </div>
-                            {pdfUrl ? (
-                              <a
-                                href={pdfUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex w-max items-center gap-2 text-[11px] font-black uppercase tracking-[.12em] text-[#287B78] hover:text-[#d8433e]"
-                              >
-                                <Download size={16} />
-                                {getTranslation('Descargar PDF', 'Baixar PDF', 'Download PDF')}
-                              </a>
+                            {youtubeUrl || pdfUrl ? (
+                              <div className="flex shrink-0 flex-wrap gap-3">
+                                {youtubeUrl ? (
+                                  <a
+                                    href={youtubeUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex w-max items-center gap-2 text-[11px] font-black uppercase tracking-[.12em] text-[#17323b] hover:text-[#d8433e]"
+                                  >
+                                    <PlayCircle size={16} />
+                                    {getTranslation('Ver video', 'Ver vídeo', 'Watch video')}
+                                  </a>
+                                ) : null}
+                                {pdfUrl ? (
+                                  <a
+                                    href={pdfUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex w-max items-center gap-2 text-[11px] font-black uppercase tracking-[.12em] text-[#287B78] hover:text-[#d8433e]"
+                                  >
+                                    <Download size={16} />
+                                    {getTranslation('Descargar PDF', 'Baixar PDF', 'Download PDF')}
+                                  </a>
+                                ) : null}
+                              </div>
                             ) : null}
                           </li>
                         );
