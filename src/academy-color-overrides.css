@@ -1,4 +1,4 @@
 /* Academy covers must preserve the original full-color artwork. */
-html body main img[src*="mmc-academia-raciocinio-biblico"] {
+#root main.mmc-academia-landing img[src*="mmc-academia-raciocinio-biblico"] {
   filter: none !important;
 }
