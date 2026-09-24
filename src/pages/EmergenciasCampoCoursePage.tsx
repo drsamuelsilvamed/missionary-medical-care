@@ -69,6 +69,7 @@ export function EmergenciasCampoCoursePage() {
         'Como observar se o ar consegue passar, reconhecer dificuldade respiratória e pedir ajuda a tempo.',
         'How to observe whether air can pass, recognize breathing difficulty, and ask for help in time.'
       ),
+      youtubeUrl: 'https://youtu.be/THdi3qWrilM',
       pdfUrl: '/resources/mmc-academia/emergencias-campo-misionero-ep04-cuando-falta-el-aire.pdf',
     },
   ];
