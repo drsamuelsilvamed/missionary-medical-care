@@ -60,6 +60,17 @@ export function EmergenciasCampoCoursePage() {
       youtubeUrl: episodeThreeUrl,
       pdfUrl: '/resources/mmc-academia/emergencias-campo-misionero-ep03-los-primeros-minutos.pdf',
     },
+    {
+      number: '04',
+      code: 'MMC-ACA-EMG-EP04',
+      title: getTranslation('Cuando falta el aire: vía aérea y respiración', 'Quando falta o ar: via aérea e respiração', 'When Air Is Not Enough: Airway and Breathing'),
+      body: getTranslation(
+        'Cómo observar si el aire puede pasar, reconocer dificultad respiratoria y pedir ayuda a tiempo.',
+        'Como observar se o ar consegue passar, reconhecer dificuldade respiratória e pedir ajuda a tempo.',
+        'How to observe whether air can pass, recognize breathing difficulty, and ask for help in time.'
+      ),
+      pdfUrl: '/resources/mmc-academia/emergencias-campo-misionero-ep04-cuando-falta-el-aire.pdf',
+    },
   ];
 
   return (
