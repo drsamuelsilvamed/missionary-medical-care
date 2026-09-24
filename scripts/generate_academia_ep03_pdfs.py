@@ -13,7 +13,7 @@ from reportlab.platypus import (
     Image,
     ListFlowable,
     ListItem,
-    PageBreak,
+    PageBreak as ReportLabPageBreak,
     Paragraph,
     SimpleDocTemplate,
     Spacer,
@@ -48,6 +48,16 @@ def register_fonts():
 
 
 FONT, BOLD = register_fonts()
+
+_page_breaks_remaining = 1
+
+
+def PageBreak():
+    global _page_breaks_remaining
+    if _page_breaks_remaining > 0:
+        _page_breaks_remaining -= 1
+        return ReportLabPageBreak()
+    return Spacer(1, 0.1 * cm)
 
 
 class Rule(Flowable):
@@ -543,14 +553,14 @@ def medicina_ep03_story():
             Spacer(1, 0.45 * cm),
             p("Pregunta final", "h3"),
             p("¿Cómo debo cuidar a esta persona que ha sido creada a imagen de Dios?", "box"),
-            p("MMC Academia - Missionary Medical Care", "strong"),
-            p("Ciencia para conocer. Medicina para servir. Fe para comprender. Todo para la gloria de Dios.", "small"),
         ]
     )
     return story
 
 
 def build_pdf(filename, title, series, story):
+    global _page_breaks_remaining
+    _page_breaks_remaining = 1
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
     output = OUTPUT_DIR / filename
