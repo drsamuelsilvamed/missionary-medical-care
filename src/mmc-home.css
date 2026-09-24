@@ -30,6 +30,7 @@ html body main img[src*="mmc-medicina-y-mision"][src][src][src],html body main i
 .mmc-reference-header__menu a,.mmc-site-header__menu a{color:#fff!important;border-color:#303030!important;font-size:11px!important}
 .mmc-reference-header__menu a:hover,.mmc-site-header__menu a:hover{background:#0d9488!important;color:#fff!important}
 @media(max-width:700px){.mmc-reference-header__brand img{width:128px!important}.mmc-reference-header__bar{min-height:60px}}
+html body main img[src*="mmc-academia-raciocinio-biblico"][src]{filter:none!important}
 /* Academia: photography and all headings occupy distinct panels, never the same layer. */
 .mmc-academia-landing .resources-05-hero{display:grid!important;grid-template-rows:minmax(360px,52vw) auto;min-height:0!important;overflow:visible!important;background:#fff!important}
 .mmc-academia-landing .resources-05-hero>img{position:relative!important;inset:auto!important;grid-row:1;width:100%;height:100%;object-fit:cover;filter:grayscale(.64) saturate(.42) brightness(1.06) contrast(.96)!important;opacity:1!important}
