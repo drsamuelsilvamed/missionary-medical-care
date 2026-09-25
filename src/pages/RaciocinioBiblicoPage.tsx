@@ -37,6 +37,7 @@ export function RaciocinioBiblicoPage() {
       url: 'https://www.instagram.com/reel/Ddpa8jqNqTO/',
       pdfUrl: '/resources/mmc-academia/raciocinio-biblico-ep04.pdf',
     },
+    // Episode 5 is linked to its Instagram reel and companion PDF.
     {
       number: '05',
       title: t('¿Eres solo un algoritmo o portas la Imagen de Dios?', 'Você é apenas um algoritmo ou carrega a Imagem de Deus?', 'Are you only an algorithm, or do you bear the Image of God?'),
