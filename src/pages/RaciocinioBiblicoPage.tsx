@@ -42,7 +42,7 @@ export function RaciocinioBiblicoPage() {
       number: '05',
       title: t('¿Eres solo un algoritmo o portas la Imagen de Dios?', 'Você é apenas um algoritmo ou carrega a Imagem de Deus?', 'Are you only an algorithm, or do you bear the Image of God?'),
       body: t('Una reflexión sobre la dignidad humana frente a la inteligencia artificial, el transhumanismo y la reducción de la vida a productividad y datos. La tecnología debe servir a la persona, no reemplazar su valor.', 'Uma reflexão sobre a dignidade humana diante da inteligência artificial, do transumanismo e da redução da vida à produtividade e aos dados. A tecnologia deve servir à pessoa, não substituir seu valor.', 'A reflection on human dignity in the face of artificial intelligence, transhumanism, and the reduction of life to productivity and data. Technology should serve people, not replace their value.'),
-      url: 'https://www.instagram.com/reel/Ddt_2cRROTy/',
+      url: 'https://www.instagram.com/p/Ddt_2cRROTy/',
       pdfUrl: '/resources/mmc-academia/raciocinio-biblico-ep05.pdf',
     },
   ];
