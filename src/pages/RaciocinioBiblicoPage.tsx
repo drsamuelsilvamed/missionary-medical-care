@@ -45,6 +45,13 @@ export function RaciocinioBiblicoPage() {
       url: 'https://www.instagram.com/p/Ddt_2cRROTy/',
       pdfUrl: '/resources/mmc-academia/raciocinio-biblico-ep05.pdf',
     },
+    {
+      number: '06',
+      title: t('El primer acto quirúrgico de la historia: Dios cubre nuestra vergüenza', 'O primeiro ato cirúrgico da história: Deus cobre a nossa vergonha', 'The first surgical act in history: God covers our shame'),
+      body: t('Una reflexión sobre la vergüenza, el pecado y nuestros intentos de escondernos. Génesis 3:21 afirma que Dios hizo vestiduras para Adán y Eva y los vistió; la conexión con Cristo se considera al leer la historia bíblica completa, distinguiendo el texto de la reflexión teológica.', 'Uma reflexão sobre a vergonha, o pecado e nossas tentativas de nos esconder. Gênesis 3:21 afirma que Deus fez vestes para Adão e Eva e os vestiu; a conexão com Cristo é considerada à luz da história bíblica completa, distinguindo o texto da reflexão teológica.', 'A reflection on shame, sin, and our attempts to hide. Genesis 3:21 says God made garments for Adam and Eve and clothed them; the connection to Christ is considered in light of the whole biblical story, distinguishing the text from theological reflection.'),
+      url: 'https://www.instagram.com/reel/Dd9RtduxKob/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
+      pdfUrl: '/resources/mmc-academia/raciocinio-biblico-ep06.pdf',
+    },
   ];
 
   return (
