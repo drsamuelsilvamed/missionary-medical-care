@@ -57,18 +57,18 @@ def make_styles():
     base = getSampleStyleSheet()
     return {
         "cover_label": ParagraphStyle("cover_label", parent=base["Normal"], fontName=BOLD, fontSize=10, leading=13, textColor=GRAY, alignment=TA_LEFT, spaceAfter=12),
-        "cover_title": ParagraphStyle("cover_title", parent=base["Title"], fontName=BOLD, fontSize=39, leading=43, textColor=BLACK, alignment=TA_LEFT, spaceAfter=14),
-        "cover_subtitle": ParagraphStyle("cover_subtitle", parent=base["Normal"], fontName=BOLD, fontSize=20, leading=25, textColor=TEXT, alignment=TA_LEFT, spaceAfter=18),
-        "cover_body": ParagraphStyle("cover_body", parent=base["Normal"], fontName=FONT, fontSize=14.5, leading=22, textColor=TEXT, alignment=TA_LEFT, spaceAfter=10),
-        "eyebrow": ParagraphStyle("eyebrow", parent=base["Normal"], fontName=BOLD, fontSize=9, leading=12, textColor=GRAY, spaceAfter=8),
-        "h2": ParagraphStyle("h2", parent=base["Heading2"], fontName=BOLD, fontSize=21, leading=25, textColor=BLACK, spaceBefore=8, spaceAfter=8),
-        "body": ParagraphStyle("body", parent=base["BodyText"], fontName=FONT, fontSize=11.2, leading=16.5, textColor=TEXT, spaceAfter=7),
-        "body_big": ParagraphStyle("body_big", parent=base["BodyText"], fontName=FONT, fontSize=13, leading=20, textColor=TEXT, spaceAfter=9),
-        "strong": ParagraphStyle("strong", parent=base["BodyText"], fontName=BOLD, fontSize=12.5, leading=18, textColor=BLACK, spaceAfter=7),
-        "box": ParagraphStyle("box", parent=base["BodyText"], fontName=BOLD, fontSize=12.5, leading=18, textColor=BLACK, borderColor=MID_GRAY, borderWidth=0.8, borderPadding=9, backColor=PALE_GRAY, spaceBefore=7, spaceAfter=10),
-        "small": ParagraphStyle("small", parent=base["BodyText"], fontName=FONT, fontSize=8, leading=11, textColor=GRAY),
-        "table_header": ParagraphStyle("table_header", parent=base["BodyText"], fontName=BOLD, fontSize=10.5, leading=13.5, textColor=WHITE, alignment=TA_CENTER),
-        "table_left": ParagraphStyle("table_left", parent=base["BodyText"], fontName=BOLD, fontSize=10.8, leading=14.5, textColor=BLACK),
+        "cover_title": ParagraphStyle("cover_title", parent=base["Title"], fontName=BOLD, fontSize=30, leading=32, textColor=BLACK, alignment=TA_LEFT, spaceAfter=8),
+        "cover_subtitle": ParagraphStyle("cover_subtitle", parent=base["Normal"], fontName=BOLD, fontSize=15, leading=18, textColor=TEXT, alignment=TA_LEFT, spaceAfter=9),
+        "cover_body": ParagraphStyle("cover_body", parent=base["Normal"], fontName=FONT, fontSize=10.5, leading=14, textColor=TEXT, alignment=TA_LEFT, spaceAfter=6),
+        "eyebrow": ParagraphStyle("eyebrow", parent=base["Normal"], fontName=BOLD, fontSize=7.5, leading=9, textColor=GRAY, spaceAfter=3),
+        "h2": ParagraphStyle("h2", parent=base["Heading2"], fontName=BOLD, fontSize=15, leading=17, textColor=BLACK, spaceBefore=4, spaceAfter=4),
+        "body": ParagraphStyle("body", parent=base["BodyText"], fontName=FONT, fontSize=9, leading=11.5, textColor=TEXT, spaceAfter=3),
+        "body_big": ParagraphStyle("body_big", parent=base["BodyText"], fontName=FONT, fontSize=10, leading=13, textColor=TEXT, spaceAfter=4),
+        "strong": ParagraphStyle("strong", parent=base["BodyText"], fontName=BOLD, fontSize=9.5, leading=12, textColor=BLACK, spaceAfter=3),
+        "box": ParagraphStyle("box", parent=base["BodyText"], fontName=BOLD, fontSize=9.5, leading=12, textColor=BLACK, borderColor=MID_GRAY, borderWidth=0.8, borderPadding=5, backColor=PALE_GRAY, spaceBefore=3, spaceAfter=5),
+        "small": ParagraphStyle("small", parent=base["BodyText"], fontName=FONT, fontSize=6.8, leading=8.5, textColor=GRAY),
+        "table_header": ParagraphStyle("table_header", parent=base["BodyText"], fontName=BOLD, fontSize=8.2, leading=10, textColor=WHITE, alignment=TA_CENTER),
+        "table_left": ParagraphStyle("table_left", parent=base["BodyText"], fontName=BOLD, fontSize=8.5, leading=10.5, textColor=BLACK),
     }
 
 
@@ -140,11 +140,25 @@ def story():
     return result
 
 
+def compact_story():
+    result = [Spacer(1, 0.2 * cm)]
+    if LOGO.exists():
+        result.append(Image(str(LOGO), width=2.4 * cm, height=2.4 * cm, kind="proportional"))
+    result += [Spacer(1, 0.08 * cm), p("MISSIONARY MEDICAL CARE", "cover_label"), p("MMC ACADEMIA", "cover_title"), Rule(BLACK, 0.8), Spacer(1, 0.22 * cm), p("Emergencias en el Campo Misionero", "cover_title"), p("Episodio 5 - Cuando la sangre no para", "cover_subtitle"), p("Heridas y sangrado abundante", "cover_subtitle"), p("Cómo controlar una hemorragia, reconocer señales de peligro, proteger a la persona y organizar ayuda a tiempo.", "cover_body"), p("La prioridad no es adivinar qué se lesionó: es hacer presión, observar a la persona y poner en marcha la ayuda.", "box")]
+    result += [p("PRIMERO", "eyebrow"), p("Haz seguro el lugar y organiza al equipo", "h2"), p("Antes de acercarte, mira si todavía existe peligro. Si la herramienta sigue funcionando o el terreno es inestable, resuelve ese riesgo primero. Después, reparte tareas: una persona mantiene la presión, otra pide ayuda y otra prepara el transporte.", "body"), p("Un sangrado abundante es una urgencia real aunque la persona todavía pueda hablar.", "box")]
+    result += [p("CONTROLAR LA SANGRE", "eyebrow"), p("Presión directa, firme y continua", "h2"), p("Coloca un paño limpio, una toalla, gasas o la ropa más limpia justo encima de la herida. Aprieta con las dos manos y mantén la presión sin soltar.", "body_big"), bullets(["No levantes el paño para comprobar si ya paró.", "Si se empapa, no lo retires: coloca otro encima y aprieta más fuerte.", "La presión firme ayuda al cuerpo a formar un coágulo."]), p("No pongas tierra, ceniza, café, hierbas machacadas ni remedios caseros: aumentan el daño y el riesgo de infección.", "box"), Spacer(1, 0.2 * cm), p("Este material es educativo. No sustituye la atención profesional ni los servicios de emergencia locales.", "small"), PageBreak()]
+    result += [p("OBJETOS CLAVADOS", "eyebrow"), p("No retires un objeto incrustado", "h2"), p("Si hay un cuchillo, clavo, metal, astilla grande u otro objeto clavado, déjalo quieto. Puede estar tapando por dentro la salida de sangre.", "body"), table([[p("Haz", "table_header"), p("No hagas", "table_header")], [p("Presiona a los lados, sin moverlo. Protege la zona y busca ayuda.", "table_left"), p("No tires del objeto ni presiones directamente encima.", "table_left")]], [7.5 * cm, 7.5 * cm], header=True), Spacer(1, 0.3 * cm)]
+    result += [p("MIRA A LA PERSONA COMPLETA", "eyebrow"), p("Señales de pérdida importante de sangre", "h2"), p("Observa si aparece palidez intensa, piel fría o pegajosa, mucha sed, mareo, debilidad, respuesta lenta, somnolencia, confusión o desmayo.", "body_big"), p("Estos signos pueden indicar que el cuerpo ya no tiene suficiente sangre circulando. Es grave: necesita orientación médica y traslado sin perder tiempo.", "box"), p("La persona que sangra también pierde calor. Sécala si está mojada, evita el suelo frío y cúbrela con una manta o chaqueta.", "body")]
+    result += [p("COMUNICACIÓN Y TRASLADO", "eyebrow"), p("Pide ayuda temprano y describe lo que ves", "h2"), bullets(["Edad aproximada y qué causó la herida.", "Si la sangre empapa los paños rápidamente.", "Si está pálida, fría, mareada o responde más lento.", "En qué comunidad están y qué transporte utilizarán."]), p("No esperes a que un sangrado fuerte se corte solo. No pierdas tiempo buscando medicamentos que no hacen falta y no envíes a la persona sola.", "box")]
+    result += [p("TRES IDEAS PARA RECORDAR", "eyebrow"), table([[p("1", "table_header"), p("Un sangrado abundante es una urgencia aunque la persona todavía hable.", "strong")], [p("2", "table_header"), p("Mantén la presión firme, no retires el paño y protege del frío.", "strong")], [p("3", "table_header"), p("En lugares aislados, pedir ayuda y comenzar el traslado a tiempo salva vidas.", "strong")]], [1.2 * cm, 13.8 * cm]), Spacer(1, 0.4 * cm), p("Sigue siempre las indicaciones de los servicios locales y de los profesionales que te orienten.", "small")]
+    return result
+
+
 def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
-    doc = SimpleDocTemplate(str(OUTPUT), pagesize=A4, rightMargin=1.7 * cm, leftMargin=1.7 * cm, topMargin=1.7 * cm, bottomMargin=1.85 * cm, title="Emergencias en el Campo Misionero - Episodio 5", author="Missionary Medical Care", subject="MMC Academia")
-    doc.build(story(), onFirstPage=cover_page, onLaterPages=footer)
+    doc = SimpleDocTemplate(str(OUTPUT), pagesize=A4, rightMargin=1.25 * cm, leftMargin=1.25 * cm, topMargin=1.15 * cm, bottomMargin=1.45 * cm, title="Emergencias en el Campo Misionero - Episodio 5", author="Missionary Medical Care", subject="MMC Academia")
+    doc.build(compact_story(), onFirstPage=cover_page, onLaterPages=footer)
     shutil.copyfile(OUTPUT, PUBLIC_OUTPUT)
     print(OUTPUT)
     print(PUBLIC_OUTPUT)
