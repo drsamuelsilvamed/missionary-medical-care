@@ -72,6 +72,18 @@ export function EmergenciasCampoCoursePage() {
       youtubeUrl: 'https://youtu.be/THdi3qWrilM',
       pdfUrl: '/resources/mmc-academia/emergencias-campo-misionero-ep04-cuando-falta-el-aire.pdf',
     },
+    {
+      number: '05',
+      code: 'MMC-ACA-EMG-EP05',
+      title: getTranslation('Cuando la sangre no para: heridas y sangrado abundante', 'Quando o sangue não para: feridas e sangramento abundante', 'When Bleeding Does Not Stop: Wounds and Heavy Bleeding'),
+      body: getTranslation(
+        'Cómo controlar un sangrado, reconocer señales de peligro, proteger a la persona y organizar ayuda a tiempo.',
+        'Como controlar um sangramento, reconhecer sinais de perigo, proteger a pessoa e organizar ajuda a tempo.',
+        'How to control bleeding, recognize danger signs, protect the person, and organize help in time.'
+      ),
+      youtubeUrl: 'https://youtu.be/4V5jMWPsIrU',
+      pdfUrl: '/resources/mmc-academia/emergencias-campo-misionero-ep05-cuando-la-sangre-no-para.pdf',
+    },
   ];
 
   return (
