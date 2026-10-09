@@ -52,6 +52,20 @@ export function RaciocinioBiblicoPage() {
       url: 'https://www.instagram.com/reel/Dd9RtduxKob/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==',
       pdfUrl: '/resources/mmc-academia/raciocinio-biblico-ep06.pdf',
     },
+    {
+      number: '07',
+      title: t('La patología de las ideologías seculares', 'A patologia das ideologias seculares', 'The pathology of secular ideologies'),
+      body: t('Cuatro preguntas para examinar las ideas sobre la dignidad humana, la libertad, la justicia y el origen del mal. Una invitación a defender la verdad sin odiar a las personas y a poner la esperanza en Cristo.', 'Quatro perguntas para examinar ideias sobre dignidade humana, liberdade, justiça e a origem do mal. Um convite para defender a verdade sem odiar as pessoas e colocar a esperança em Cristo.', 'Four questions for examining ideas about human dignity, freedom, justice, and the source of evil. An invitation to defend truth without hating people and to place our hope in Christ.'),
+      url: 'https://www.instagram.com/reel/DeH4g-0tI4h/',
+      pdfUrl: '/resources/mmc-academia/raciocinio-biblico-ep07.pdf',
+    },
+    {
+      number: '08',
+      title: t('¿La ciencia dejó a Dios fuera?', 'A ciência deixou Deus de fora?', 'Has science left God out?'),
+      body: t('Una reflexión sobre lo que la ciencia puede explicar y lo que no concluye por sí sola acerca de Dios. El episodio relaciona la investigación de la naturaleza con las Escrituras y presenta a Jesucristo, el Logos, como Creador y Salvador.', 'Uma reflexão sobre o que a ciência pode explicar e o que não conclui por si só sobre Deus. O episódio relaciona a investigação da natureza com as Escrituras e apresenta Jesus Cristo, o Logos, como Criador e Salvador.', 'A reflection on what science can explain and what it cannot conclude on its own about God. The episode relates the study of nature to Scripture and presents Jesus Christ, the Logos, as Creator and Savior.'),
+      url: 'https://www.instagram.com/reel/DeQHy3kR8JO/',
+      pdfUrl: '/resources/mmc-academia/raciocinio-biblico-ep08.pdf',
+    },
   ];
 
   return (
