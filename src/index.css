@@ -325,3 +325,5 @@ main:not(.mmc-editorial-home) button,main:not(.mmc-editorial-home) a[class*="bg-
 /* Home reference correction: the Open Heart hero is white, not a dark app banner. */
 .oh-home>.oh-hero{background:#fff!important;color:#202020!important}.oh-home>.oh-hero h1{color:#202020!important}.oh-home>.oh-hero-copy>p:not(.oh-kicker){color:#555!important}.oh-home>.oh-hero-visual{background:#eee!important}.oh-home>.oh-hero-visual img{filter:grayscale(1) contrast(1.08)!important}.oh-home>.oh-hero-visual span{background:#d8433e!important}
 .mmc-academia-landing .resource-cover img{filter:none!important}
+main:not(.mmc-editorial-home) section article p.raciocinio-episode-body{color:#4b4b4b!important}
+main:not(.mmc-editorial-home) section article p.raciocinio-episode-label{color:#b93833!important}
