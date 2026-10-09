@@ -21,8 +21,9 @@ function HomeFooter() {
 
 export function MMCHomePage() {
   const { language } = useLanguage(); const tr = (copy: Copy) => translate(language, copy); const coverLanguage = language.toLowerCase();
+  const medicineMissionCover = language === 'PT' ? '/images/mmc-medicina-e-missao-pt.png' : `/images/mmc-medicina-y-mision-${coverLanguage}.png`;
   const academy: Array<[string, string, Copy]> = [
-    [`/images/mmc-medicina-y-mision-${coverLanguage}.png`, '/academy/curso-01', ['El ser humano y la salud — Lección uno', 'O ser humano e a saúde — Lição um', 'The human being and health — Lesson one']],
+    [medicineMissionCover, '/academy/curso-01', ['El ser humano y la salud — Lección uno', 'O ser humano e a saúde — Lição um', 'The human being and health — Lesson one']],
     [`/images/mmc-emergencias-campo-${coverLanguage}.png`, '/academy/curso-emergencias', ['Emergencias en el campo misionero — Episodio 1', 'Emergências no campo missionário — Episódio 1', 'Mission field emergencies — Episode 1']],
     [`/images/cuando-el-cuerpo-da-senales-${coverLanguage}.png`, 'https://youtu.be/6iQlQ-98kCY', ['Cuando el cuerpo da señales — Voddie Baucham', 'Quando o corpo dá sinais — Voddie Baucham', 'When the body speaks — Voddie Baucham']],
     [`/images/raciocinio-biblico-video-04-${coverLanguage}.png`, 'https://mmccare.missionarymedical.chatgpt.site/#/academia/raciocinio-biblico', ['Razonamiento bíblico — Vídeo 4: la regla de oro de urgencias y el diagnóstico de la Caída', 'Raciocínio bíblico — Vídeo 4: a regra de ouro das emergências e o diagnóstico da Queda', 'Biblical reasoning — Video 4: the golden rule of emergencies and the diagnosis of the Fall']],
