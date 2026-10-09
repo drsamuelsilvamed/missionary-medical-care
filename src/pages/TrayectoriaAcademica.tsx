@@ -94,7 +94,7 @@ export function TrayectoriaAcademica() {
  <div>
  <h4 className="text-xs font-sans tracking-widest uppercase text-gray-400 mb-8">Educación Superior</h4>
  <div className="flex flex-wrap items-center gap-12 md:gap-16">
- <img src="/UDABOL.png" alt="UDABOL" className="h-12 md:h-14 object-contain grayscale opacity-75 hover:opacity-100 transition-opacity mix-blend-multiply cursor-pointer" draggable="false" />
+ <img src="/UDABOL.png" alt="UDABOL" className="h-12 md:h-14 object-contain cursor-pointer" draggable="false" />
  </div>
  </div>
 
@@ -102,8 +102,8 @@ export function TrayectoriaAcademica() {
  <div>
  <h4 className="text-xs font-sans tracking-widest uppercase text-gray-400 mb-8">Educación Continua</h4>
  <div className="flex flex-wrap items-center gap-12 md:gap-16">
- <img src="/Stanford-University-Logo.jpg" alt="Stanford University" className="h-12 md:h-14 object-contain grayscale opacity-75 hover:opacity-100 transition-opacity mix-blend-multiply cursor-pointer" draggable="false" />
- <img src="/UNASUS.jpg" alt="UNA-SUS" className="h-12 md:h-14 object-contain grayscale opacity-75 hover:opacity-100 transition-opacity mix-blend-multiply cursor-pointer" draggable="false" />
+ <img src="/Stanford-University-Logo.jpg" alt="Stanford University" className="h-12 md:h-14 object-contain cursor-pointer" draggable="false" />
+ <img src="/UNASUS.jpg" alt="UNA-SUS" className="h-12 md:h-14 object-contain cursor-pointer" draggable="false" />
  </div>
  </div>
 
@@ -111,8 +111,8 @@ export function TrayectoriaAcademica() {
  <div>
  <h4 className="text-xs font-sans tracking-widest uppercase text-gray-400 mb-8">Salud Global</h4>
  <div className="flex flex-wrap items-center gap-12 md:gap-16">
- <img src="/OPS.png" alt="Organización Panamericana de la Salud" className="h-12 md:h-14 object-contain grayscale opacity-75 hover:opacity-100 transition-opacity mix-blend-multiply cursor-pointer" draggable="false" />
- <img src="/Medical_Ambassadors_International_logo.png" alt="Medical Ambassadors International" className="h-12 md:h-14 object-contain grayscale opacity-75 hover:opacity-100 transition-opacity mix-blend-multiply cursor-pointer" draggable="false" />
+ <img src="/OPS.png" alt="Organización Panamericana de la Salud" className="h-12 md:h-14 object-contain cursor-pointer" draggable="false" />
+ <img src="/Medical_Ambassadors_International_logo.png" alt="Medical Ambassadors International" className="h-12 md:h-14 object-contain cursor-pointer" draggable="false" />
  </div>
  </div>
 
@@ -120,8 +120,8 @@ export function TrayectoriaAcademica() {
  <div>
  <h4 className="text-xs font-sans tracking-widest uppercase text-gray-400 mb-8">Tecnología e Inteligencia Artificial</h4>
  <div className="flex flex-wrap items-center gap-12 md:gap-16">
- <img src="/CLOUD.png" alt="Google Cloud" className="h-12 md:h-14 object-contain grayscale opacity-75 hover:opacity-100 transition-opacity mix-blend-multiply cursor-pointer" draggable="false" />
- <img src="/Anthropic_logo.svg.webp" alt="Anthropic" className="h-12 md:h-14 object-contain grayscale opacity-75 hover:opacity-100 transition-opacity mix-blend-multiply cursor-pointer" draggable="false" />
+ <img src="/CLOUD.png" alt="Google Cloud" className="h-12 md:h-14 object-contain cursor-pointer" draggable="false" />
+ <img src="/Anthropic_logo.svg.webp" alt="Anthropic" className="h-12 md:h-14 object-contain cursor-pointer" draggable="false" />
  </div>
  </div>
 
@@ -129,8 +129,8 @@ export function TrayectoriaAcademica() {
  <div>
  <h4 className="text-xs font-sans tracking-widest uppercase text-gray-400 mb-8">Liderazgo y Desarrollo</h4>
  <div className="flex flex-wrap items-center gap-12 md:gap-16">
- <img src="/World_Vision_new_logo.png" alt="World Vision" className="h-12 md:h-14 object-contain grayscale opacity-75 hover:opacity-100 transition-opacity mix-blend-multiply cursor-pointer" draggable="false" />
- <img src="/REDES.png" alt="Escola Superior de Redes" className="h-12 md:h-14 object-contain grayscale opacity-75 hover:opacity-100 transition-opacity mix-blend-multiply cursor-pointer" draggable="false" />
+ <img src="/World_Vision_new_logo.png" alt="World Vision" className="h-12 md:h-14 object-contain cursor-pointer" draggable="false" />
+ <img src="/REDES.png" alt="Escola Superior de Redes" className="h-12 md:h-14 object-contain cursor-pointer" draggable="false" />
  </div>
  </div>
 

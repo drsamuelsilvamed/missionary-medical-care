@@ -62,7 +62,7 @@ export function SobreMi() {
  <img 
  src="/images/mi-foto (1).png" 
  alt="Dr. Samuel Silva" 
- className="w-full h-auto object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500"
+ className="w-full h-auto object-cover transition-all duration-500"
  />
  </div>
  </motion.div>

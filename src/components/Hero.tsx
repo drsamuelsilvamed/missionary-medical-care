@@ -18,7 +18,7 @@ export function Hero() {
           <img 
             src="/mi-foto.jpg" 
             alt="Dr. Samuel Silva" 
-            className="w-full h-full object-cover object-center md:object-top filter grayscale contrast-125"
+            className="w-full h-full object-cover object-center md:object-top"
             draggable="false"
           />
         </motion.div>
