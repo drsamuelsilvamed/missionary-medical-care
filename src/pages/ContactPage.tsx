@@ -1,80 +1,14 @@
-import React, { useState } from 'react';
+import { Mail, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { MMCNavigation } from '../components/MMCNavigation';
 import { MMCFooter } from '../components/MMCFooter';
 import { useLanguage } from '../context/LanguageContext';
 
 export function ContactPage() {
   const { language } = useLanguage();
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [subject, setSubject] = useState('');
-  const [message, setMessage] = useState('');
-  const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
 
   const t = (es: string, pt: string, en: string) =>
     language === 'PT' ? pt : language === 'EN' ? en : es;
-
-  const subjectOptions = [
-    t('Información institucional', 'Informação institucional', 'Institutional information'),
-    t('Alianza con iglesia u organización', 'Parceria com igreja ou organização', 'Church or organization partnership'),
-    t('Voluntariado', 'Voluntariado', 'Volunteering'),
-    t('Sugerencia de contenido', 'Sugestão de conteúdo', 'Content suggestion'),
-  ];
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!acceptedPrivacy) return;
-
-    setStatus('sending');
-    setErrorMessage('');
-
-    try {
-      const response = await fetch('/api/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          firstName: name.trim(),
-          lastName: '',
-          email: email.trim(),
-          subject: subject || subjectOptions[0],
-          message: message.trim(),
-          acceptedPrivacy,
-        }),
-      });
-
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        setStatus('error');
-        setErrorMessage(
-          typeof data?.error === 'string'
-            ? data.error
-            : t(
-                'No fue posible enviar el mensaje en este momento. Puedes escribir directamente a missionarymedicalcare@gmail.com.',
-                'Não foi possível enviar a mensagem neste momento. Você pode escrever diretamente para missionarymedicalcare@gmail.com.',
-                'Unable to send the message right now. You may write directly to missionarymedicalcare@gmail.com.'
-              )
-        );
-        return;
-      }
-
-      setStatus('sent');
-      setName('');
-      setEmail('');
-      setMessage('');
-      setAcceptedPrivacy(false);
-    } catch {
-      setStatus('error');
-      setErrorMessage(
-        t(
-          'No fue posible conectar con el servidor de envío. Puedes escribir directamente a missionarymedicalcare@gmail.com.',
-          'Não foi possível conectar ao servidor de envio. Você pode escrever diretamente para missionarymedicalcare@gmail.com.',
-          'Unable to reach the mail server. You may write directly to missionarymedicalcare@gmail.com.'
-        )
-      );
-    }
-  };
 
   return (
     <main>
@@ -87,121 +21,59 @@ export function ContactPage() {
           </h1>
           <p className="mt-5 text-lg">
             {t(
-              'Utiliza este canal para asuntos institucionales, alianzas, voluntariado, sugerencias de contenido y colaboración con Missionary Medical Care.',
-              'Use este canal para assuntos institucionais, parcerias, voluntariado, sugestões de conteúdo e colaboração com a Missionary Medical Care.',
-              'Use this channel for institutional matters, partnerships, volunteering, content suggestions, and collaboration with Missionary Medical Care.'
+              'Utiliza este canal digital para asuntos institucionales, alianzas educativas, sugerencias de contenido y colaboración con Iniciativa Educativa Missionary Medical Care (MMC).',
+              'Use este canal digital para assuntos institucionais, parcerias educativas, sugestões de conteúdo e colaboração com a Iniciativa Educativa Missionary Medical Care (MMC).',
+              'Use this digital channel for institutional matters, educational partnerships, content suggestions, and collaboration with Iniciativa Educativa Missionary Medical Care (MMC).'
             )}
-          </p>
-          <p className="mt-3 text-sm text-slate-300">
-            {t('Correo institucional directo:', 'E-mail institucional direto:', 'Direct institutional email:')}{' '}
-            <a href="mailto:missionarymedicalcare@gmail.com" className="underline text-teal-300">
-              missionarymedicalcare@gmail.com
-            </a>
           </p>
         </div>
       </section>
 
-      <section className="max-w-3xl mx-auto px-6 py-14">
+      <section className="max-w-3xl mx-auto px-6 py-14 space-y-8">
         <div className="p-5 bg-amber-50 border-l-4 border-amber-600 text-slate-900 text-sm leading-relaxed">
           {t(
-            '⚠️ Canal exclusivamente institucional y educativo. Por seguridad y confidencialidad (Cuidar sin Exponer), NO envíes síntomas, fotografías médicas, analíticas, informes clínicos, datos de menores ni solicitudes de consulta por este formulario. En caso de urgencia, llama de inmediato a los servicios locales de emergencia.',
-            '⚠️ Canal exclusivamente institucional e educativo. Por segurança e confidencialidade (Cuidar sem Expor), NÃO envie sintomas, fotografias médicas, exames, relatórios clínicos, dados de menores nem pedidos de consulta por este formulário. Em caso de urgência, ligue imediatamente para os serviços locais de emergência.',
-            '⚠️ Strictly institutional and educational channel. For safety and confidentiality (Care without Exposure), DO NOT send symptoms, medical photos, lab tests, clinical reports, minors\' data, or consultation requests through this form. In an emergency, call local emergency services immediately.'
+            '⚠️ Canal exclusivamente institucional y educativo. Por seguridad y confidencialidad (Cuidar sin Exponer), NO envíes síntomas, fotografías médicas, analíticas, informes clínicos, datos de menores ni solicitudes de consulta por correo electrónico. En caso de urgencia, llama de inmediato a los servicios locales de emergencia.',
+            '⚠️ Canal exclusivamente institucional e educativo. Por segurança e confidencialidade (Cuidar sem Expor), NÃO envie sintomas, fotografias médicas, exames, relatórios clínicos, dados de menores nem pedidos de consulta por e-mail. Em caso de urgência, ligue imediatamente para os serviços locais de emergência.',
+            '⚠️ Strictly institutional and educational channel. For safety and confidentiality (Care without Exposure), DO NOT send symptoms, medical photos, lab tests, clinical reports, minors\' data, or consultation requests by email. In an emergency, call local emergency services immediately.'
           )}
         </div>
 
-        <form className="mt-8 grid gap-5" onSubmit={handleSubmit}>
-          <label className="grid gap-2 font-bold">
-            {t('Nombre completo', 'Nome completo', 'Full name')}
-            <input
-              required
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="border p-3 font-normal"
-            />
-          </label>
+        <div className="border border-slate-200 bg-white p-8 space-y-5">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#0d9488]">
+            <ShieldCheck size={16} />
+            <span>{t('Canal digital único (OPSEC)', 'Canal digital único (OPSEC)', 'Single digital channel (OPSEC)')}</span>
+          </div>
 
-          <label className="grid gap-2 font-bold">
-            Email
-            <input
-              required
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="border p-3 font-normal"
-            />
-          </label>
+          <h2 className="text-2xl font-bold text-slate-900">
+            {t('Correo electrónico institucional', 'E-mail institucional', 'Institutional email')}
+          </h2>
 
-          <label className="grid gap-2 font-bold">
-            {t('Asunto institucional', 'Assunto institucional', 'Institutional subject')}
-            <select
-              value={subject || subjectOptions[0]}
-              onChange={(e) => setSubject(e.target.value)}
-              className="border p-3 font-normal"
+          <p className="text-sm text-slate-600 leading-relaxed">
+            {t(
+              'Para reducir riesgos de exposición de datos, este portal no utiliza formularios web ni recopila información personal en línea. Puedes comunicarte directamente a través de:',
+              'Para reduzir riscos de exposição de dados, este portal não utiliza formulários web nem coleta informações pessoais online. Você pode entrar em contato diretamente por:',
+              'To minimize data exposure risks, this portal does not use web forms or collect personal data online. You may reach us directly at:'
+            )}
+          </p>
+
+          <div className="p-4 bg-slate-50 border border-slate-200 font-mono text-sm sm:text-base text-slate-900 select-all">
+            missionarymedicalcare@gmail.com
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="mailto:missionarymedicalcare@gmail.com?subject=MMC%20%E2%80%94%20Contacto%20institucional"
+              className="inline-flex items-center gap-2 bg-[#c84d3d] hover:bg-[#b23d2e] text-white font-bold uppercase tracking-wider px-6 py-3 text-xs transition-colors"
             >
-              {subjectOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-          </label>
+              <Mail size={16} />
+              {t('ESCRIBIR A MMC', 'ESCREVER PARA MMC', 'WRITE TO MMC')}
+            </a>
 
-          <label className="grid gap-2 font-bold">
-            {t('Mensaje', 'Mensagem', 'Message')}
-            <textarea
-              required
-              rows={6}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              className="border p-3 font-normal"
-            />
-          </label>
-
-          <label className="flex items-start gap-3 text-sm leading-relaxed cursor-pointer">
-            <input
-              type="checkbox"
-              required
-              checked={acceptedPrivacy}
-              onChange={(e) => setAcceptedPrivacy(e.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0"
-            />
-            <span>
-              {t(
-                'He leído y acepto la Política de Privacidad. Comprendo que MMC es una iniciativa exclusivamente educativa, que este canal no ofrece atención médica ni respuesta a urgencias, y confirmo que NO estoy enviando datos clínicos personales.',
-                'Li e aceito a Política de Privacidade. Compreendo que a MMC é uma iniciativa exclusivamente educativa, que este canal não oferece atendimento médico nem resposta a urgências, e confirmo que NÃO estou enviando dados clínicos pessoais.',
-                'I have read and accept the Privacy Policy. I understand that MMC is a strictly educational initiative, that this channel does not offer medical care or emergency response, and I confirm that I am NOT sending personal clinical data.'
-              )}
-            </span>
-          </label>
-
-          <button
-            type="submit"
-            disabled={!acceptedPrivacy || status === 'sending'}
-            className="bg-[#c84d3d] disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold uppercase tracking-wider p-3 cursor-pointer"
-          >
-            {status === 'sending'
-              ? t('ENVIANDO...', 'ENVIANDO...', 'SENDING...')
-              : t('ENVIAR MENSAJE', 'ENVIAR MENSAGEM', 'SEND MESSAGE')}
-          </button>
-
-          {status === 'sent' && (
-            <p role="status" className="p-4 bg-teal-50 border border-teal-300 text-teal-900 text-sm">
-              {t(
-                'Gracias. Tu mensaje institucional ha sido enviado correctamente.',
-                'Obrigado. Sua mensagem institucional foi enviada com sucesso.',
-                'Thank you. Your institutional message has been sent successfully.'
-              )}
-            </p>
-          )}
-
-          {status === 'error' && (
-            <p role="alert" className="p-4 bg-red-50 border border-red-300 text-red-900 text-sm">
-              {errorMessage}
-            </p>
-          )}
-        </form>
+            <Link to="/privacidad" className="text-xs font-semibold text-slate-600 underline hover:text-slate-900">
+              {t('Ver Política de Privacidad y OPSEC', 'Ver Política de Privacidade e OPSEC', 'View Privacy & OPSEC Policy')}
+            </Link>
+          </div>
+        </div>
       </section>
       <MMCFooter />
     </main>
