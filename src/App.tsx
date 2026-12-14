@@ -9,7 +9,6 @@ import { EmergenciasCampoCoursePage } from './pages/EmergenciasCampoCoursePage';
 import { MMCInstitutionalPage } from './pages/MMCInstitutionalPage';
 import { MMCLegalPage } from './pages/MMCLegalPage';
 import { WhatWeDoPage } from './pages/WhatWeDoPage';
-import { DonatePage } from './pages/DonatePage';
 import { VolunteerRecruitmentPage } from './pages/VolunteerRecruitmentPage';
 import { FAQPage } from './pages/FAQPage';
 import { ContactPage } from './pages/ContactPage';
@@ -27,7 +26,7 @@ export default function App() { return <><ScrollToTop /><MMCDisclaimerModal /><C
   <Route path="/academy/raciocinio-biblico" element={<RaciocinioBiblicoPage />} /><Route path="/academia/raciocinio-biblico" element={<RaciocinioBiblicoPage />} />
   <Route path="/salud-digital" element={<DigitalHealthPage />} /><Route path="/digital-health" element={<DigitalHealthPage />} /><Route path="/telemedicine" element={<Navigate to="/salud-digital" replace />} />
   <Route path="/que-hacemos" element={<WhatWeDoPage />} /><Route path="/what-we-do" element={<WhatWeDoPage />} /><Route path="/about" element={<MMCInstitutionalPage />} /><Route path="/sobre" element={<MMCInstitutionalPage />} />
-  <Route path="/contact" element={<ContactPage />} /><Route path="/contacto" element={<ContactPage />} /><Route path="/contato" element={<ContactPage />} /><Route path="/faq" element={<FAQPage />} /><Route path="/volunteer" element={<VolunteerRecruitmentPage />} /><Route path="/donate" element={<DonatePage />} /><Route path="/donar" element={<DonatePage />} /><Route path="/doar" element={<DonatePage />} />
+  <Route path="/contact" element={<ContactPage />} /><Route path="/contacto" element={<ContactPage />} /><Route path="/contato" element={<ContactPage />} /><Route path="/faq" element={<FAQPage />} /><Route path="/volunteer" element={<VolunteerRecruitmentPage />} /><Route path="/donate" element={home} /><Route path="/donar" element={home} /><Route path="/doar" element={home} />
   <Route path="/legal" element={<MMCLegalPage />} /><Route path="/privacy" element={<MMCLegalPage />} /><Route path="/privacidad" element={<MMCLegalPage />} /><Route path="/privacidade" element={<MMCLegalPage />} /><Route path="/terms" element={<MMCLegalPage />} /><Route path="/terminos" element={<MMCLegalPage />} /><Route path="/terminos-y-cookies" element={<MMCLegalPage />} /><Route path="/termos" element={<MMCLegalPage />} /><Route path="/cookies" element={<MMCLegalPage />} /><Route path="/aviso-legal" element={<MMCLegalPage />} /><Route path="/disclaimer" element={<MMCLegalPage />} />
   <Route path="/stories" element={academy} /><Route path="/patient-stories" element={academy} /><Route path="/testimonials" element={academy} /><Route path="*" element={home} />
 </Routes></CinematicRouteSkin></>; }

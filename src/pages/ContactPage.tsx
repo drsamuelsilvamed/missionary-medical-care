@@ -21,7 +21,6 @@ export function ContactPage() {
     t('Alianza con iglesia u organización', 'Parceria com igreja ou organização', 'Church or organization partnership'),
     t('Voluntariado', 'Voluntariado', 'Volunteering'),
     t('Sugerencia de contenido', 'Sugestão de conteúdo', 'Content suggestion'),
-    t('Donaciones', 'Doações', 'Donations'),
   ];
 
   const handleSubmit = async (e: React.FormEvent) => {
