@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { MMCNavigation } from '../components/MMCNavigation';
 import { MMCFooter } from '../components/MMCFooter';
+import { AcademyEducationalNotice } from '../components/AcademyEducationalNotice';
 
 export function RaciocinioBiblicoPage() {
   const { language } = useLanguage();
@@ -100,6 +101,7 @@ export function RaciocinioBiblicoPage() {
       </section>
 
       <section className="mx-auto w-[min(980px,100%)] px-6 pb-16 pt-10"><div className="border-l-4 border-[#d8433e] bg-amber-50 p-6"><h2 className="font-black text-xl">{t('Nota de alcance', 'Nota de escopo', 'Scope note')}</h2><p className="mt-3 text-sm leading-7">{t('Esta página reúne contenido educativo y de reflexión cristiana. No ofrece consulta médica, diagnóstico, prescripción, tratamiento ni atención de emergencias.', 'Esta página reúne conteúdo educacional e de reflexão cristã. Não oferece consulta médica, diagnóstico, prescrição, tratamento nem atendimento de emergências.', 'This page gathers educational and Christian reflection content. It does not provide medical consultation, diagnosis, prescriptions, treatment, or emergency care.')}</p></div></section>
+      <AcademyEducationalNotice />
       <MMCFooter />
     </main>
   );

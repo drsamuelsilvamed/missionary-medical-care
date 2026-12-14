@@ -18,9 +18,9 @@ export function MMCLogo({
   const { language } = useLanguage();
 
   const getDescriptor = () => {
-    if (language === 'PT') return 'REDE INTERNACIONAL CRISTÃ DE SAÚDE';
-    if (language === 'EN') return 'INTERNATIONAL CHRISTIAN HEALTH NETWORK';
-    return 'RED INTERNACIONAL CRISTIANA DE SALUD';
+    if (language === 'PT') return 'EDUCAÇÃO E RESILIÊNCIA EM SAÚDE MISSIONÁRIA';
+    if (language === 'EN') return 'MISSIONARY HEALTH EDUCATION & RESILIENCE';
+    return 'EDUCACIÓN Y RESILIENCIA EN SALUD MISIONERA';
   };
 
   const getSubBrandLabel = () => {

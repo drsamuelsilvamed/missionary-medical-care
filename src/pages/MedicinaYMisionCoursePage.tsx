@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { MMCNavigation } from '../components/MMCNavigation';
 import { MMCFooter } from '../components/MMCFooter';
+import { AcademyEducationalNotice } from '../components/AcademyEducationalNotice';
 import {
   ArrowLeft,
   BookOpen,
@@ -256,6 +257,7 @@ export function MedicinaYMisionCoursePage() {
         </div>
       </section>
 
+      <AcademyEducationalNotice />
       <MMCFooter />
     </main>
   );

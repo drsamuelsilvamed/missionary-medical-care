@@ -16,10 +16,14 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { firstName, lastName, email, country, profile, subject, message } = req.body;
+    const { firstName, lastName, email, country, profile, subject, message, acceptedPrivacy } = req.body;
 
     if (!firstName || !email || !message) {
       return res.status(400).json({ error: 'Missing required fields' });
+    }
+
+    if (acceptedPrivacy !== true) {
+      return res.status(400).json({ error: 'Privacy and non-clinical confirmation is required' });
     }
 
     if (clinicalContentPattern.test(`${subject || ''}\n${message}`)) {

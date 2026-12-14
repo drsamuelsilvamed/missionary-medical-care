@@ -76,9 +76,9 @@ export function MMCDisclaimerModal() {
           <div className="space-y-3.5 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-b border-slate-800/90 py-4 font-normal">
             <p className="text-white font-medium">
               {getTranslation(
-                "Este sitio web oficial tiene finalidad exclusivamente institucional, educativa e informativa.",
-                "Este website oficial tem finalidade exclusivamente institucional, educativa e informativa.",
-                "This official website is strictly for institutional, educational, and informational purposes."
+                "Este portal tiene una finalidad exclusivamente educativa, preventiva e informativa.",
+                "Este portal tem finalidade exclusivamente educativa, preventiva e informativa.",
+                "This portal is strictly for educational, preventive, and informational purposes."
               )}
             </p>
 
@@ -87,9 +87,9 @@ export function MMCDisclaimerModal() {
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0D9488] shrink-0 mt-1.5" />
                 <span>
                   {getTranslation(
-                    "MMC no opera como una clínica digital abierta al público general ni realiza consultas, diagnósticos o prescripciones directas a través de este portal.",
-                    "A MMC não opera como clínica digital aberta ao público geral nem realiza consultas, diagnósticos ou prescrições médicas diretas através deste portal.",
-                    "MMC does not operate as an open online clinic nor provide direct consultations, diagnoses, or prescriptions through this public portal."
+                    "Missionary Medical Care (MMC) no es una clínica, no opera como centro sanitario y no realiza consultas médicas, diagnósticos, prescripciones, triaje individual ni atención de urgencias a través de este sitio web o sus redes sociales.",
+                    "A Missionary Medical Care (MMC) não é uma clínica, não opera como centro de saúde e não realiza consultas médicas, diagnósticos, prescrições, triagem individual nem atendimento de urgência por meio deste site ou de suas redes sociais.",
+                    "Missionary Medical Care (MMC) is not a clinic, does not operate as a healthcare facility, and does not provide medical consultations, diagnoses, prescriptions, individual triage, or emergency care through this website or its social media channels."
                   )}
                 </span>
               </li>
@@ -97,19 +97,9 @@ export function MMCDisclaimerModal() {
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0D9488] shrink-0 mt-1.5" />
                 <span>
                   {getTranslation(
-                    "Las capacidades de salud, resiliencia y retaguardia se articulan de manera coordinada para obreros transculturales, bajo rigurosa confidencialidad (Healthcare OPSEC).",
-                    "As capacidades de saúde, resiliência e retaguarda são articuladas de maneira coordenada para obreiros transculturais, sob rigorosa confidencialidade (Healthcare OPSEC).",
-                    "Health, resilience, and support capabilities are coordinated for cross-cultural workers under rigorous confidentiality (Healthcare OPSEC)."
-                  )}
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0D9488] shrink-0 mt-1.5" />
-                <span>
-                  {getTranslation(
-                    "El contenido no sustituye la evaluación médica profesional presencial ni los servicios locales de emergencia.",
-                    "O conteúdo não substitui a avaliação médica profissional presencial nem os serviços locais de emergência.",
-                    "The content does not substitute professional in-person medical evaluation or local emergency services."
+                    "Todo el material publicado es de carácter general y no sustituye la evaluación médica presencial ni los servicios locales de emergencia.",
+                    "Todo o material publicado tem caráter geral e não substitui avaliação médica presencial nem os serviços locais de emergência.",
+                    "All published material is general in nature and does not replace in-person medical evaluation or local emergency services."
                   )}
                 </span>
               </li>

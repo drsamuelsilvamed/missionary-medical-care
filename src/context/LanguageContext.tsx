@@ -684,7 +684,7 @@ const translations = {
 
  // Section 4: Response
  'gcn.response.title': 'Our response',
- 'gcn.response.desc': 'Missionary Medical Care is an international Christian health network dedicated to the comprehensive care of missionaries, cross-cultural workers, and their families. We strengthen their health, resilience, and access to specialized support to contribute to a healthy and sustainable permanence in the mission field.',
+ 'gcn.response.desc': 'Missionary Medical Care is a Christian initiative for preventive health education, health literacy, and resilience for missionaries, cross-cultural workers, and their families.',
 
  // Section 5: How we serve
  'gcn.services.title': 'How we serve',

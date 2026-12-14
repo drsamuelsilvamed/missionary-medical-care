@@ -1,17 +1,11 @@
-import React, { useState } from "react";
 import { motion } from "motion/react";
 import { MMCNavigation } from "../components/MMCNavigation";
 import { MMCFooter } from "../components/MMCFooter";
-import { GCNFooterCTA } from "../components/GCNFooterCTA";
-import { Heart, ShieldCheck, Globe, CreditCard } from "lucide-react";
+import { ShieldCheck, Globe, BookOpen, CreditCard, Info } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 
 export function DonatePage() {
   const { language } = useLanguage();
-  const [frequency, setFrequency] = useState<"one-time" | "monthly">("monthly");
-  const [amount, setAmount] = useState<number | null>(50);
-  const [customAmount, setCustomAmount] = useState<string>("");
-  const amounts = [25, 50, 100, 250, 500];
 
   const getTranslation = (es: string, pt: string, en: string) => {
     if (language === 'PT') return pt;
@@ -19,21 +13,11 @@ export function DonatePage() {
     return es;
   };
 
-  const handleAmountClick = (val: number) => {
-    setAmount(val);
-    setCustomAmount("");
-  };
-
-  const handleCustomAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setCustomAmount(e.target.value);
-    setAmount(null);
-  };
-
   return (
     <div className="bg-light-gray min-h-screen font-sans">
       <MMCNavigation />
-      
-      {/* Hero Section - Compact Height */}
+
+      {/* Hero Section */}
       <section className="pt-32 pb-10 px-6 md:px-12 bg-charcoal text-white border-b border-white/10">
         <div className="max-w-4xl mx-auto text-center">
           <motion.h1
@@ -41,7 +25,11 @@ export function DonatePage() {
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-5xl font-heading font-bold mb-6 text-mustard"
           >
-            {getTranslation('Apoya la red de cuidado misionero.', 'Apoie a rede de cuidado missionário.', 'Support the missionary care network.')}
+            {getTranslation(
+              'Apoya la educación preventiva en salud misionera.',
+              'Apoie a educação preventiva em saúde missionária.',
+              'Support preventive missionary health education.'
+            )}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -49,7 +37,11 @@ export function DonatePage() {
             transition={{ delay: 0.1 }}
             className="text-lg md:text-xl text-gray-200"
           >
-            {getTranslation('Tu donación ayuda a llevar atención médica, acompañamiento continuo y cuidado integral a quienes sirven en lugares remotos.', 'Sua doação ajuda a levar atenção médica, acompanhamento contínuo e cuidado integral a quem serve em lugares remotos.', 'Your donation helps bring medical care, continuous guidance, and comprehensive care to those serving in remote locations.')}
+            {getTranslation(
+              'Tu aporte apoya la producción de materiales educativos gratuitos y el mantenimiento de la infraestructura digital de MMC.',
+              'Sua contribuição apoia a produção de materiais educativos gratuitos e a manutenção da infraestrutura digital da MMC.',
+              'Your contribution supports the production of free educational materials and the maintenance of MMC\'s digital infrastructure.'
+            )}
           </motion.p>
         </div>
       </section>
@@ -59,63 +51,76 @@ export function DonatePage() {
         <div className="rounded-md overflow-hidden border border-slate-200 shadow-sm aspect-[21/8]">
           <img
             src="/images/media_1786044200125.jpg"
-            alt="Sustentabilidade e Generosidade"
+            alt={getTranslation('Sostenibilidad y Educación Preventiva', 'Sustentabilidade e Educação Preventiva', 'Sustainability and Preventive Education')}
             className="w-full h-full object-cover"
           />
         </div>
       </div>
 
-      {/* Donation Form Section */}
+      {/* Transparency & Checkout Section */}
       <section className="py-20 px-6 md:px-12">
         <div className="max-w-3xl mx-auto bg-white rounded-sm overflow-hidden border border-light-gray">
-          <div className="p-8 md:p-12">
-            {/* Frequency Toggle */}
-            <div className="flex justify-center mb-10">
-              <div className="inline-flex bg-light-gray rounded-full p-1 border border-light-gray">
-                <button
-                  onClick={() => setFrequency("one-time")}
-                  className={`px-6 py-2.5 rounded-full text-sm font-bold uppercase tracking-wider transition-all ${frequency === "one-time" ? "bg-charcoal text-white shadow-sm" : "text-gray-500 hover:text-charcoal"}`}
-                >
-                  {getTranslation('UNA VEZ', 'AVULSO', 'ONE-TIME')}
-                </button>
-                <button
-                  onClick={() => setFrequency("monthly")}
-                  className={`px-6 py-2.5 rounded-full text-sm font-bold uppercase tracking-wider transition-all ${frequency === "monthly" ? "bg-charcoal text-white shadow-sm" : "text-gray-500 hover:text-charcoal"}`}
-                >
-                  {getTranslation('MENSUAL', 'MENSAL', 'MONTHLY')}
-                </button>
+          <div className="p-8 md:p-12 space-y-6">
+            <div className="p-5 bg-slate-50 border border-slate-200 rounded-sm text-sm text-slate-700 space-y-3">
+              <div className="flex items-center gap-2 font-bold text-slate-900">
+                <Info size={18} className="text-[#0D9488]" />
+                <span>
+                  {getTranslation(
+                    'Transparencia y Datos de la Cuenta Receptora',
+                    'Transparência e Dados da Conta Receptora',
+                    'Transparency and Receiving Account Details'
+                  )}
+                </span>
               </div>
+              <ul className="space-y-2 text-xs sm:text-sm leading-relaxed">
+                <li>
+                  <strong>{getTranslation('Titular legal de la cuenta receptora:', 'Titular legal da conta receptora:', 'Legal holder of receiving account:')}</strong>{' '}
+                  [INSERIR NOME LEGAL / RAZÃO SOCIAL]
+                </li>
+                <li>
+                  <strong>{getTranslation('País e identificación fiscal:', 'País e identificação fiscal:', 'Country and tax ID:')}</strong>{' '}
+                  [INSERIR PAÍS E NIT/CPF/NIF]
+                </li>
+                <li>
+                  <strong>{getTranslation('Relación jurídica con el proyecto:', 'Relação jurídica com o projeto:', 'Legal relationship with the project:')}</strong>{' '}
+                  {getTranslation(
+                    'El enlace de Mercado Pago bajo el identificador «telesaudemissionaria» corresponde a la cuenta de recaudación vinculada a la iniciativa Missionary Medical Care (MMC).',
+                    'O link do Mercado Pago sob o identificador «telesaudemissionaria» corresponde à conta de arrecadação vinculada à iniciativa Missionary Medical Care (MMC).',
+                    'The Mercado Pago link under the identifier "telesaudemissionaria" corresponds to the collection account linked to the Missionary Medical Care (MMC) initiative.'
+                  )}
+                </li>
+                <li>
+                  <strong>{getTranslation('Finalidad de los fondos:', 'Finalidade dos fundos:', 'Purpose of funds:')}</strong>{' '}
+                  {getTranslation(
+                    'Producción de materiales educativos gratuitos y mantenimiento de infraestructura digital.',
+                    'Produção de materiais educativos gratuitos e manutenção de infraestrutura digital.',
+                    'Production of free educational materials and digital infrastructure maintenance.'
+                  )}
+                </li>
+                <li>
+                  <strong>{getTranslation('Naturaleza tributaria:', 'Natureza tributária:', 'Tax nature:')}</strong>{' '}
+                  {getTranslation(
+                    'Los aportes voluntarios no son deducibles de impuestos ni otorgan beneficios fiscales mientras no exista certificación fiscal oficial.',
+                    'As contribuições voluntárias não são dedutíveis de impostos nem geram benefícios fiscais enquanto não houver certificação fiscal oficial.',
+                    'Voluntary contributions are not tax-deductible and do not confer tax benefits without official tax-exempt certification.'
+                  )}
+                </li>
+                <li>
+                  <strong>{getTranslation('Reembolsos, recibos y cancelación:', 'Reembolsos, recibos e cancelamento:', 'Refunds, receipts, and cancellation:')}</strong>{' '}
+                  {getTranslation(
+                    'Para solicitar comprobantes, cancelación de aportes recurrentes o reembolsos (Ley N.º 453 art. 25–26), escribe a missionarymedicalcare@gmail.com.',
+                    'Para solicitar comprovantes, cancelamento de contribuições recorrentes ou reembolsos (Lei N.º 453 art. 25–26), escreva para missionarymedicalcare@gmail.com.',
+                    'To request receipts, cancellation of recurring contributions, or refunds, write to missionarymedicalcare@gmail.com.'
+                  )}
+                </li>
+              </ul>
             </div>
 
-            {/* Amounts Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-2">
-              {amounts.map((val) => (
-                <button
-                  key={val}
-                  onClick={() => handleAmountClick(val)}
-                  className={`py-4 rounded-sm text-xl font-bold transition-all border-2 ${amount === val ? "border-[#E91E63] bg-[#E91E63]/10 text-[#E91E63]" : "border-light-gray text-charcoal hover:border-[#2C82C9] hover:bg-[#2C82C9]/5"}`}
-                >
-                  ${val}
-                </button>
-              ))}
-              <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold">
-                  $
-                </span>
-                <input
-                  type="number"
-                  placeholder={getTranslation('Otro', 'Outro', 'Other')}
-                  value={customAmount}
-                  onChange={handleCustomAmountChange}
-                  className={`w-full h-full py-4 pl-8 pr-4 rounded-sm text-xl font-bold transition-all border-2 outline-none ${amount === null && customAmount !== "" ? "border-[#E91E63] bg-[#E91E63]/10 text-[#E91E63]" : "border-light-gray text-charcoal focus:border-[#2C82C9]"}`}
-                />
-              </div>
-            </div>
-            <div className="mb-6 text-center text-sm text-gray-500 italic">
+            <div className="text-center text-xs sm:text-sm text-gray-600">
               {getTranslation(
-                'Montos en USD. Donación procesada por MercadoPago en Reales (BRL).',
-                'Valores em USD. Doação processada pelo MercadoPago em Reais (BRL).',
-                'Amounts in USD. Donation processed by MercadoPago in Brazilian Reais (BRL).'
+                'El monto y método de pago se seleccionan directamente en el checkout oficial de Mercado Pago (procesado en Reales — BRL).',
+                'O valor e o método de pagamento são selecionados diretamente no checkout oficial do Mercado Pago (processado em Reais — BRL).',
+                'Amount and payment method are selected directly on the official Mercado Pago checkout (processed in Brazilian Reais — BRL).'
               )}
             </div>
 
@@ -126,24 +131,24 @@ export function DonatePage() {
               rel="noopener noreferrer"
               className="w-full flex items-center justify-center gap-2 bg-[#E91E63] hover:bg-[#d81557] text-white py-4 rounded-sm font-bold tracking-widest uppercase transition-colors shadow-[#E91E63]/30"
             >
-              <CreditCard size={20} /> {getTranslation('DONAR CON MERCADOPAGO', 'DOAR COM MERCADOPAGO', 'DONATE WITH MERCADOPAGO')}
+              <CreditCard size={20} /> {getTranslation('APOYAR CON MERCADOPAGO', 'APOIAR COM MERCADOPAGO', 'SUPPORT WITH MERCADOPAGO')}
             </a>
 
-            <div className="flex items-center justify-center gap-6 mt-8 text-gray-400 text-sm">
+            <div className="flex flex-wrap items-center justify-center gap-6 pt-2 text-gray-500 text-sm">
               <div className="flex items-center gap-1.5">
                 <ShieldCheck size={16} /> {getTranslation('Pago Seguro', 'Pagamento Seguro', 'Secure Payment')}
               </div>
               <div className="flex items-center gap-1.5">
-                <Globe size={16} /> {getTranslation('Impacto Global', 'Impacto Global', 'Global Impact')}
+                <Globe size={16} /> {getTranslation('Alcance Transcultural', 'Alcance Transcultural', 'Cross-Cultural Reach')}
               </div>
               <div className="flex items-center gap-1.5">
-                <Heart size={16} /> {getTranslation('Salud Integral', 'Saúde Integral', 'Comprehensive Health')}
+                <BookOpen size={16} /> {getTranslation('Educación Preventiva', 'Educação Preventiva', 'Preventive Education')}
               </div>
             </div>
           </div>
         </div>
       </section>
-      
+
       <MMCFooter />
     </div>
   );

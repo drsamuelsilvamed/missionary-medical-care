@@ -1,20 +1,9 @@
 import React, { useEffect } from "react";
-import { useLocation, Link } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { MMCNavigation } from "../components/MMCNavigation";
 import { MMCFooter } from "../components/MMCFooter";
 import { useLanguage } from "../context/LanguageContext";
-import {
-  ShieldCheck,
-  Lock,
-  FileText,
-  Cookie,
-  AlertTriangle,
-  Cpu,
-  EyeOff,
-  Accessibility,
-  Mail,
-  ChevronRight,
-} from "lucide-react";
+import { ShieldCheck, Lock, FileText, Cookie } from "lucide-react";
 
 type LegalSection = {
   id: string;
@@ -33,573 +22,282 @@ type LegalSection = {
 
 const legalSections: LegalSection[] = [
   {
-    id: "legal-notice",
+    id: "aviso-legal",
     icon: FileText,
     title: {
-      ES: "Aviso Legal",
-      PT: "Aviso Legal",
-      EN: "Legal Notice",
+      ES: "Aviso Legal, Identificación y Alcance Profesional",
+      PT: "Aviso Legal, Identificação e Escopo Profissional",
+      EN: "Legal Notice, Identification & Professional Scope",
     },
     content: {
       ES: (
         <div className="space-y-4">
+          <p className="text-xs text-slate-400"><strong>Última actualización:</strong> [DD/MM/AAAA]</p>
+          <h3 className="text-lg font-bold text-white">1. Identificación del Titular y Responsable Editorial</h3>
           <p>
-            Missionary Medical Care (MMC) es una iniciativa internacional dedicada al desarrollo de recursos, educación, investigación, colaboración profesional y soluciones relacionadas con la salud de trabajadores transculturales y sus familias.
+            En cumplimiento de los principios de transparencia digital y normativa aplicable (incluido el art. 10 de la Ley 34/2002 LSSI-CE cuando resulte aplicable y la normativa vigente en Bolivia), se informa que este portal es operado y coordinado por:
           </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>Iniciativa:</strong> Missionary Medical Care (MMC)</li>
+            <li><strong>Titular / Responsable legal:</strong> [Nombre completo de la persona física o denominación social de la entidad]</li>
+            <li><strong>Identificación fiscal / registro:</strong> [NIT / NIF / Número de registro, si aplica]</li>
+            <li><strong>Domicilio de contacto:</strong> [Ciudad, País — dirección legal de notificaciones]</li>
+            <li><strong>Correo electrónico institucional:</strong> missionarymedicalcare@gmail.com</li>
+          </ul>
+          <h3 className="text-lg font-bold text-white pt-2">2. Naturaleza Exclusivamente Educativa (No Centro Sanitario)</h3>
           <p>
-            Este sitio web tiene carácter institucional, informativo y educativo.
+            Missionary Medical Care (MMC) es una iniciativa cristiana de educación preventiva, alfabetización en salud y preparación para misioneros, familias, iglesias y organizaciones.
           </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>MMC <strong>no es una clínica, hospital, consultorio médico ni operador de servicios de telemedicina asistencial</strong>.</li>
+            <li>Este portal <strong>no ofrece ni presta consultas médicas, diagnósticos, prescripciones de medicamentos, interpretación individualizada de exámenes, triaje clínico individual ni atención de urgencias</strong>.</li>
+          </ul>
+          <h3 className="text-lg font-bold text-white pt-2">3. Identificación Profesional y Límites Jurisdiccionales</h3>
           <p>
-            La información publicada en este sitio tiene como finalidad presentar la identidad, propósito, áreas de trabajo, proyectos y actividades de MMC.
+            La coordinación editorial de contenidos de salud está a cargo del <strong>Dr. Samuel Pereira da Silva</strong>, Médico Cirujano titulado en Bolivia (<em>Universidad de Aquino Bolivia — UDABOL</em>), con ejercicio profesional sujeto exclusivamente a su habilitación y registro médico vigente en Bolivia (<strong>Matrícula Profesional MSyD N.º [INSERIR]</strong>).
           </p>
-          <p className="p-3.5 bg-slate-900 border-l-3 border-[#0D9488] text-slate-200 text-sm font-medium">
-            La información disponible en este sitio no constituye, por sí misma, una oferta de servicios médicos, diagnóstico, tratamiento, prescripción ni una relación médico-paciente.
-          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>La publicación de contenidos educativos en español, portugués o inglés en este portal <strong>no constituye ejercicio clínico ni habilitación profesional en España, Brasil ni terceros países</strong>.</li>
+            <li>El título profesional en España se encuentra en trámite de homologación (sin colegiación española activa) y no existe registro médico activo (CRM) en Brasil. Las áreas temáticas abordadas (como atención primaria, prevención, urgencias o cuidado del adulto mayor) corresponden a ámbitos de divulgación educativa general y no a títulos de especialidad médica oficial.</li>
+          </ul>
+          <h3 className="text-lg font-bold text-white pt-2">4. Exclusión de Relación Médico-Paciente y Emergencias</h3>
           <p>
-            MMC podrá actualizar, modificar o retirar contenidos del sitio cuando resulte necesario.
+            El acceso a este sitio web, la lectura de artículos, la descarga de guías PDF o el visionado de vídeos <strong>no crean una relación médico-paciente</strong> ni sustituyen la valoración presencial de un profesional de la salud debidamente habilitado en su país.
           </p>
-          <p>
-            Los contenidos, textos, elementos gráficos, marcas, logotipos y demás materiales publicados en este sitio están protegidos por los derechos que resulten aplicables. Su utilización, reproducción o distribución no autorizada podrá estar restringida.
+          <p className="p-3.5 bg-slate-900 border-l-4 border-[#0D9488] text-slate-200 text-sm font-medium">
+            En caso de emergencia médica o síntomas graves, NO utilice este sitio web ni sus formularios: contacte inmediatamente con los servicios locales de emergencia o acuda al centro sanitario más cercano.
           </p>
         </div>
       ),
       PT: (
         <div className="space-y-4">
+          <p className="text-xs text-slate-400"><strong>Última atualização:</strong> [DD/MM/AAAA]</p>
+          <h3 className="text-lg font-bold text-white">1. Identificação do Titular e Responsável Editorial</h3>
           <p>
-            A Missionary Medical Care (MMC) é uma iniciativa internacional dedicada ao desenvolvimento de recursos, educação, pesquisa, colaboração profissional e soluções relacionadas à saúde de trabalhadores transculturais e suas famílias.
+            Em cumprimento aos princípios de transparência digital e à legislação aplicável (incluindo o art. 10 da Lei 34/2002 LSSI-CE quando aplicável e a legislação vigente na Bolívia), informa-se que este portal é operado e coordenado por:
           </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>Iniciativa:</strong> Missionary Medical Care (MMC)</li>
+            <li><strong>Titular / Responsável legal:</strong> [Nome completo da pessoa física ou razão social da entidade]</li>
+            <li><strong>Identificação fiscal / registro:</strong> [NIT / NIF / CPF / Número de registro, se aplicável]</li>
+            <li><strong>Domicílio de contato:</strong> [Cidade, País — endereço legal para notificações]</li>
+            <li><strong>E-mail institucional:</strong> missionarymedicalcare@gmail.com</li>
+          </ul>
+          <h3 className="text-lg font-bold text-white pt-2">2. Natureza Exclusivamente Educativa (Não é Centro de Saúde)</h3>
           <p>
-            Este website tem caráter estritamente institucional, informativo e educativo.
+            A Missionary Medical Care (MMC) é uma iniciativa cristã de educação preventiva, alfabetização em saúde e preparação para missionários, famílias, igrejas e organizações.
           </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>A MMC <strong>não é clínica, hospital, consultório médico nem operadora de telemedicina assistencial</strong>.</li>
+            <li>Este portal <strong>não oferece nem presta consultas médicas, diagnósticos, prescrições de medicamentos, interpretação individualizada de exames, triagem clínica individual nem atendimento de urgências</strong>.</li>
+          </ul>
+          <h3 className="text-lg font-bold text-white pt-2">3. Identificação Profissional e Limites Jurisdicionais</h3>
           <p>
-            As informações publicadas neste site têm como finalidade apresentar a identidade, o propósito, as áreas de atuação, projetos e atividades da MMC.
+            A coordenação editorial de conteúdos de saúde está a cargo do <strong>Dr. Samuel Pereira da Silva</strong>, Médico Cirurgião graduado na Bolívia (<em>Universidad de Aquino Bolivia — UDABOL</em>), com exercício profissional sujeito exclusivamente à sua habilitação e registro médico vigente na Bolívia (<strong>Matrícula Profissional MSyD N.º [INSERIR]</strong>).
           </p>
-          <p className="p-3.5 bg-slate-900 border-l-3 border-[#0D9488] text-slate-200 text-sm font-medium">
-            As informações disponíveis neste site não constituem, por si mesmas, uma oferta de serviços médicos, diagnóstico, tratamento, prescrição médica nem uma relação médico-paciente.
-          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>A publicação de conteúdos educativos em espanhol, português ou inglês neste portal <strong>não constitui exercício clínico nem habilitação profissional na Espanha, no Brasil ou em terceiros países</strong>.</li>
+            <li>O diploma profissional na Espanha encontra-se em processo de homologação (sem registro em colégio médico espanhol ativo) e não há registro médico ativo (CRM) no Brasil. As áreas temáticas abordadas correspondem à divulgação educativa geral e não a títulos de especialidade médica oficial.</li>
+          </ul>
+          <h3 className="text-lg font-bold text-white pt-2">4. Exclusão de Relação Médico-Paciente e Emergências</h3>
           <p>
-            A MMC poderá atualizar, modificar ou remover conteúdos do site sempre que necessário.
+            O acesso a este site, a leitura de artigos, o download de guias em PDF ou a visualização de vídeos <strong>não criam relação médico-paciente</strong> nem substituem avaliação presencial por profissional habilitado em seu país.
           </p>
-          <p>
-            Os conteúdos, textos, elementos visuais, marcas e logotipos publicados estão protegidos pelas legislações aplicáveis de direitos de autor e propriedade intelectual.
+          <p className="p-3.5 bg-slate-900 border-l-4 border-[#0D9488] text-slate-200 text-sm font-medium">
+            Em caso de emergência médica ou sintomas graves, NÃO utilize este site nem seus formulários: contate imediatamente os serviços locais de emergência ou dirija-se ao serviço de saúde mais próximo.
           </p>
         </div>
       ),
       EN: (
         <div className="space-y-4">
+          <p className="text-xs text-slate-400"><strong>Last updated:</strong> [DD/MM/YYYY]</p>
+          <h3 className="text-lg font-bold text-white">1. Identification of Owner and Editorial Lead</h3>
           <p>
-            Missionary Medical Care (MMC) is an international initiative dedicated to developing resources, education, research, professional collaboration, and healthcare solutions for cross-cultural workers and their families.
+            In compliance with digital transparency principles and applicable regulations, this portal is operated and coordinated by:
           </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>Initiative:</strong> Missionary Medical Care (MMC)</li>
+            <li><strong>Legal Owner / Controller:</strong> [Full legal name of individual or entity]</li>
+            <li><strong>Tax / Registration ID:</strong> [Tax ID / Registration number, if applicable]</li>
+            <li><strong>Contact Address:</strong> [City, Country — legal notice address]</li>
+            <li><strong>Institutional Email:</strong> missionarymedicalcare@gmail.com</li>
+          </ul>
+          <h3 className="text-lg font-bold text-white pt-2">2. Strictly Educational Nature (Not a Healthcare Facility)</h3>
           <p>
-            This website is strictly institutional, informational, and educational.
+            Missionary Medical Care (MMC) is a Christian initiative for preventive education, health literacy, and preparedness for missionaries, families, churches, and organizations.
           </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>MMC <strong>is not a clinic, hospital, medical office, or clinical telemedicine provider</strong>.</li>
+            <li>This portal <strong>does not offer or provide medical consultations, diagnoses, prescriptions, individualized test interpretation, individual clinical triage, or emergency care</strong>.</li>
+          </ul>
+          <h3 className="text-lg font-bold text-white pt-2">3. Professional Identification and Jurisdictional Limits</h3>
           <p>
-            The information published herein is intended to present MMC’s identity, purpose, focus areas, projects, and activities.
+            Editorial coordination of health educational content is led by <strong>Dr. Samuel Pereira da Silva</strong>, Medical Doctor graduated in Bolivia (<em>Universidad de Aquino Bolivia — UDABOL</em>), whose medical licensure applies exclusively in Bolivia (<strong>MSyD Professional License No. [INSERT]</strong>).
           </p>
-          <p className="p-3.5 bg-slate-900 border-l-3 border-[#0D9488] text-slate-200 text-sm font-medium">
-            The information available on this site does not constitute, in itself, an offer of medical services, diagnosis, treatment, prescription, or a physician-patient relationship.
-          </p>
-          <p>
-            MMC reserves the right to update, modify, or remove website contents whenever necessary.
-          </p>
-          <p>
-            All texts, graphics, trademarks, logos, and materials published on this website are protected by applicable intellectual property rights.
+          <ul className="list-disc pl-5 space-y-1">
+            <li>Publishing educational content in Spanish, Portuguese, or English on this portal <strong>does not constitute clinical practice or medical licensure in Spain, Brazil, or third countries</strong>.</li>
+          </ul>
+          <h3 className="text-lg font-bold text-white pt-2">4. No Doctor-Patient Relationship & Emergencies</h3>
+          <p className="p-3.5 bg-slate-900 border-l-4 border-[#0D9488] text-slate-200 text-sm font-medium">
+            In case of a medical emergency or severe symptoms, DO NOT use this website or its forms: immediately contact local emergency services or go to the nearest healthcare facility.
           </p>
         </div>
       ),
     },
   },
-
   {
-    id: "privacy",
+    id: "privacidad",
     icon: Lock,
     title: {
-      ES: "Política de Privacidad",
-      PT: "Política de Privacidade",
-      EN: "Privacy Policy",
+      ES: "Política de Privacidad y Protección de Datos («Cuidar sin Exponer»)",
+      PT: "Política de Privacidade e Proteção de Dados («Cuidar sem Expor»)",
+      EN: "Privacy Policy & Data Protection (\"Care without Exposure\")",
     },
     content: {
       ES: (
-        <div className="space-y-5">
-          <div className="space-y-2">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Alcance</h3>
-            <p>
-              Esta Política de Privacidad se aplica a la información que pueda ser recopilada mediante este sitio web en el contexto de sus actividades institucionales. MMC procura aplicar principios de minimización de datos, transparencia, seguridad y uso responsable de la información.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Información que podemos recibir</h3>
-            <p>
-              Dependiendo de las funcionalidades disponibles, MMC podrá recibir información proporcionada voluntariamente por el usuario, como:
-            </p>
-            <ul className="list-disc list-inside space-y-1 text-slate-300 pl-2">
-              <li>Nombre y datos de contacto general;</li>
-              <li>Dirección de correo electrónico;</li>
-              <li>Organización, iglesia o entidad de envío;</li>
-              <li>Profesión o área de interés institucional;</li>
-              <li>Información relacionada con una solicitud institucional.</li>
-            </ul>
-          </div>
-
-          <div className="space-y-2 p-4 bg-slate-900/90 border border-teal-500/30 rounded-sm">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-amber-400">Información de salud</h3>
-            <p>
-              Este sitio institucional <strong>no está diseñado</strong> para la recopilación pública de historias clínicas ni para la recepción de información médica sensible con el propósito de realizar una consulta clínica.
-            </p>
-            <p className="text-xs text-slate-300">
-              Por ello, los usuarios no deben enviar mediante los formularios generales del sitio diagnósticos, síntomas, resultados de exámenes, fotografías clínicas, listas de medicamentos, historias clínicas o información médica de terceros.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Finalidad y Minimización</h3>
-            <p>
-              La información recibida mediante el sitio podrá utilizarse para responder solicitudes, mantener comunicaciones institucionales, gestionar contactos profesionales, desarrollar colaboraciones y mejorar el funcionamiento del sitio.
-            </p>
-            <blockquote className="border-l-3 border-[#0D9488] pl-3 py-1 font-semibold text-teal-300 uppercase tracking-widest text-xs">
-              “Cuidar sin Exponer.”
-            </blockquote>
-          </div>
-
-          <div className="space-y-2">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Seguridad y Actualizaciones</h3>
-            <p>
-              MMC procura aplicar medidas técnicas y organizativas razonables para proteger la información frente a acceso, modificación, pérdida, divulgación o utilización no autorizada. Esta política podrá actualizarse periódicamente.
-            </p>
-          </div>
+        <div className="space-y-4">
+          <p className="text-xs text-slate-400"><strong>Última actualización:</strong> [DD/MM/AAAA]</p>
+          <p>
+            Esta Política describe cómo tratamos los datos personales recogidos a través de este sitio web, en conformidad con el principio de minimización (<strong>Healthcare OPSEC / Cuidar sin Exponer</strong>) y los estándares aplicables del <strong>RGPD (UE 2016/679)</strong>, el <strong>Decreto Supremo N.º 1793 (art. 56, Bolivia)</strong> y la <strong>LGPD (Lei 13.709/2018, Brasil)</strong> cuando corresponda.
+          </p>
+          <h3 className="text-lg font-bold text-white">1. Responsable del Tratamiento</h3>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>Responsable:</strong> [Nombre completo del titular o entidad]</li>
+            <li><strong>Correo para ejercicio de derechos y privacidad:</strong> missionarymedicalcare@gmail.com</li>
+          </ul>
+          <h3 className="text-lg font-bold text-white">2. Principio de Minimización y Datos Recogidos</h3>
+          <p>Este portal está diseñado para navegarse libremente sin registro de usuario. Únicamente tratamos datos estrictamente necesarios cuando el usuario los facilita voluntariamente:</p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>Contacto institucional:</strong> Nombre y correo electrónico enviados mediante el formulario o correo de contacto.</li>
+            <li><strong>Datos técnicos mínimos:</strong> Registros básicos de seguridad y conectividad gestionados por la infraestructura de alojamiento.</li>
+          </ul>
+          <h3 className="text-lg font-bold text-white">3. Prohibición de Envío de Datos de Salud (Categorías Especiales)</h3>
+          <p>
+            Este portal <strong>no recopila, no solicita y no está habilitado para tratar datos personales relativos a la salud</strong> (art. 9 RGPD / art. 11 LGPD), historias clínicas, fotografías médicas, resultados de laboratorio ni ubicaciones sensibles de misioneros en países restringidos.
+          </p>
+          <p>
+            Si un usuario envía espontáneamente datos clínicos o información sanitaria identificable a través del formulario institucional, <strong>dichos datos no serán evaluados clínicamente y serán eliminados de forma segura a la mayor brevedad posible</strong>.
+          </p>
+          <h3 className="text-lg font-bold text-white">4. Finalidad y Base Jurídica</h3>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>Atender consultas institucionales, educativas o de colaboración:</strong> Consentimiento expreso (art. 6.1.a RGPD / art. 7.º, I LGPD / art. 56 DS 1793) mediante casilla no premarcada.</li>
+            <li><strong>Seguridad del sitio web:</strong> Interés legítimo (art. 6.1.f RGPD). Nunca vendemos, alquilamos ni cedemos datos a terceros.</li>
+          </ul>
+          <h3 className="text-lg font-bold text-white">5. Conservación, Transferencias y Derechos</h3>
+          <p>
+            Los datos se conservan únicamente durante el tiempo necesario para gestionar la solicitud. Puede ejercer gratuitamente sus derechos de <strong>acceso, rectificación, supresión, oposición, limitación, portabilidad y revocación del consentimiento</strong> escribiendo a <strong>missionarymedicalcare@gmail.com</strong>, así como reclamar ante la autoridad de control competente (AEPD, ANPD o Acción de Protección de Privacidad en Bolivia).
+          </p>
         </div>
       ),
       PT: (
-        <div className="space-y-5">
-          <div className="space-y-2">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Escopo</h3>
-            <p>
-              Esta Política de Privacidade aplica-se às informações que possam ser coletadas através deste website no contexto de suas atividades institucionais. A MMC adota princípios de minimização de dados, transparência, segurança e uso responsável.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Informações que podemos receber</h3>
-            <p>
-              A MMC poderá receber informações fornecidas voluntariamente pelo usuário, tais como nome, e-mail, organização, profissão e mensagens de contato institucional.
-            </p>
-          </div>
-
-          <div className="space-y-2 p-4 bg-slate-900/90 border border-teal-500/30 rounded-sm">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-amber-400">Dados de Saúde e Histórico Clínico</h3>
-            <p>
-              Este website institucional <strong>não está configurado</strong> para a coleta pública de prontuários nem para o envio de dados clínicos sensíveis com a finalidade de atendimento médico.
-            </p>
-            <p className="text-xs text-slate-300">
-              Solicitamos que os usuários não enviem diagnósticos, sintomas, laudos de exames ou fotos clínicas pelos formulários públicos do site.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Finalidade e Minimização</h3>
-            <blockquote className="border-l-3 border-[#0D9488] pl-3 py-1 font-semibold text-teal-300 uppercase tracking-widest text-xs">
-              “Cuidar sem Expor.”
-            </blockquote>
-          </div>
+        <div className="space-y-4">
+          <p className="text-xs text-slate-400"><strong>Última atualização:</strong> [DD/MM/AAAA]</p>
+          <p>
+            Esta Política descreve como tratamos dados pessoais coletados neste site, em conformidade com o princípio da minimização (<strong>Healthcare OPSEC / Cuidar sem Expor</strong>) e os padrões aplicáveis do <strong>RGPD (UE 2016/679)</strong>, do <strong>Decreto Supremo N.º 1793 (art. 56, Bolívia)</strong> e da <strong>LGPD (Lei 13.709/2018, Brasil)</strong> quando aplicável.
+          </p>
+          <h3 className="text-lg font-bold text-white">1. Controlador / Responsável</h3>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>Responsável:</strong> [Nome completo do titular ou entidade]</li>
+            <li><strong>E-mail para exercício de direitos e privacidade:</strong> missionarymedicalcare@gmail.com</li>
+          </ul>
+          <h3 className="text-lg font-bold text-white">2. Minimização e Dados Coletados</h3>
+          <p>O portal pode ser navegado livremente sem cadastro. Apenas tratamos dados estritamente necessários fornecidos voluntariamente para contato institucional (nome e e-mail) e registros técnicos mínimos de segurança da hospedagem.</p>
+          <h3 className="text-lg font-bold text-white">3. Proibição de Envio de Dados de Saúde</h3>
+          <p>
+            Este portal <strong>não coleta, não solicita e não está habilitado para tratar dados pessoais relativos à saúde</strong> (art. 9 RGPD / art. 11 LGPD), prontuários, fotos médicas, exames ou localizações sensíveis de missionários. Dados clínicos enviados por engano não serão avaliados e serão excluídos com segurança o mais breve possível.
+          </p>
+          <h3 className="text-lg font-bold text-white">4. Direitos do Titular</h3>
+          <p>
+            Você pode exercer gratuitamente seus direitos de <strong>acesso, retificação, exclusão, oposição, limitação, portabilidade e revogação do consentimento</strong> escrevendo para <strong>missionarymedicalcare@gmail.com</strong>.
+          </p>
         </div>
       ),
       EN: (
-        <div className="space-y-5">
-          <div className="space-y-2">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Scope</h3>
-            <p>
-              This Privacy Policy applies to information collected through this website within institutional activities. MMC applies data minimization, transparency, and high security standards.
-            </p>
-          </div>
-
-          <div className="space-y-2 p-4 bg-slate-900/90 border border-teal-500/30 rounded-sm">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-amber-400">Health and Sensitive Clinical Data</h3>
-            <p>
-              This institutional site is <strong>not designed</strong> for public intake of clinical records or sensitive health data for medical consultation.
-            </p>
-            <p className="text-xs text-slate-300">
-              Users must not submit symptoms, diagnoses, exam results, clinical photos, or prescription lists through general contact forms.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <blockquote className="border-l-3 border-[#0D9488] pl-3 py-1 font-semibold text-teal-300 uppercase tracking-widest text-xs">
-              “Care Without Exposure.”
-            </blockquote>
-          </div>
+        <div className="space-y-4">
+          <p className="text-xs text-slate-400"><strong>Last updated:</strong> [DD/MM/YYYY]</p>
+          <p>
+            This Policy explains how personal data is processed on this website under the minimization principle (<strong>Healthcare OPSEC / Care without Exposure</strong>) and applicable standards of the <strong>GDPR (EU 2016/679)</strong>, <strong>Supreme Decree No. 1793 (Bolivia)</strong>, and <strong>LGPD (Brazil)</strong> where applicable.
+          </p>
+          <h3 className="text-lg font-bold text-white">1. Data Controller</h3>
+          <p><strong>Controller:</strong> [Full legal name or entity] · <strong>Privacy contact:</strong> missionarymedicalcare@gmail.com</p>
+          <h3 className="text-lg font-bold text-white">2. Prohibition on Health Data Submission</h3>
+          <p>
+            This portal <strong>does not collect, request, or process health data</strong> (GDPR Art. 9 / LGPD Art. 11), medical records, clinical photos, lab tests, or sensitive missionary locations. Any clinical data sent by mistake will be securely deleted without clinical review.
+          </p>
+          <h3 className="text-lg font-bold text-white">3. Data Subject Rights</h3>
+          <p>
+            You may exercise your rights of access, rectification, erasure, restriction, portability, objection, and withdrawal of consent by writing to <strong>missionarymedicalcare@gmail.com</strong>.
+          </p>
         </div>
       ),
     },
   },
-
   {
-    id: "cookies",
+    id: "terminos-y-cookies",
     icon: Cookie,
     title: {
-      ES: "Política de Cookies",
-      PT: "Política de Cookies",
-      EN: "Cookie Policy",
-    },
-    content: {
-      ES: (
-        <div className="space-y-3">
-          <p>
-            Este sitio puede utilizar cookies y tecnologías similares necesarias para su funcionamiento técnico y, cuando corresponda, para comprender de forma anónima cómo se utiliza el sitio.
-          </p>
-          <p>
-            Las cookies utilizadas corresponden estrictamente a las tecnologías implementadas para seguridad, preferencias de idioma y rendimiento del sitio.
-          </p>
-          <p>
-            El usuario puede gestionar o deshabilitar las cookies a través de la configuración de su navegador web en cualquier momento.
-          </p>
-        </div>
-      ),
-      PT: (
-        <div className="space-y-3">
-          <p>
-            Este site pode utilizar cookies essenciais e tecnologias similares necessárias para o seu funcionamento seguro e preferências de navegação (como idioma selecionado).
-          </p>
-          <p>
-            O usuário pode configurar ou desativar o armazenamento de cookies nas opções do seu próprio navegador.
-          </p>
-        </div>
-      ),
-      EN: (
-        <div className="space-y-3">
-          <p>
-            This website may use essential cookies and similar technologies required for technical operation, security, and interface language preferences.
-          </p>
-          <p>
-            Users can manage or disable cookie settings directly through their web browser preferences at any time.
-          </p>
-        </div>
-      ),
-    },
-  },
-
-  {
-    id: "terms",
-    icon: ShieldCheck,
-    title: {
-      ES: "Términos de Uso",
-      PT: "Termos de Uso",
-      EN: "Terms of Use",
+      ES: "Términos de Uso, Propiedad Intelectual y Política de Cookies",
+      PT: "Termos de Uso, Propriedade Intelectual e Política de Cookies",
+      EN: "Terms of Use, Intellectual Property & Cookie Policy",
     },
     content: {
       ES: (
         <div className="space-y-4">
-          <div className="space-y-1">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Naturaleza del sitio</h3>
-            <p>
-              El sitio web de Missionary Medical Care tiene carácter principalmente institucional, informativo y educativo. Su contenido está destinado a facilitar información sobre MMC, sus proyectos, actividades, investigaciones, programas educativos, red profesional y áreas de trabajo.
-            </p>
-          </div>
-
-          <div className="space-y-1">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Información médica</h3>
-            <p>
-              La información publicada en este sitio no debe interpretarse como diagnóstico médico, recomendación terapéutica individualizada, prescripción, consulta médica, seguimiento clínico o servicio de emergencia.
-            </p>
-          </div>
-
-          <div className="space-y-1">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Uso responsable y Contenido externo</h3>
-            <p>
-              Los usuarios deben utilizar el sitio de manera lícita y responsable. No deberán utilizar los formularios del sitio para enviar información médica confidencial no autorizada. El sitio puede contener enlaces a recursos externos de organizaciones afines sobre los cuales MMC no ejerce control directo.
-            </p>
-          </div>
-        </div>
-      ),
-      PT: (
-        <div className="space-y-4">
-          <div className="space-y-1">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Natureza do site</h3>
-            <p>
-              O website da Missionary Medical Care tem caráter estritamente institucional, informativo e educacional.
-            </p>
-          </div>
-          <div className="space-y-1">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Informações Médicas</h3>
-            <p>
-              Os conteúdos publicados não devem ser interpretados como consulta clínica, prescrição ou diagnóstico médico.
-            </p>
-          </div>
-        </div>
-      ),
-      EN: (
-        <div className="space-y-4">
-          <div className="space-y-1">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Nature of the Site</h3>
-            <p>
-              The Missionary Medical Care website is primarily institutional, informational, and educational.
-            </p>
-          </div>
-          <div className="space-y-1">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Medical Information</h3>
-            <p>
-              Information on this site is not a substitute for clinical diagnosis, individualized therapy, or emergency services.
-            </p>
-          </div>
-        </div>
-      ),
-    },
-  },
-
-  {
-    id: "medical-disclaimer",
-    icon: AlertTriangle,
-    title: {
-      ES: "Medical Disclaimer",
-      PT: "Aviso Médico (Medical Disclaimer)",
-      EN: "Medical Disclaimer",
-    },
-    content: {
-      ES: (
-        <div className="space-y-4">
-          <div className="p-4 bg-slate-900 border-l-4 border-amber-500 rounded-r-sm space-y-2">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-amber-400">Información institucional y educativa</h3>
-            <p className="text-slate-200">
-              La información disponible en este sitio se proporciona con finalidad institucional, educativa e informativa. No constituye una consulta médica individualizada ni sustituye una evaluación profesional. La información publicada no debe utilizarse como base exclusiva para iniciar, modificar o suspender tratamientos médicos.
-            </p>
-          </div>
-
-          <div className="space-y-1">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Emergencias</h3>
-            <p>
-              Este sitio <strong>no constituye un servicio de emergencias médicas</strong>. Ante una situación de emergencia, el usuario debe acudir inmediatamente a los servicios locales de urgencia médica disponibles en su país o región.
-            </p>
-          </div>
-
-          <div className="space-y-1">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Telemedicina</h3>
-            <p>
-              La presentación de capacidades, proyectos o investigaciones relacionadas con telemedicina no significa que este sitio proporcione automáticamente servicios de telemedicina a cualquier visitante. Cualquier futura prestación de servicios clínicos estará sujeta a los requisitos profesionales, regulatorios, jurídicos, técnicos y de protección de datos que correspondan.
-            </p>
-          </div>
-        </div>
-      ),
-      PT: (
-        <div className="space-y-4">
-          <div className="p-4 bg-slate-900 border-l-4 border-amber-500 rounded-r-sm space-y-2">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-amber-400">Finalidade Educacional e Informativa</h3>
-            <p className="text-slate-200">
-              O conteúdo público tem finalidade estritamente institucional e educativa, não substituindo uma avaliação médica presencial ou relação médico-paciente.
-            </p>
-          </div>
-          <div className="space-y-1">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Emergências Médicas</h3>
-            <p>
-              Este site não é um serviço de emergência. Em casos de urgência médica, procure imediatamente o hospital ou serviço de emergência local.
-            </p>
-          </div>
-        </div>
-      ),
-      EN: (
-        <div className="space-y-4">
-          <div className="p-4 bg-slate-900 border-l-4 border-amber-500 rounded-r-sm space-y-2">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-amber-400">Educational & Institutional Notice</h3>
-            <p className="text-slate-200">
-              Information on this website is for institutional, educational, and informational purposes only. It does not replace individualized professional medical evaluation.
-            </p>
-          </div>
-          <div className="space-y-1">
-            <h3 className="text-base font-bold text-white uppercase tracking-wider text-teal-400">Emergency Situations</h3>
-            <p>
-              This site is not an emergency medical service. If experiencing a medical emergency, please contact your local healthcare and emergency providers immediately.
-            </p>
-          </div>
-        </div>
-      ),
-    },
-  },
-
-  {
-    id: "ai",
-    icon: Cpu,
-    title: {
-      ES: "Inteligencia Artificial",
-      PT: "Inteligência Artificial",
-      EN: "Artificial Intelligence",
-    },
-    content: {
-      ES: (
-        <div className="space-y-3">
+          <p className="text-xs text-slate-400"><strong>Última actualización:</strong> [DD/MM/AAAA]</p>
+          <h3 className="text-lg font-bold text-white">1. Condiciones de Uso Educativo (MMC Academia)</h3>
           <p>
-            Missionary Medical Care investiga y desarrolla aplicaciones de inteligencia artificial y tecnologías digitales como herramientas de apoyo a la educación, investigación, gestión del conocimiento y desarrollo de soluciones de salud.
+            Los cursos, guías descargables, infografías, textos y vídeos originales publicados en este portal están protegidos por derechos de autor (<strong>© 2026 Missionary Medical Care</strong>).
           </p>
-          <p className="p-3 bg-slate-900 border border-slate-800 text-teal-300 font-medium text-sm">
-            La inteligencia artificial no debe interpretarse como sustituto del juicio profesional humano.
-          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>Uso permitido:</strong> Uso personal, educativo, comunitario, eclesial o de capacitación misionera sin fines de lucro, citando la fuente íntegra y sin eliminar los avisos sanitarios ni descargos de responsabilidad.</li>
+            <li><strong>Uso prohibido:</strong> Reproducción comercial, reventa, modificación engañosa o utilización como protocolo clínico sustitutivo de atención médica profesional.</li>
+          </ul>
+          <h3 className="text-lg font-bold text-white">2. Obras, Enlaces y Referencias de Terceros</h3>
           <p>
-            Las capacidades concretas de cualquier herramienta de inteligencia artificial dependerán de su diseño, finalidad, validación y contexto de utilización.
+            Cuando MMC Academia comenta, reseña o ofrece guías de estudio basadas en libros, conferencias o vídeos de terceros, todos los derechos de autor de las obras originales pertenecen exclusivamente a sus respectivos titulares y no implican afiliación ni patrocinio salvo indicación expresa.
           </p>
-        </div>
-      ),
-      PT: (
-        <div className="space-y-3">
+          <h3 className="text-lg font-bold text-white">3. Exactitud y Actualización Científica</h3>
           <p>
-            A MMC pesquisa e desenvolve aplicações de inteligência artificial e saúde digital como ferramentas assistivas para educação, pesquisa e suporte a decisões.
+            El conocimiento médico evoluciona continuamente. Aunque procuramos basar los contenidos en evidencia científica, no garantizamos la aplicabilidad de una información general a un caso particular.
           </p>
-          <p className="p-3 bg-slate-900 border border-slate-800 text-teal-300 font-medium text-sm">
-            A IA não substitui em nenhuma hipótese o critério clínico e julgamento profissional humano.
-          </p>
-        </div>
-      ),
-      EN: (
-        <div className="space-y-3">
-          <p>
-            MMC explores and develops AI applications as assistive tools for education, clinical knowledge management, and research.
-          </p>
-          <p className="p-3 bg-slate-900 border border-slate-800 text-teal-300 font-medium text-sm">
-            Artificial intelligence is not a substitute for human clinical judgment.
-          </p>
-        </div>
-      ),
-    },
-  },
-
-  {
-    id: "opsec",
-    icon: EyeOff,
-    title: {
-      ES: "Healthcare OPSEC",
-      PT: "Healthcare OPSEC e Sigilo",
-      EN: "Healthcare OPSEC",
-    },
-    content: {
-      ES: (
-        <div className="space-y-3">
-          <p>
-            MMC considera la protección de las personas, sus familias, sus equipos y su información como parte fundamental de su responsabilidad institucional.
-          </p>
-          <p>
-            Por este motivo, el sitio público evita publicar información operacional sensible que pueda aumentar innecesariamente la exposición o vulnerabilidad de personas o comunidades.
-          </p>
-          <p>
-            La información pública sobre Healthcare OPSEC se limita deliberadamente a principios, objetivos y conceptos generales. Los procedimientos internos de seguridad y protección no forman parte del contenido público del sitio.
-          </p>
-        </div>
-      ),
-      PT: (
-        <div className="space-y-3">
-          <p>
-            A proteção das pessoas, de suas famílias e do histórico de saúde é um pilar inegociável da MMC.
-          </p>
-          <p>
-            A informação pública sobre Healthcare OPSEC restringe-se propositalmente a princípios e diretrizes gerais. Protocolos operacionais internos de segurança não são publicados na camada pública do website.
-          </p>
-        </div>
-      ),
-      EN: (
-        <div className="space-y-3">
-          <p>
-            Safeguarding cross-cultural workers, families, and sensitive health records is fundamental to MMC’s mission.
-          </p>
-          <p>
-            Public healthcare OPSEC information is intentionally limited to high-level principles and strategic concepts. Operational security protocols remain confidential.
-          </p>
-        </div>
-      ),
-    },
-  },
-
-  {
-    id: "accessibility",
-    icon: Accessibility,
-    title: {
-      ES: "Accesibilidad",
-      PT: "Acessibilidade",
-      EN: "Accessibility",
-    },
-    content: {
-      ES: (
-        <div className="space-y-3">
-          <p>
-            Missionary Medical Care procura desarrollar un sitio web accesible y usable para el mayor número posible de personas.
-          </p>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-300 text-xs sm:text-sm pt-2">
-            <li className="p-2.5 bg-slate-900 border border-slate-800 rounded-xs flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0D9488]" />
-              Navegación clara y predecible
-            </li>
-            <li className="p-2.5 bg-slate-900 border border-slate-800 rounded-xs flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0D9488]" />
-              Estructura semántica HTML5
-            </li>
-            <li className="p-2.5 bg-slate-900 border border-slate-800 rounded-xs flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0D9488]" />
-              Contraste de color adecuado
-            </li>
-            <li className="p-2.5 bg-slate-900 border border-slate-800 rounded-xs flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0D9488]" />
-              Compatibilidad con tecnologías de asistencia
-            </li>
+          <h3 className="text-lg font-bold text-white">4. Política de Cookies</h3>
+          <ul className="list-disc pl-5 space-y-1">
+            <li><strong>Cookies técnicas estrictamente necesarias:</strong> Este portal utiliza únicamente almacenamiento técnico imprescindible para su funcionamiento, selección de idioma (<code>ES</code>/<code>PT</code>/<code>EN</code>) y seguridad del alojamiento (exento de consentimiento previo conforme al art. 22.2 LSSI-CE).</li>
+            <li><strong>Cookies de terceros y publicidad:</strong> Este sitio web <strong>no utiliza cookies publicitarias ni de perfilado comercial</strong>. Los vídeos externos se enlazan directamente a plataformas externas o utilizan modo de privacidad mejorada (<code>youtube-nocookie.com</code>).</li>
           </ul>
         </div>
       ),
       PT: (
-        <div className="space-y-3">
+        <div className="space-y-4">
+          <p className="text-xs text-slate-400"><strong>Última atualização:</strong> [DD/MM/AAAA]</p>
+          <h3 className="text-lg font-bold text-white">1. Condições de Uso Educativo (MMC Academia)</h3>
           <p>
-            A MMC busca garantir um website acessível com navegação estruturada, alto contraste, semântica web e suporte a leitores de tela.
+            Os cursos, guias para download, infográficos, textos e vídeos originais publicados neste portal são protegidos por direitos autorais (<strong>© 2026 Missionary Medical Care</strong>). É autorizado o uso pessoal, educativo, comunitário ou eclesial sem fins lucrativos, desde que citada a fonte e mantidos os avisos sanitários.
+          </p>
+          <h3 className="text-lg font-bold text-white">2. Obras e Referências de Terceiros</h3>
+          <p>
+            Guias de estudo ou reflexões baseadas em livros, conferências ou vídeos de terceiros respeitam integralmente os direitos autorais de seus respectivos titulares e não implicam endosso ou afiliação institucional.
+          </p>
+          <h3 className="text-lg font-bold text-white">3. Política de Cookies</h3>
+          <p>
+            Este portal utiliza apenas armazenamento técnico estritamente necessário para funcionamento e preferência de idioma (<code>ES</code>/<code>PT</code>/<code>EN</code>), sem cookies publicitários ou de rastreamento comercial.
           </p>
         </div>
       ),
       EN: (
-        <div className="space-y-3">
+        <div className="space-y-4">
+          <p className="text-xs text-slate-400"><strong>Last updated:</strong> [DD/MM/YYYY]</p>
+          <h3 className="text-lg font-bold text-white">1. Educational Terms of Use (MMC Academy)</h3>
           <p>
-            MMC is dedicated to delivering an accessible web experience through clear navigation, proper contrast ratios, and semantic structure.
+            Original courses, downloadable guides, infographics, texts, and videos on this portal are protected by copyright (<strong>© 2026 Missionary Medical Care</strong>). Non-commercial personal, educational, and church use is permitted provided full attribution and health disclaimers remain intact.
           </p>
-        </div>
-      ),
-    },
-  },
-
-  {
-    id: "contact",
-    icon: Mail,
-    title: {
-      ES: "Contacto Institucional",
-      PT: "Contato Institucional",
-      EN: "Institutional Contact",
-    },
-    content: {
-      ES: (
-        <div className="space-y-3">
+          <h3 className="text-lg font-bold text-white">2. Third-Party Works</h3>
           <p>
-            Para cuestiones relacionadas con información institucional, colaboraciones, red profesional, investigación, educación o alianzas, utilice los canales oficiales de contacto disponibles en este sitio.
+            Study guides or reflections on third-party books, lectures, or videos belong to their respective copyright holders and do not imply institutional endorsement.
           </p>
-          <p className="p-3.5 bg-amber-950/40 border border-amber-500/40 rounded-sm text-amber-200 text-xs sm:text-sm font-medium">
-            <strong>Importante:</strong> no utilice los formularios generales de contacto para enviar diagnósticos, historias clínicas, fotografías clínicas, resultados médicos o información sanitaria sensible.
-          </p>
-          <div className="pt-2">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0D9488] hover:bg-teal-600 text-white font-bold text-xs uppercase tracking-widest transition-all rounded-xs"
-            >
-              <span>Ir a Contacto Institucional</span>
-              <ChevronRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </div>
-      ),
-      PT: (
-        <div className="space-y-3">
+          <h3 className="text-lg font-bold text-white">3. Cookie Policy</h3>
           <p>
-            Para assuntos institucionais, parcerias ou adesão à rede profissional, utilize a nossa página oficial de contato.
-          </p>
-          <p className="p-3.5 bg-amber-950/40 border border-amber-500/40 rounded-sm text-amber-200 text-xs sm:text-sm font-medium">
-            <strong>Importante:</strong> Não utilize formulários públicos de contato para envio de diagnósticos ou dados médicos sensíveis.
-          </p>
-        </div>
-      ),
-      EN: (
-        <div className="space-y-3">
-          <p>
-            For institutional inquiries, partnerships, or professional network collaboration, please reach out via our contact page.
-          </p>
-          <p className="p-3.5 bg-amber-950/40 border border-amber-500/40 rounded-sm text-amber-200 text-xs sm:text-sm font-medium">
-            <strong>Important:</strong> Do not use public contact forms to send clinical diagnoses, medical records, or sensitive health data.
+            This portal uses only strictly necessary technical storage for site operation and language selection (<code>ES</code>/<code>PT</code>/<code>EN</code>), with no advertising or profiling cookies.
           </p>
         </div>
       ),
@@ -618,8 +316,14 @@ export function MMCLegalPage() {
   };
 
   useEffect(() => {
-    if (location.hash) {
-      const el = document.getElementById(location.hash.replace("#", ""));
+    let targetId = location.hash.replace("#", "");
+    if (!targetId) {
+      if (location.pathname.includes("privac")) targetId = "privacidad";
+      else if (location.pathname.includes("termin") || location.pathname.includes("term") || location.pathname.includes("cookie")) targetId = "terminos-y-cookies";
+      else if (location.pathname.includes("aviso-legal") || location.pathname.includes("disclaimer")) targetId = "aviso-legal";
+    }
+    if (targetId) {
+      const el = document.getElementById(targetId);
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -630,10 +334,7 @@ export function MMCLegalPage() {
     <main className="min-h-screen bg-[#0F172A] text-white flex flex-col font-sans selection:bg-[#0D9488] selection:text-white">
       <MMCNavigation />
 
-      {/* Hero */}
       <section className="pt-32 md:pt-40 pb-16 bg-[#080D1A] border-b border-slate-800 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-teal-950/30 via-transparent to-transparent pointer-events-none" />
-
         <div className="max-w-5xl mx-auto px-6 md:px-12 space-y-4 relative z-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/90 border border-teal-500/30 text-teal-300 text-xs font-bold tracking-widest uppercase">
             <ShieldCheck className="w-3.5 h-3.5 text-[#0D9488]" />
@@ -641,22 +342,17 @@ export function MMCLegalPage() {
           </div>
 
           <h1 className="font-heading font-extrabold text-3xl sm:text-5xl md:text-6xl text-white tracking-tight">
-            {getTranslation(
-              "Legal & Privacidad",
-              "Legal & Privacidade",
-              "Legal & Privacy"
-            )}
+            {getTranslation("Aviso Legal, Privacidad y Cookies", "Aviso Legal, Privacidade e Cookies", "Legal Notice, Privacy & Cookies")}
           </h1>
 
           <p className="text-base sm:text-lg text-slate-300 max-w-3xl font-normal leading-relaxed font-sans">
             {getTranslation(
-              "Información legal, privacidad y condiciones generales de uso del sitio institucional de Missionary Medical Care.",
-              "Informações legais, privacidade e condições gerais de uso do website institucional da Missionary Medical Care.",
-              "Legal notices, privacy policies, and general terms of use for the Missionary Medical Care institutional website."
+              "Documentación legal, transparencia institucional y política de protección de datos («Cuidar sin Exponer») del portal educativo de Missionary Medical Care.",
+              "Documentação legal, transparência institucional e política de proteção de dados («Cuidar sem Expor») do portal educativo da Missionary Medical Care.",
+              "Legal documentation, institutional transparency, and data protection policy (\"Care without Exposure\") for the Missionary Medical Care educational portal."
             )}
           </p>
 
-          {/* Quick Index Badges */}
           <div className="pt-4 flex flex-wrap gap-2">
             {legalSections.map((sec) => (
               <a
@@ -671,7 +367,6 @@ export function MMCLegalPage() {
         </div>
       </section>
 
-      {/* Sections List */}
       <section className="py-16 md:py-24 px-6 md:px-12 bg-[#0F172A] flex-1">
         <div className="max-w-4xl mx-auto space-y-16">
           {legalSections.map((section) => {
@@ -697,16 +392,6 @@ export function MMCLegalPage() {
               </article>
             );
           })}
-
-          <div className="border-t border-slate-800 pt-8 text-xs text-slate-400 font-sans leading-relaxed">
-            <p>
-              {getTranslation(
-                "Esta información se refiere al sitio institucional de Missionary Medical Care. Las funcionalidades y servicios que puedan desarrollarse en el futuro estarán sujetos a sus correspondientes condiciones, requisitos y políticas.",
-                "Estas informações referem-se ao website institucional da Missionary Medical Care. Serviços ou plataformas futuras estarão sujeitas aos seus respectivos requisitos e políticas regulatórias.",
-                "This notice pertains to the Missionary Medical Care institutional website. Future clinical capabilities will be subject to applicable regulatory and data protection frameworks."
-              )}
-            </p>
-          </div>
         </div>
       </section>
 
